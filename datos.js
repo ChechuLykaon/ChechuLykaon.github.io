@@ -265,5 +265,31 @@ window.DESCUBRIMIENTOS = [
   "recompensa": "1.500 $ al entregarlo a Moses, con alarma y sin localizador",
   "como": "Roba el Futo del almacén y entrégalo a Moses.",
   "verificado": "16/12/2026"
+},
+{
+  "id": "vehiculos-furgonetas-progreso",
+  "imagen": "media/vehiculos-furgonetas-progreso.jpg",
+  "categoria": "armas-vehiculos",
+  "titulo": "🚐 Mi colección de furgonetas · 11/14",
+  "zona": null,
+  "x": null,
+  "y": null,
+  "donde": "Progreso de colección verificado en mi partida; sin ubicación concreta, por eso va en por ubicar y sin pin en el mapa.",
+  "recompensa": "11 de 14 furgonetas registradas; en la captura, Willard Trotter (1995), autocaravana clásica de los años 90",
+  "como": "Consulta el progreso en Vehículos > Furgonetas y sigue explorando Leonida para completar las 3 que faltan.",
+  "verificado": "16/12/2026"
+},
+{
+  "id": "vehiculos-industriales-progreso",
+  "imagen": "media/vehiculos-industriales-progreso.jpg",
+  "categoria": "armas-vehiculos",
+  "titulo": "🚛 Mi colección de industriales · 3/6",
+  "zona": null,
+  "x": null,
+  "y": null,
+  "donde": "Progreso de colección verificado en mi partida; sin ubicación concreta, por eso va en por ubicar y sin pin en el mapa.",
+  "recompensa": "3 de 6 vehículos industriales registrados; en la captura, Dump, camión volquete de minería moderno de los años 2000, aún sin conducir",
+  "como": "Consulta el progreso en Vehículos > Industriales y sigue explorando Leonida para completar los 3 que faltan.",
+  "verificado": "16/12/2026"
 }
 ];

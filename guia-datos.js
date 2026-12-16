@@ -83,6 +83,8 @@ window.GUIA = [
   spoiler: false,
   intro: "Coches con ubicación garantizada y armas que solo existen una vez. Todo por probar en directo antes de darlo por bueno.",
   items: [
+    {t:"✅ Mi progreso · Furgonetas 11/14", d:"En curso en mi partida: colección de furgonetas en 11 de 14. En la captura, la Willard Trotter (1995), autocaravana de lujo de estilo caravana, clásica de los años 90 y con amplio espacio habitable. Captura de mi partida del 16/12/2026.", estado:"probado", imagen:"media/vehiculos-furgonetas-progreso.jpg"},
+    {t:"✅ Mi progreso · Industriales 3/6", d:"En curso en mi partida: colección de vehículos industriales en 3 de 6. En la captura, el Dump, enorme camión volquete de minería y excavación pesada, moderno de los años 2000; aún sin conducir en mi partida (0 km/h, 0 m, 00:00:00). Captura de mi partida del 16/12/2026.", estado:"probado", imagen:"media/vehiculos-industriales-progreso.jpg"},
     {t:"Granforma Zorrusso · Ocean Beach", d:"Garaje Hathaway, planta 1. Es el primero de la lista de Randy y desbloquea el clonador de llaves.", estado:"por-probar"},
     {t:"Pegassi Infernus '96 · Crosstown", d:"Depósito policial, planta 7; puerta lateral con código 5270 y huida por la rampa de la azotea.", estado:"por-probar"},
     {t:"Pegassi Vitello y Tempesta", d:"Vitello en el garaje sur de la mansión al sureste de Waning Sands/Vinewood; Tempesta en casa de Vespucci Island o cabaña del Lake Tallaloko.", estado:"por-probar"},

@@ -41,6 +41,7 @@
   .card{background:linear-gradient(150deg,rgba(255,46,136,.09),var(--card) 42%,rgba(34,211,238,.09));border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0;box-shadow:0 0 18px rgba(168,85,247,.16)}
   .card h3{font-size:16px;margin-bottom:5px}
   .card p{color:#e8edff;font-size:14px;line-height:1.65}
+  .card img.foto{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:10px 0;box-shadow:0 0 18px rgba(34,211,238,.25)}
   .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;margin-bottom:8px}
   .badge.probado{background:rgba(46,255,170,.14);border:1px solid rgba(46,255,170,.65);color:#a7f3d0}
   .badge.por-probar{background:rgba(255,176,46,.12);border:1px solid rgba(255,176,46,.6);color:#fde68a}
@@ -101,7 +102,8 @@
         var badge = it.estado === "probado"
           ? '<span class="badge probado">✅ Probado en mi partida</span>'
           : '<span class="badge por-probar">🧪 Por probar en directo</span>';
-        return '<article class="card">'+badge+"<h3>"+esc(it.t)+"</h3><p>"+esc(it.d)+"</p></article>";
+        var foto = it.imagen ? '<img class="foto" src="'+esc(it.imagen)+'" alt="'+esc(it.t)+'" loading="lazy">' : "";
+        return '<article class="card">'+badge+"<h3>"+esc(it.t)+"</h3>"+foto+"<p>"+esc(it.d)+"</p></article>";
       }).join("");
       return h + "</section>";
     }).join("");
