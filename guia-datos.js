@@ -51,6 +51,7 @@ window.GUIA = [
   spoiler: false,
   intro: "Las 13 categorías que cuentan para el 100%, con totales, dónde buscar y qué dan. Sin spoilers de historia.",
   items: [
+    {t:"✅ Perros y gatos · 20/34 en mi partida", d:"Probado en mi partida: en el paseo marítimo frente al puerto, Jason elogió a un Border Collie junto a su dueña y el contador subió a 20/34. Zona exacta por ubicar en directo.", estado:"probado", imagen:"media/perro-border-collie-paseo.jpg"},
     {t:"Cartas coleccionables · 480 (18 sets)", d:"En estanterías, neveras, cabinas amarillas y cajas de herramientas. Para el 100% bastan 15 sets; trofeo con 3 sets y truco del chicle con las 24 Vice City Flamingos. Se pueden vender sin perder el progreso.", estado:"por-probar"},
     {t:"WAiNK · 108", d:"Monumentos, curiosidades, esculturas, vallas Peewee y tags NoFlusher: se escanean con el móvil. 100 para el 100%; trofeo, atuendo Peewees y el código del garaje No Flushers (8554013).", estado:"por-probar"},
     {t:"Flamencos · 125", d:"Jardines, playas y azoteas. Solo cuentan los de pico negro y blanco que llevan paquete. A los 50 se desbloquea el truco del flamenco inflable; 100 para el 100%.", estado:"por-probar"},

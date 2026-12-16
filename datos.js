@@ -305,4 +305,19 @@ window.DESCUBRIMIENTOS = [
   "como": "Consulta el progreso en Vehículos > Industriales y sigue explorando Leonida para completar los 3 que faltan.",
   "verificado": "16/12/2026"
 }
+,
+{
+  "id": "perro-border-collie-paseo",
+  "imagen": "media/perro-border-collie-paseo.jpg",
+  "clip": "media/perro-border-collie-paseo.mp4",
+  "categoria": "coleccionables",
+  "titulo": "🐶 Border Collie del paseo marítimo",
+  "zona": null,
+  "x": null,
+  "y": null,
+  "donde": "Paseo marítimo con palmeras frente al puerto, zona exacta por ubicar en directo.",
+  "recompensa": "Coleccionable Perros y gatos: 20/34 en mi partida",
+  "como": "Acércate al Border Collie junto a su dueña y usa la interacción de elogiar; Jason le suelta «Quién fuera perrete, ¿eh, colega?».",
+  "verificado": "16/12/2026"
+}
 ];
