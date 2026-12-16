@@ -76,6 +76,17 @@
   footer{margin-top:28px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
   footer a{color:#7dd3fc}
   :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  .puerta{border:1px solid var(--pink);background:rgba(255,46,136,.10);border-radius:14px;padding:16px;margin:12px 0}
+  .puerta h3{font-size:17px;margin-bottom:6px}
+  .puerta p{color:var(--muted);font-size:14px;line-height:1.55;margin:6px 0}
+  .puerta label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+  .puerta input,.puerta select{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(7,3,26,.9);color:#fff;font-size:15px}
+  .puerta .fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .puerta button,.puerta a.boton{background:rgba(255,46,136,.28);border:1px solid var(--pink);color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+  .puerta a.boton{background:rgba(34,211,238,.18);border-color:var(--cyan)}
+  .puerta .error{color:#fda4af;font-weight:700}
+  input[type=checkbox]:disabled{opacity:.35;cursor:not-allowed}
+  button.reiniciar:disabled{opacity:.4;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -104,6 +115,35 @@
   <section class="bloque" id="verificador">
     <h2>✔️ Verificador por categorías</h2>
     <p class="nota">Totales y requisitos del 100 % según la guía de coleccionables que manejo, reescritos con mis palabras y marcados 🧪 por probar hasta verificarlos en mi partida. <strong>Tu marca se guarda en tu navegador</strong> (nadie más la ve); mi progreso verificado va aparte, en verde ✅. Referencia externa: <a href="https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/coleccionables">Vandal</a>.</p>
+
+    <div class="puerta" id="puerta-miembros">
+      <h3>🔒 Verificador solo para miembros de La cueva de ChechuLykaon</h3>
+      <p>El mapa y mi progreso se ven sin código, pero marcar lo encontrado es solo para miembros del Discord. Si ya eres miembro, mete el código que está publicado en <strong>#webs-y-guías</strong> y se queda guardado en tu navegador.</p>
+      <form id="form-codigo">
+        <label for="codigo-miembro">Código de miembros</label>
+        <input id="codigo-miembro" type="text" autocomplete="off" placeholder="Pégalo aquí">
+        <div class="fila"><button type="submit">Desbloquear verificador</button>
+        <a class="boton" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a La cueva</a></div>
+        <p class="error" id="codigo-error" hidden>Ese código no es. Revísalo en #webs-y-guías del Discord.</p>
+      </form>
+      <form id="form-registro">
+        <h3 style="margin-top:16px">📝 ¿Aún no eres miembro? Regístrate y entra</h3>
+        <p>Formulario breve para presentarte: al enviarlo te llevamos a unirte al Discord. <strong>No se guarda en ningún servidor</strong> (esta web no tiene backend); solo queda en tu navegador. Nunca te pediremos contraseñas.</p>
+        <label for="reg-nombre">Tu nombre en Discord</label>
+        <input id="reg-nombre" type="text" required placeholder="Ej.: tu_usuario">
+        <label for="reg-plataforma">¿Dónde nos sigues?</label>
+        <select id="reg-plataforma" required>
+          <option value="">Elige una plataforma…</option>
+          <option>Instagram</option><option>TikTok</option><option>YouTube</option>
+          <option>Twitch</option><option>Facebook</option><option>Otra</option>
+        </select>
+        <div class="fila"><button type="submit">Registrarme y unirme a La cueva</button></div>
+      </form>
+    </div>
+    <div class="puerta" id="puerta-abierta" hidden>
+      <h3>✅ Verificador desbloqueado, miembro de La cueva</h3>
+      <p>Marca lo que vayas encontrando; tus marcas se guardan en tu navegador.</p>
+    </div>
     <div class="resumen" id="mi-progreso"></div>
     <div class="global">
       <span class="cuenta" id="global-cuenta"></span>
@@ -137,6 +177,42 @@
   try { marcas = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch(e){ marcas = {}; }
   function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(marcas)); } catch(e){} }
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  /* Puerta de miembros: solo el hash del código vive en la web; el código está en Discord */
+  var HASH_MIEMBRO = "c7cea53495f7d45d469cd235ae450e01352f6632b7797b25b0fe6a0db9d09da9";
+  var CLAVE_MIEMBRO = "chechulykaon-miembro-v1";
+  var desbloqueado = false;
+  try { desbloqueado = localStorage.getItem(CLAVE_MIEMBRO) === HASH_MIEMBRO; } catch(e){}
+  function sha256(txt){
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)).then(function(buf){
+      return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    });
+  }
+  function aplicarPuerta(){
+    document.getElementById("puerta-miembros").hidden = desbloqueado;
+    document.getElementById("puerta-abierta").hidden = !desbloqueado;
+    document.getElementById("reiniciar").disabled = !desbloqueado;
+  }
+  document.getElementById("form-codigo").addEventListener("submit", function(e){
+    e.preventDefault();
+    var valor = document.getElementById("codigo-miembro").value.trim().toLowerCase();
+    sha256(valor).then(function(h){
+      if(h === HASH_MIEMBRO){
+        desbloqueado = true;
+        try { localStorage.setItem(CLAVE_MIEMBRO, h); } catch(err){}
+        aplicarPuerta(); renderVerificador(); render();
+      } else {
+        document.getElementById("codigo-error").hidden = false;
+      }
+    });
+  });
+  document.getElementById("form-registro").addEventListener("submit", function(e){
+    e.preventDefault();
+    try { localStorage.setItem("chechulykaon-registro-v1", JSON.stringify({
+      nombre: document.getElementById("reg-nombre").value.trim(),
+      plataforma: document.getElementById("reg-plataforma").value
+    })); } catch(err){}
+    location.href = "https://discord.com/invite/fPKGUQjU2H";
+  });
 
   /* ---------- Verificador por categorías ---------- */
   var filtroCat = "todo", busqCat = "";
@@ -176,7 +252,7 @@
       }).map(function(it){
         var hecho = !!marcas[it.id];
         return '<div class="item'+(hecho?" hecho":"")+'"><label>' +
-          '<input type="checkbox" data-verifica="'+esc(it.id)+'"'+(hecho?" checked":"")+' aria-label="Marcar encontrado: '+esc(it.nombre)+'">' +
+          '<input type="checkbox" data-verifica="'+esc(it.id)+'"'+(hecho?" checked":"")+(desbloqueado?"":" disabled")+' aria-label="Marcar encontrado: '+esc(it.nombre)+'">' +
           '<span class="nombre">'+esc(it.nombre)+'</span>' +
           (it.total!=null?'<span class="total">🧪 '+it.total+"</span>":"") +
           "</label>" +
@@ -194,7 +270,7 @@
   }
   document.getElementById("categorias").addEventListener("change", function(e){
     var id = e.target.getAttribute("data-verifica");
-    if(!id) return;
+    if(!id || !desbloqueado) return;
     if(e.target.checked) marcas[id] = true; else delete marcas[id];
     guardar(); renderVerificador();
   });
@@ -206,6 +282,7 @@
     busqCat = this.value.trim().toLowerCase(); renderVerificador();
   });
   document.getElementById("reiniciar").addEventListener("click", function(){
+    if(!desbloqueado) return;
     marcas = {}; guardar(); renderVerificador(); render();
   });
 
@@ -262,13 +339,13 @@
       if(d.videoYoutube) vids.push('<a href="'+esc(d.videoYoutube)+'">Short en YouTube</a>');
       if(vids.length) h += "<p>🎬 Míralo en vídeo: "+vids.join(" · ")+"</p>";
       if(d.verificado) h += "<p><small>Verificado el "+esc(d.verificado)+" en mi gameplay.</small></p>";
-      h += '<label class="verifica"><input type="checkbox" data-verifica-desc="'+esc(d.id)+'"'+(marcas["desc-"+d.id]?" checked":"")+'> ✔️ Lo he encontrado</label>';
+      h += '<label class="verifica"><input type="checkbox" data-verifica-desc="'+esc(d.id)+'"'+(marcas["desc-"+d.id]?" checked":"")+(desbloqueado?"":" disabled")+'> '+(desbloqueado?"✔️ Lo he encontrado":"🔒 Verificador solo para miembros de La cueva")+'</label>';
       return h + "</article>";
     }).join("") : '<p class="tag">Sin resultados para esa búsqueda.</p>';
   }
   document.getElementById("tarjetas").addEventListener("change", function(e){
     var id = e.target.getAttribute("data-verifica-desc");
-    if(!id) return;
+    if(!id || !desbloqueado) return;
     if(e.target.checked) marcas["desc-"+id] = true; else delete marcas["desc-"+id];
     guardar(); render();
   });
@@ -279,6 +356,7 @@
   document.getElementById("buscador").addEventListener("input", function(){
     busqueda = this.value.trim().toLowerCase(); render();
   });
+  aplicarPuerta();
   renderVerificador();
   render();
   if(location.hash){
