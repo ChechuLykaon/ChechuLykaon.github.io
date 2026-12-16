@@ -444,5 +444,9 @@ window.CHECKLIST = [
  {seccion:"secretos-guinos", icono:"👀", titulo:"Secretos y guiños", items:[
    {nombre:"Guiños encontrados", conseguido:1, total:null, estado:"conseguido"}]},
  {seccion:"botin-dinero", icono:"💵", titulo:"Botín y dinero", items:[
-   {nombre:"Botines recogidos", conseguido:1, total:null, estado:"conseguido"}]}
+   {nombre:"Botines recogidos", conseguido:1, total:null, estado:"conseguido"}]},
+ {seccion:"misiones", icono:"🎬", titulo:"Misiones e historia", items:[
+   {nombre:"Misiones completadas", conseguido:null, total:null, estado:"pendiente"}]},
+ {seccion:"trucos", icono:"🎮", titulo:"Trucos de mando PS5", items:[
+   {nombre:"Trucos probados en mi partida", conseguido:null, total:null, estado:"por-probar"}]}
 ];
