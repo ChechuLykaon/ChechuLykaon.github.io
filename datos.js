@@ -454,3 +454,101 @@ window.CHECKLIST = [
  {seccion:"trucos", icono:"🎮", titulo:"Trucos de mando PS5", items:[
    {nombre:"Trucos probados en mi partida", conseguido:null, total:null, estado:"por-probar"}]}
 ];
+
+// Verificador por categorías (guía PDF de coleccionables aportada por Jesus
+// el 17/12/2026; hechos reescritos, todo por probar salvo campo "jesus").
+// Cada categoría es independiente: su contador, filtro y casillas propios.
+// El visitante marca «encontrado» y se guarda en su navegador (localStorage);
+// el progreso verificado de Jesus va aparte en el campo jesus de cada ítem.
+window.VERIFICADOR = [
+ {id:"cromos", icono:"🃏", titulo:"Cromos y cartas", totalJuego:480, requisito:"100 %: 15 de 18 sets completos", nota:"Se recogen en edificios y cajas; venderlos en empeños no borra el progreso.", items:[
+  {id:"cromos-flamingos", nombre:"Vice City Flamingos", total:24},
+  {id:"cromos-narcos", nombre:"Vice City Narcos", total:24},
+  {id:"cromos-manatees", nombre:"Vice City Manatees", total:24},
+  {id:"cromos-vc-futbol", nombre:"Vice City Club de Fútbol", total:30},
+  {id:"cromos-swingers", nombre:"Liberty City Swingers", total:24},
+  {id:"cromos-penetrators", nombre:"Liberty City Penetrators", total:24},
+  {id:"cromos-wrath", nombre:"Liberty City Wrath", total:24},
+  {id:"cromos-corkers", nombre:"Los Santos Corkers", total:24},
+  {id:"cromos-panic", nombre:"Los Santos Panic", total:24},
+  {id:"cromos-pounders", nombre:"Los Santos Pounders", total:24},
+  {id:"cromos-lucha-libre", nombre:"Lucha libre clandestina", total:12, jesus:"3/12 recogido en mi partida ✅"},
+  {id:"cromos-top-hooker", nombre:"America's Next Top Hooker", total:24},
+  {id:"cromos-delights", nombre:"Bailarines del Delights", total:18},
+  {id:"cromos-jack-of-hearts", nombre:"Bailarinas del Jack of Hearts", total:36},
+  {id:"cromos-nine1nine", nombre:"Bailarinas del NINE1NINE", total:36},
+  {id:"cromos-ratface", nombre:"Leyendas de Ratface", total:36},
+  {id:"cromos-right-wing", nombre:"Right Wing: el héroe de América", total:36},
+  {id:"cromos-ed-comics", nombre:"Universo ED Comics", total:36}]},
+ {id:"waink", icono:"📱", titulo:"Escaneos WAiNK", totalJuego:108, requisito:"100 %: 100 de 108", nota:"Escanear o fotografiar con la app WAiNK del móvil.", items:[
+  {id:"waink-curiosidades", nombre:"Curiosidades", total:35},
+  {id:"waink-monumentos", nombre:"Puntos de interés y monumentos", total:31},
+  {id:"waink-esculturas", nombre:"Esculturas", total:23},
+  {id:"waink-no-flusher", nombre:"Marcas No Flusher", total:15},
+  {id:"waink-vallas", nombre:"Vallas publicitarias Peewees", total:4}]},
+ {id:"arte-urbano", icono:"🎨", titulo:"Arte urbano y murales", totalJuego:117, requisito:"Opcional para el 100 %", nota:"Se registra escaneando con WAiNK. Ojo: los 5 murales de 1010 son perdibles si avanza la trama.", items:[
+  {id:"ahol-contenedores", nombre:"AHOL · Contenedores", total:15},
+  {id:"ahol-conos", nombre:"AHOL · Conos", total:13},
+  {id:"ahol-pales", nombre:"AHOL · Palés", total:13},
+  {id:"ahol-cubos", nombre:"AHOL · Cubos", total:11},
+  {id:"ahol-colchones", nombre:"AHOL · Colchones", total:10},
+  {id:"ahol-ruedas", nombre:"AHOL · Ruedas", total:9},
+  {id:"ahol-neveras", nombre:"AHOL · Neveras", total:9},
+  {id:"ahol-sillas", nombre:"AHOL · Sillas", total:9},
+  {id:"ahol-neumaticos", nombre:"AHOL · Neumáticos", total:8},
+  {id:"ahol-televisores", nombre:"AHOL · Televisores", total:8},
+  {id:"ahol-sillones", nombre:"AHOL · Sillones", total:7},
+  {id:"murales-1010", nombre:"Murales de 1010 (perdibles)", total:5, jesus:"mural gigante de Little Cuba visto ✅"}]},
+ {id:"kenton", icono:"🤿", titulo:"Tesoros de Kenton", totalJuego:7, requisito:"100 %: 5 de 7 conjuntos", nota:"Buceo en naufragios y aguas profundas; las reliquias se venden.", items:[
+  {id:"kenton-ocio", nombre:"Nuestra Señora del Ocio", total:null},
+  {id:"kenton-etica", nombre:"Nuestra Señora de la Ética Laxa", total:null},
+  {id:"kenton-noche", nombre:"Nuestra Señora de la Noche", total:null, jesus:"santo de marfil 3/7 recogido ✅"},
+  {id:"kenton-cinco-torres", nombre:"Urca de Cinco Torres", total:null},
+  {id:"kenton-lujuriosa", nombre:"Nuestra Señora Lujuriosa", total:null},
+  {id:"kenton-santa-sierra", nombre:"Urca de Santa Sierra", total:null},
+  {id:"kenton-belpoint", nombre:"Estrecho de Belpoint", total:null}]},
+ {id:"exploracion", icono:"🧭", titulo:"Exploración y mundo abierto", totalJuego:218, requisito:"Ver cada ítem", nota:"Disparar, bucear, leer y meditar por todo Leonida.", items:[
+  {id:"exp-flamencos", nombre:"Flamencos de pico blanco y negro", total:125, nota:"100 %: 100. Dispárales y sueltan paquete vendible.", jesus:"flamencos de la casa de Halloween vistos ✅"},
+  {id:"exp-submarinos", nombre:"Descubrimientos submarinos", total:33, nota:"100 %: los 33."},
+  {id:"exp-lecturas", nombre:"Revistas, libros y cómics", total:27, nota:"Con intercambios, 100 %: 30 entre ambos."},
+  {id:"exp-intercambios", nombre:"Intercambios de libros", total:7},
+  {id:"exp-meditaciones", nombre:"Puntos de meditación", total:18, nota:"En 10 zonas; 100 %: 15. Meditar sube la concentración."},
+  {id:"exp-botellas", nombre:"Mensajes en botella", total:6, nota:"En playas y costas. Opcional."},
+  {id:"exp-playlists", nombre:"Listas de reproducción únicas", total:2, nota:"Escanear 5 folletos o pósteres. Opcional."}]},
+ {id:"estilos", icono:"💎", titulo:"Estilos y cosméticos", totalJuego:79, requisito:"100 %: 70 combinados", nota:"Revistas y relojes repartidos por el mapa desbloquean estilos.", items:[
+  {id:"est-relojes", nombre:"Relojes de lujo equipables", total:34},
+  {id:"est-tatuajes", nombre:"Tatuajes de revista", total:17},
+  {id:"est-lucia", nombre:"Estilos de revista para Lucía", total:15},
+  {id:"est-jason", nombre:"Estilos de revista para Jason", total:13}]},
+ {id:"acrobacias", icono:"🪂", titulo:"Acrobacias", totalJuego:397, requisito:"100 %: 300 combinadas", nota:"Saltos y vuelos con vehículos o paracaídas.", items:[
+  {id:"acr-puentes", nombre:"Vuelos bajo puentes", total:202},
+  {id:"acr-saltos", nombre:"Saltos acrobáticos", total:130},
+  {id:"acr-cuchillo", nombre:"Vuelos a cuchillo", total:40},
+  {id:"acr-base", nombre:"Saltos BASE", total:25}]},
+ {id:"compendio-vehiculos", icono:"🚗", titulo:"Compendio · Vehículos", totalJuego:558, requisito:"Opcional", nota:"277 modelos base + ~280 variantes destacadas + 5 de Wyman. Se registran conduciendo o escaneando.", items:[
+  {id:"veh-furgonetas", nombre:"Furgonetas", total:14, jesus:"13/14 en mi partida ✅"},
+  {id:"veh-camionetas", nombre:"Camionetas", total:17, jesus:"13/17 en mi partida ✅"},
+  {id:"veh-industriales", nombre:"Industriales", total:6, jesus:"3/6 en mi partida ✅"},
+  {id:"veh-deportivos", nombre:"Deportivos", total:13, jesus:"1/13 · Bravado Banshee ✅"},
+  {id:"veh-resto", nombre:"Resto de clases del compendio", total:null, nota:"Pendiente de mis capturas del juego."}]},
+ {id:"compendio-fauna", icono:"🦩", titulo:"Compendio · Fauna", totalJuego:255, requisito:"Opcional", nota:"Aves, mamíferos, peces, reptiles, fauna marina y domésticos: se estudian observándolos.", items:[
+  {id:"fauna-perros-gatos", nombre:"Perros y gatos", total:34, jesus:"20/34 en mi partida ✅"},
+  {id:"fauna-especies", nombre:"Especies por observar", total:255}]},
+ {id:"compendio-armas", icono:"🔫", titulo:"Compendio · Armas y equipo", totalJuego:208, requisito:"Opcional", nota:"Armas y variantes más equipamiento táctico.", items:[
+  {id:"arm-fuego", nombre:"Armas de fuego", total:53, jesus:"armería Zenon's y lanzacohetes vistos ✅"},
+  {id:"arm-cuerpo", nombre:"Cuerpo a cuerpo", total:9},
+  {id:"arm-explosivos", nombre:"Explosivos", total:4},
+  {id:"arm-variantes", nombre:"Variantes únicas", total:130},
+  {id:"arm-equipo", nombre:"Equipamiento", total:12}]},
+ {id:"cajas-codigos", icono:"🔐", titulo:"Cajas fuertes y códigos", totalJuego:null, requisito:"—", nota:"Códigos probados en mi partida, tarjeta a tarjeta abajo.", items:[
+  {id:"caja-0135", nombre:"Caja fuerte código 0135", total:null, jesus:"probada: dinero + carta Leroy Rook ✅"},
+  {id:"caja-puerto", nombre:"Caja fuerte oficina del puerto", total:null, jesus:"probada: +537 $ ✅"}]},
+ {id:"tiendas-actividades", icono:"🏪", titulo:"Tiendas, actividades y secretos", totalJuego:null, requisito:"—", nota:"Lo que voy probando en directo, sin mezclar con coleccionables.", items:[
+  {id:"tia-tiendas", nombre:"Tiendas y servicios visitados", total:null, jesus:"ropa Little Cuba, empeños Avery, Xero, Chuck's Tackle ✅"},
+  {id:"tia-actividades", nombre:"Actividades y negocios", total:null, jesus:"gimnasio DYNAMO, Killtelligence ✅"},
+  {id:"tia-secretos", nombre:"Secretos y guiños", total:null, jesus:"carteles Spire Theatre ✅"},
+  {id:"tia-botin", nombre:"Botín escondido", total:null, jesus:"cartera 185 $ en tejado ✅"}]},
+ {id:"misiones-trucos", icono:"🎬", titulo:"Misiones y trucos", totalJuego:null, requisito:"—", nota:"Historia y trucos de mando PS5, por probar en mi partida.", items:[
+  {id:"mis-historia", nombre:"Misiones e historia", total:null},
+  {id:"mis-trucos", nombre:"Trucos de mando PS5 probados", total:null}]}
+];
