@@ -130,6 +130,7 @@
       var vids = [];
       if(d.videoInstagram) vids.push('<a href="'+esc(d.videoInstagram)+'">reel en Instagram</a>');
       if(d.videoYoutube) vids.push('<a href="'+esc(d.videoYoutube)+'">Short en YouTube</a>');
+      if(d.videoTwitch) vids.push('<a href="'+esc(d.videoTwitch)+'">directo en Twitch</a>');
       if(vids.length) h += "<p>🎬 Míralo en vídeo: "+vids.join(" · ")+"</p>";
       if(d.verificado) h += "<p><small>Verificado el "+esc(d.verificado)+" en mi gameplay.</small></p>";
       return h + "</article>";
