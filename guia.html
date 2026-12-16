@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía GTA VI por capítulos · ChechuLykaonYT</title>
+<meta name="description" content="Guía consultable de GTA VI en español: dinero, perdibles, coleccionables, vehículos, códigos por regiones y checklist del 100%, con aviso de spoilers.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#0b1026 0%,#1b0f2e 55%,#062a2a 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:32px 16px}
+  main{width:100%;max-width:640px}
+  .avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 14px;display:block;object-fit:cover;object-position:top center;background:#fff;box-shadow:0 0 32px rgba(255,46,136,.45)}
+  h1{font-size:26px;letter-spacing:.5px;text-align:center}
+  .tag{color:#cfd8ff;margin:8px 0 20px;font-size:15px;line-height:1.5;text-align:center}
+  .spoiler{background:rgba(255,176,46,.14);border:1px solid rgba(255,176,46,.6);border-radius:16px;padding:16px 18px;margin:14px 0;font-size:15px;line-height:1.6;color:#ffe9c4}
+  .spoiler strong{color:#fff}
+  .search{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;color:#fff;padding:14px 16px;font-size:16px;margin:6px 0 14px}
+  .search::placeholder{color:#8f9bbd}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  nav a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+  nav a:hover{background:rgba(255,46,136,.25);border-color:#ff2e88}
+  section{margin:26px 0}
+  section h2{font-size:21px;margin-bottom:6px}
+  .intro{color:#cfd8ff;font-size:14px;line-height:1.6;margin-bottom:12px}
+  .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 18px;margin:10px 0}
+  .card h3{font-size:16px;margin-bottom:5px}
+  .card p{color:#e6ebff;font-size:14px;line-height:1.6}
+  .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;margin-bottom:8px}
+  .badge.probado{background:rgba(46,255,170,.16);border:1px solid rgba(46,255,170,.5);color:#9dffd9}
+  .badge.por-probar{background:rgba(255,176,46,.12);border:1px solid rgba(255,176,46,.5);color:#ffd9a0}
+  .vacio{color:#cfd8ff;text-align:center;padding:24px 0;display:none}
+  .back{display:block;text-align:center;margin:24px 0 8px;color:#cfd8ff}
+  footer{margin-top:28px;color:#8f9bbd;font-size:13px;line-height:1.6;text-align:center}
+  footer a{color:#cfd8ff}
+</style>
+</head>
+<body>
+<main>
+  <img class="avatar" src="avatar.png" alt="@ChechuLykaonYT">
+  <h1>📖 Guía GTA VI por capítulos</h1>
+  <p class="tag">Dinero, perdibles, coleccionables, vehículos, códigos y el 100%, para consultar desde el móvil mientras juegas.</p>
+
+  <div class="spoiler">
+    <strong>⚠️ AVISO DE SPOILERS:</strong> las secciones de dinero del capítulo 1, perdibles y checklist mencionan capítulos y momentos de la historia. Si aún no has llegado ahí y no quieres saber nada, quédate en coleccionables, dinero, vehículos y códigos, que no revelan trama.
+  </div>
+
+  <p class="tag">Cómo leerla: cada dato lleva su estado. <strong>✅ Probado en mi partida</strong> es lo que ya verifiqué jugando en directo; <strong>🧪 Por probar</strong> viene de guías de la comunidad, reescrito con mis palabras, y lo iré confirmando en mis directos. Si un parche cambia algo, lo corrijo aquí.</p>
+
+  <input class="search" id="buscador" type="search" placeholder="🔎 Busca: código, coche, perdible, flamencos…" aria-label="Buscar en la guía">
+  <nav id="indice"></nav>
+  <div id="guia"></div>
+  <p class="vacio" id="vacio">Nada por aquí con esa búsqueda. Prueba con otra palabra 🌴</p>
+
+  <a class="back" href="codigos.html">🔑 Códigos y secretos probados en mi partida</a>
+  <a class="back" href="index.html">← Todos mis enlaces</a>
+
+  <footer>
+    Cultura urbana: <a href="https://www.instagram.com/funkmamma/">@funkmamma</a><br>
+    Audiovisual: <a href="https://www.instagram.com/cs_audiovisual_madrid/">@cs_audiovisual_madrid</a><br>
+    Hecho con cariño en Leonida 🌴
+  </footer>
+</main>
+<script src="guia-datos.js"></script>
+<script>
+(function(){
+  var secciones = window.GUIA || [];
+  function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  document.getElementById("indice").innerHTML = secciones.map(function(s){
+    return '<a href="#'+esc(s.id)+'">'+esc(s.icono)+" "+esc(s.titulo.split(":")[0])+"</a>";
+  }).join("");
+  function render(q){
+    var total = 0;
+    var html = secciones.map(function(s){
+      var items = s.items.filter(function(it){
+        return !q || norm(s.titulo+" "+it.t+" "+it.d).indexOf(q) !== -1;
+      });
+      if(!items.length) return "";
+      total += items.length;
+      var h = '<section id="'+esc(s.id)+'"><h2>'+esc(s.icono)+" "+esc(s.titulo)+"</h2>";
+      h += '<p class="intro">'+esc(s.intro)+"</p>";
+      h += items.map(function(it){
+        var badge = it.estado === "probado"
+          ? '<span class="badge probado">✅ Probado en mi partida</span>'
+          : '<span class="badge por-probar">🧪 Por probar en directo</span>';
+        return '<article class="card">'+badge+"<h3>"+esc(it.t)+"</h3><p>"+esc(it.d)+"</p></article>";
+      }).join("");
+      return h + "</section>";
+    }).join("");
+    document.getElementById("guia").innerHTML = html;
+    document.getElementById("vacio").style.display = total ? "none" : "block";
+  }
+  document.getElementById("buscador").addEventListener("input", function(){
+    render(norm(this.value.trim()));
+  });
+  render("");
+})();
+</script>
+</body>
+</html>
