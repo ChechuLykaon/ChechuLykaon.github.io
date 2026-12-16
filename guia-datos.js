@@ -127,5 +127,24 @@ window.GUIA = [
     {t:"Estilos y lecturas", d:"70/79 estilos y 30/34 libros.", estado:"por-probar"},
     {t:"Minijuegos y deportes", d:"Al menos una victoria o uso en carreras, drones, pesca con Cal, caza, tiro, deportes y clubs.", estado:"por-probar"}
   ]
+},
+{
+  id: "curiosidades", icono: "🎬", titulo: "Curiosidades y referencias de la saga",
+  spoiler: true,
+  intro: "⚠️ Algunas entradas mencionan finales de entregas clásicas (avisado en cada una). Guiños al cine, hechos reales, marcas satíricas y easter eggs de toda la saga, reescritos con mis palabras. Lo que se pueda cazar en Leonida lo iré verificando en directo; hasta entonces va marcado por probar.",
+  items: [
+    {t:"Vice City 2002 · El apartamento 3C", d:"En Ocean Beach había un apartamento sin señalizar con el baño cubierto de sangre y una motosierra dentro: guiño a Scarface (1983). A cazar si Leonida esconde su versión en GTA VI.", estado:"por-probar"},
+    {t:"Vice City 2002 · La mansión de la doble escalinata ⚠️ spoiler del clásico", d:"La mansión de Starfish Island copiaba la casa de Tony Montana en Scarface (1983): escalinata curva, despacho con monitores y tiroteo final. ¿Qué mansión de Leonida esconde el guiño?", estado:"por-probar"},
+    {t:"Vice City 2002 · Detectives de traje claro", d:"Con tres estrellas aparecían dos detectives encubiertos de traje claro y camiseta pastel en un deportivo, guiño a Corrupción en Miami (1984). Por comprobar qué manda Leonida con tres estrellas.", estado:"por-probar"},
+    {t:"Vice City 2002 · El huevo de Pascua literal", d:"Saltando desde una azotea cerca del helipuerto de las noticias atravesabas una ventana sin colisión y llegabas a una sala con un huevo gigante y cartel de Happy Easter. A probar paredes sospechosas en Leonida.", estado:"por-probar"},
+    {t:"San Andreas · Pie Grande, de mito a oficial", d:"En 2004 medio internet lo buscaba en los bosques y Rockstar confirmó que no existía; en GTA V acabó siendo misión y transformación con peyotes dorados. En mi partida ya tengo referencia de Big Foot por Grassrivers, por seguir en directo.", estado:"por-probar"},
+    {t:"San Andreas · «Aquí arriba no hay easter eggs. Vete»", d:"Cartel meta en lo alto del puente Gant, solo accesible volando, y placa abajo con los megas y polígonos del puente. En Leonida ya pillé carteles de cine con doble sentido en directo.", estado:"por-probar"},
+    {t:"GTA IV · El corazón de la estatua", d:"La Estatua de la Felicidad cambia la antorcha por un café para llevar y dentro, tras la puerta que avisa de que no hay contenido oculto, late un corazón gigante sujeto con cadenas.", estado:"por-probar"},
+    {t:"GTA V · Mural del Chiliad y ovni de las 03:00", d:"Mural con ojo, ovni, huevo roto y mochila propulsora en el teleférico; con el 100%, de madrugada y con tormenta, un platillo aparece sobre la cima. El listón de misterio para Leonida.", estado:"por-probar"},
+    {t:"GTA V · Fantasma del Monte Gordo", d:"Entre las 23:00 y las 00:00 se manifiesta un espectro sobre una roca, conectado con un misterio de asesinato inspirado en un caso real de Los Ángeles de 1947.", estado:"por-probar"},
+    {t:"GTA V · Guiños que se activan solos", d:"Evento al atardecer en un acantilado estilo Thelma & Louise (1991), maletín en el desierto estilo No es país para viejos (2007) y chaqueta blanca con escorpión dorado estilo Drive (2011) en tiendas de ropa.", estado:"por-probar"},
+    {t:"Marcas satíricas de la saga", d:"Lifeinvader (red social que vende datos), iFruit (móvil con logo mordido), Bleeter (microblog narcisista), FIB/IAA, Maze Bank y Weazel News. Inventario en directo de cuáles vuelven en Leonida y cuáles son nuevas.", estado:"por-probar"},
+    {t:"Tres universos, una ciudad que vuelve", d:"La saga vive en universos 2D, 3D y HD: los protagonistas no se cruzan, pero ciudades, marcas y leyendas viajan entre eras. Vice City (2002) renace en Leonida: cada rincón puede esconder un guiño a 1986.", estado:"por-probar"}
+  ]
 }
 ];
