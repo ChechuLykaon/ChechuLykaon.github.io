@@ -64,13 +64,18 @@
   <section class="mapwrap" id="mapa">
     <h2>🗺️ Mi mapa de descubrimientos</h2>
     <p class="mapnote">Sobre el mapa oficial de Leonida: cada pin es algo que he encontrado y probado en mi partida, situado por zona verificada. Lo que aún no sé ubicar va en la lista de «por ubicar», sin inventar posición. Toca un pin para ir a su tarjeta.</p>
-    <div class="filters" id="filtros">
-      <button data-cat="todo" class="active">Todo</button>
-      <button data-cat="codigos">🔑 Códigos</button>
-      <button data-cat="secretos">👀 Secretos</button>
-      <button data-cat="coleccionables">🃏 Coleccionables</button>
-      <button data-cat="armas-vehiculos">🚔 Armas y vehículos</button>
-    </div>
+    <input id="buscador" type="search" placeholder="🔎 Busca por nombre, zona o apartado…" aria-label="Buscar en el mapa" style="width:100%;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(7,3,26,.8);color:#fff;margin-bottom:12px;font-size:15px">
+    <div class="filters" id="filtros"></div>
+    <div class="unlocated"><h3>🧭 Apartados de escaneo del juego</h3>
+    <ul>
+      <li>🔐 <strong>Cajas fuertes y códigos</strong> — cajas por regiones y puertas con clave</li>
+      <li>🃏 <strong>Coleccionables</strong> — cartas 480 · WAiNK 108 · flamencos 125 · perros y gatos 34 · murales · relojes · meditaciones 18 · tesoros submarinos 33</li>
+      <li>🚐 <strong>Vehículos escaneados por clase</strong> — furgonetas 13/14 · camionetas 13/17 · industriales 3/6 · especiales, aéreos y encargos</li>
+      <li>🔫 <strong>Armas</strong> — armerías y armas escondidas</li>
+      <li>🏪 <strong>Tiendas y servicios</strong> — ropa, gasolineras, empeños, pesca</li>
+      <li>🏋️ <strong>Actividades y negocios</strong> — gimnasios, caza y venta</li>
+      <li>👀 <strong>Secretos y guiños</strong> · 💵 <strong>Botín y dinero</strong></li>
+    </ul><p class="mapnote">Taxonomía propia a partir de los apartados del juego y de mi partida; cada entrada es algo probado jugando, con su clip e imagen.</p></div>
     <div class="mapbox">
       <img class="mapa" src="media/mapa-leonida.jpg" alt="Mapa oficial de Leonida con los descubrimientos de ChechuLykaonYT marcados" loading="lazy">
       <div id="pines"></div>
@@ -96,25 +101,45 @@
 <script>
 (function(){
   var datos = window.DESCUBRIMIENTOS || [];
-  var iconos = {codigos:"🔑", secretos:"👀", coleccionables:"🃏", "armas-vehiculos":"🚔"};
-  var filtro = "todo";
+  var secciones = [
+    ["todo","🗺️ Todo"],["cajas-codigos","🔐 Cajas y códigos"],["coleccionables","🃏 Coleccionables"],
+    ["vehiculos","🚐 Vehículos"],["armas","🔫 Armas"],["tiendas-servicios","🏪 Tiendas y servicios"],
+    ["actividades-negocios","🏋️ Actividades"],["secretos-guinos","👀 Secretos y guiños"],["botin-dinero","💵 Botín"]];
+  var iconos = {}; secciones.forEach(function(x){iconos[x[0]]=x[1].split(" ")[0];});
+  var filtro = "todo", busqueda = "";
+  document.getElementById("filtros").innerHTML = secciones.map(function(x){
+    var n = x[0]==="todo" ? datos.length : datos.filter(function(d){return d.seccion===x[0];}).length;
+    return '<button data-cat="'+x[0]+'"'+(x[0]==="todo"?' class="active"':'')+'>'+x[1]+' ('+n+')</button>';
+  }).join("");
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  function visibles(){return datos.filter(function(d){return filtro==="todo"||d.categoria===filtro;});}
+  function visibles(){return datos.filter(function(d){
+    var okF = filtro==="todo"||d.seccion===filtro;
+    var txt = (d.titulo+" "+(d.zona||"")+" "+(d.subcategoria||"")+" "+(d.donde||"")).toLowerCase();
+    return okF && (!busqueda || txt.indexOf(busqueda)>-1);
+  });}
   function render(){
     var lista = visibles();
     // Pines solo con zona y posición verificadas
     document.getElementById("pines").innerHTML = lista.filter(function(d){return d.x!=null&&d.y!=null;}).map(function(d){
-      return '<a class="pin" style="left:'+d.x+'%;top:'+d.y+'%" href="#'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'">'+(iconos[d.categoria]||"📍")+'</a>';
+      return '<a class="pin" style="left:'+d.x+'%;top:'+d.y+'%" href="#'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'">'+(iconos[d.seccion]||"📍")+'</a>';
     }).join("");
     // Por ubicar: sin zona verificada, sin inventar posición
     var sinZona = lista.filter(function(d){return d.x==null||d.y==null;});
     document.getElementById("por-ubicar").innerHTML = sinZona.length ?
       "<h3>📍 Por ubicar (probado, zona por confirmar)</h3><ul>" + sinZona.map(function(d){
-        return '<li>'+(iconos[d.categoria]||"📍")+' <a href="#'+esc(d.id)+'">'+esc(d.titulo)+'</a></li>';
+        return '<li>'+(iconos[d.seccion]||"📍")+' <a href="#'+esc(d.id)+'">'+esc(d.titulo)+'</a></li>';
       }).join("") + "</ul>" : "";
     // Tarjetas
-    document.getElementById("tarjetas").innerHTML = lista.map(function(d){
-      var h = '<article class="card" id="'+esc(d.id)+'"><span class="badge">Probado en mi partida ✅</span><h2>'+esc(d.titulo)+'</h2>';
+    var orden = secciones.slice(1).map(function(x){return x[0];});
+    lista = lista.slice().sort(function(a,b){return orden.indexOf(a.seccion)-orden.indexOf(b.seccion);});
+    var secActual = "";
+    document.getElementById("tarjetas").innerHTML = (lista.length?lista.map(function(d){
+      var cab = "";
+      if(d.seccion!==secActual){ secActual=d.seccion;
+        var et = secciones.filter(function(x){return x[0]===d.seccion;})[0];
+        cab = '<h2 style="margin:26px 4px 4px;text-shadow:0 0 14px rgba(255,46,136,.6)">'+(et?et[1]:d.seccion)+'</h2>';
+      }
+      var h = cab + '<article class="card" id="'+esc(d.id)+'"><span class="badge">Probado en mi partida ✅</span>'+(d.subcategoria?' <span class="badge">'+esc(d.subcategoria)+'</span>':'')+'<h2>'+esc(d.titulo)+'</h2>';
       if(d.imagen) h += '<img class="foto" src="'+esc(d.imagen)+'" alt="'+esc(d.titulo)+'" loading="lazy">';
       if(d.clip) h += '<video class="clip" controls preload="none" playsinline'+(d.imagen?' poster="'+esc(d.imagen)+'"':'')+' src="'+esc(d.clip)+'"></video>';
       if(d.zona) h += "<p><strong>Zona:</strong> "+esc(d.zona)+"</p>";
@@ -128,7 +153,7 @@
       if(vids.length) h += "<p>🎬 Míralo en vídeo: "+vids.join(" · ")+"</p>";
       if(d.verificado) h += "<p><small>Verificado el "+esc(d.verificado)+" en mi gameplay.</small></p>";
       return h + "</article>";
-    }).join("");
+    }).join(""):'<p class="tag">Sin resultados para esa búsqueda.</p>');
   }
   document.getElementById("filtros").addEventListener("click", function(e){
     if(e.target.tagName!=="BUTTON") return;
@@ -137,7 +162,14 @@
     for(var i=0;i<bs.length;i++) bs[i].classList.toggle("active", bs[i]===e.target);
     render();
   });
+  document.getElementById("buscador").addEventListener("input", function(){
+    busqueda = this.value.trim().toLowerCase(); render();
+  });
   render();
+  if(location.hash){
+    var el = document.getElementById(location.hash.slice(1));
+    if(el) setTimeout(function(){el.scrollIntoView();},50);
+  }
 })();
 </script>
 </body>

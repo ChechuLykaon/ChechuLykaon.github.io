@@ -13,8 +13,9 @@ ese fichero: añadir un descubrimiento = añadir una entrada, sin reescribir HTM
    zona no consta, `zona: null, x: null, y: null` y sale en «por ubicar» sin
    inventar posición. Nada de datos de Neonida City ni de terceros: si un
    descubrimiento viene de la comunidad, se prueba en la partida y se acredita.
-4. **Pin + tarjeta**: entrada en `datos.js` con categoría
-   (`codigos`/`secretos`/`coleccionables`/`armas-vehiculos`), título, zona,
+4. **Pin + tarjeta**: entrada en `datos.js` con sección propia según apartados de escaneo del juego
+   (`cajas-codigos`/`coleccionables`/`vehiculos` por clase/`armas`/`tiendas-servicios`/
+   `actividades-negocios`/`secretos-guinos`/`botin-dinero`) y `subcategoria`, título, zona,
    posición x/y en % sobre el mapa oficial de Leonida `media/mapa-leonida.jpg` (solo con zona verificada),
    dónde, código, recompensa, cómo y fecha de verificación. **Sin enlaces
    directos a VOD de Twitch** (desaparecen con el tiempo): cada tarjeta lleva
