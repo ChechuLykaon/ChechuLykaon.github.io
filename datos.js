@@ -464,7 +464,7 @@ window.VERIFICADOR = [
  {id:"cromos", icono:"🃏", titulo:"Cromos y cartas", totalJuego:480, requisito:"100 %: 15 de 18 sets completos", nota:"Se recogen en edificios y cajas; venderlos en empeños no borra el progreso.", items:[
   {id:"cromos-flamingos", nombre:"Vice City Flamingos", total:24, nota:"Set de fútbol americano; localizaciones por ubicar en directo (la guía no las detalla)."},
   {id:"cromos-narcos", nombre:"Vice City Narcos", total:24, nota:"Set local de Vice City; localizaciones por ubicar en directo (la guía no las detalla)."},
-  {id:"cromos-manatees", nombre:"Vice City Manatees", total:24},
+  {id:"cromos-manatees", nombre:"Vice City Manatees", total:24, nota:"Set de béisbol/hockey; localizaciones por ubicar en directo (la guía no las detalla)."},
   {id:"cromos-vc-futbol", nombre:"Vice City Club de Fútbol", total:30},
   {id:"cromos-swingers", nombre:"Liberty City Swingers", total:24},
   {id:"cromos-penetrators", nombre:"Liberty City Penetrators", total:24},
