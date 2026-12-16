@@ -81,7 +81,7 @@
       <div id="pines"></div>
     </div>
     <p class="mapcredit">Mapa oficial de Leonida</p>
-    <div class="unlocated" id="por-ubicar"></div>
+    <div class="unlocated" id="checklist"></div><div class="unlocated" id="por-ubicar"></div>
   </section>
 
   <div id="tarjetas"></div>
@@ -162,6 +162,18 @@
     for(var i=0;i<bs.length;i++) bs[i].classList.toggle("active", bs[i]===e.target);
     render();
   });
+  // Checklist completo: contador por sección, conseguido solo verificado
+  document.getElementById("checklist").innerHTML = "<h3>✅ Checklist de escaneo · mi progreso</h3>" +
+    (window.CHECKLIST||[]).map(function(sec){
+      return "<p style='margin:10px 0 2px'><strong>"+sec.icono+" "+esc(sec.titulo)+"</strong></p><ul>"+
+      sec.items.map(function(it){
+        var marca = it.estado==="conseguido"?"✅":(it.estado==="por-probar"?"🧪":"⬜");
+        var cuenta = it.total!=null ? " — "+(it.conseguido==null?"?":it.conseguido)+"/"+it.total
+                     : (it.conseguido!=null ? " — "+it.conseguido+" en mi partida" : " — pendiente de captura");
+        return "<li>"+marca+" "+esc(it.nombre)+cuenta+"</li>";
+      }).join("")+"</ul>";
+    }).join("") +
+    '<p class="mapnote">✅ conseguido verificado en mi partida · 🧪 por probar · ⬜ pendiente. Se actualiza con mis capturas del juego.</p>';
   document.getElementById("buscador").addEventListener("input", function(){
     busqueda = this.value.trim().toLowerCase(); render();
   });
