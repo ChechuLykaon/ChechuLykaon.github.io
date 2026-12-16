@@ -6,34 +6,48 @@
 <title>Códigos y secretos · ChechuLykaonYT</title>
 <meta name="description" content="Códigos, cajas fuertes y secretos de GTA VI probados en la partida de ChechuLykaonYT, con mapa esquemático propio de descubrimientos.">
 <style>
+  :root{--pink:#ff2e88;--cyan:#22d3ee;--violet:#a855f7;--ink:#07031a;--card:rgba(16,8,42,.78);--line:rgba(34,211,238,.35);--muted:#c9d4ff;--text:#f4f7ff}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#0b1026 0%,#1b0f2e 55%,#062a2a 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:32px 16px}
-  main{width:100%;max-width:560px}
-  .avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 14px;display:block;object-fit:cover;object-position:top center;background:#fff;box-shadow:0 0 32px rgba(255,46,136,.45)}
-  h1{font-size:26px;letter-spacing:.5px;text-align:center}
-  .tag{color:#cfd8ff;margin:8px 0 28px;font-size:15px;line-height:1.5;text-align:center}
-  .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px;margin:14px 0}
-  .card h2{font-size:19px;margin-bottom:6px}
-  .badge{display:inline-block;background:rgba(46,255,170,.16);border:1px solid rgba(46,255,170,.5);color:#9dffd9;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin-bottom:12px}
-  .card p{color:#e6ebff;font-size:15px;line-height:1.6;margin:6px 0}
-  .card strong{color:#fff}
-  .code{font-size:30px;font-weight:800;letter-spacing:6px;text-align:center;background:rgba(0,0,0,.35);border:1px dashed rgba(255,255,255,.35);border-radius:12px;padding:12px;margin:14px 0}
-  .card a{color:#9fd8ff}
-  .mapwrap{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;margin:14px 0}
-  .mapwrap h2{font-size:19px;margin-bottom:6px}
-  .mapnote{color:#cfd8ff;font-size:13px;line-height:1.5;margin-bottom:12px}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:32px 16px;background:
+    radial-gradient(600px 320px at 85% -5%,rgba(255,46,136,.38),transparent 60%),
+    radial-gradient(560px 320px at 5% 8%,rgba(34,211,238,.30),transparent 60%),
+    radial-gradient(700px 420px at 50% 110%,rgba(168,85,247,.32),transparent 65%),
+    linear-gradient(180deg,#050218 0%,#12062e 45%,#03182b 100%);background-attachment:fixed}
+  body::before{content:"";position:fixed;inset:auto 0 0 0;height:38vh;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 34px,rgba(34,211,238,.10) 34px 35px),linear-gradient(180deg,transparent,rgba(255,46,136,.12));transform:perspective(300px) rotateX(58deg);transform-origin:bottom;opacity:.55}
+  main{width:100%;position:relative;z-index:1}
+  .avatar{border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:3px solid var(--pink);box-shadow:0 0 0 3px rgba(34,211,238,.75),0 0 34px rgba(255,46,136,.75),0 0 70px rgba(168,85,247,.45)}
+  h1{font-family:"Arial Black",Impact,system-ui,sans-serif;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:0 0 6px rgba(255,46,136,.95),0 0 18px rgba(255,46,136,.75),3px 3px 0 rgba(34,211,238,.85),0 0 42px rgba(168,85,247,.6)}
+  h2,h3{color:#fff}
+  .tag{color:var(--muted);line-height:1.55}
+  footer{margin-top:32px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
+  footer a,.back{color:#7dd3fc}
+  footer a:hover,.back:hover{color:#fda4af;text-shadow:0 0 12px rgba(255,46,136,.8)}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  main{max-width:560px}
+  .avatar{width:110px;height:110px;margin:0 auto 14px;display:block}
+  h1{font-size:25px;text-align:center}
+  .tag{margin:10px 0 28px;font-size:15px;text-align:center}
+  .card,.mapwrap{background:linear-gradient(150deg,rgba(255,46,136,.10),var(--card) 40%,rgba(34,211,238,.10));border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 0 22px rgba(168,85,247,.20),inset 0 0 24px rgba(34,211,238,.06)}
+  .card h2,.mapwrap h2{font-size:19px;margin-bottom:8px;text-shadow:0 0 14px rgba(34,211,238,.55)}
+  .badge{display:inline-block;background:rgba(46,255,170,.14);border:1px solid rgba(46,255,170,.65);color:#a7f3d0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin-bottom:12px;box-shadow:0 0 14px rgba(46,255,170,.25)}
+  .card p{color:#e8edff;font-size:15px;line-height:1.65;margin:6px 0}
+  .code{font-family:"Arial Black",Impact,monospace;font-size:32px;letter-spacing:7px;text-align:center;color:#a5f3fc;background:rgba(2,6,23,.72);border:1px solid var(--cyan);border-radius:12px;padding:12px;margin:14px 0;text-shadow:0 0 8px rgba(34,211,238,.95),0 0 24px rgba(34,211,238,.6);box-shadow:0 0 22px rgba(34,211,238,.35),inset 0 0 18px rgba(34,211,238,.14)}
+  .card a,.unlocated a{color:#7dd3fc}
+  .mapnote{color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:12px}
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-  .filters button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
-  .filters button.active{background:rgba(255,46,136,.25);border-color:#ff2e88}
-  svg.map{width:100%;height:auto;display:block}
-  .pin{cursor:pointer}
-  .unlocated{margin-top:12px}
-  .unlocated h3{font-size:15px;margin-bottom:6px}
-  .unlocated li{color:#e6ebff;font-size:14px;line-height:1.6;margin-left:18px}
-  .unlocated a{color:#9fd8ff}
-  .back{display:block;text-align:center;margin:24px 0 8px;color:#cfd8ff}
-  footer{margin-top:28px;color:#8f9bbd;font-size:13px;line-height:1.6;text-align:center}
-  footer a{color:#cfd8ff}
+  .filters button{background:rgba(7,3,26,.75);border:1px solid var(--line);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+  .filters button.active{background:rgba(255,46,136,.30);border-color:var(--pink);box-shadow:0 0 16px rgba(255,46,136,.5)}
+  svg.map{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 0 26px rgba(34,211,238,.28)}
+  svg.map rect{fill:#041e33}
+  svg.map path{fill:#102a4d;stroke:#22d3ee;filter:drop-shadow(0 0 5px rgba(34,211,238,.8))}
+  svg.map ellipse{fill:rgba(168,85,247,.35)}
+  svg.map text{fill:#e0f2fe}
+  .pin{cursor:pointer;filter:drop-shadow(0 0 7px rgba(255,46,136,.95))}
+  .unlocated{margin-top:12px}.unlocated h3{font-size:15px;margin-bottom:6px}
+  .unlocated li{color:#e8edff;font-size:14px;line-height:1.65;margin-left:18px}
+  .back{display:block;text-align:center;margin:24px 0 8px}
 </style>
 </head>
 <body>

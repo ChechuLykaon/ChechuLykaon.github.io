@@ -6,32 +6,46 @@
 <title>Guía GTA VI por capítulos · ChechuLykaonYT</title>
 <meta name="description" content="Guía consultable de GTA VI en español: dinero, perdibles, coleccionables, vehículos, códigos por regiones y checklist del 100%, con aviso de spoilers.">
 <style>
+  :root{--pink:#ff2e88;--cyan:#22d3ee;--violet:#a855f7;--ink:#07031a;--card:rgba(16,8,42,.78);--line:rgba(34,211,238,.35);--muted:#c9d4ff;--text:#f4f7ff}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#0b1026 0%,#1b0f2e 55%,#062a2a 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:32px 16px}
-  main{width:100%;max-width:640px}
-  .avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 14px;display:block;object-fit:cover;object-position:top center;background:#fff;box-shadow:0 0 32px rgba(255,46,136,.45)}
-  h1{font-size:26px;letter-spacing:.5px;text-align:center}
-  .tag{color:#cfd8ff;margin:8px 0 20px;font-size:15px;line-height:1.5;text-align:center}
-  .spoiler{background:rgba(255,176,46,.14);border:1px solid rgba(255,176,46,.6);border-radius:16px;padding:16px 18px;margin:14px 0;font-size:15px;line-height:1.6;color:#ffe9c4}
-  .spoiler strong{color:#fff}
-  .search{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;color:#fff;padding:14px 16px;font-size:16px;margin:6px 0 14px}
-  .search::placeholder{color:#8f9bbd}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:32px 16px;background:
+    radial-gradient(600px 320px at 85% -5%,rgba(255,46,136,.38),transparent 60%),
+    radial-gradient(560px 320px at 5% 8%,rgba(34,211,238,.30),transparent 60%),
+    radial-gradient(700px 420px at 50% 110%,rgba(168,85,247,.32),transparent 65%),
+    linear-gradient(180deg,#050218 0%,#12062e 45%,#03182b 100%);background-attachment:fixed}
+  body::before{content:"";position:fixed;inset:auto 0 0 0;height:38vh;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 34px,rgba(34,211,238,.10) 34px 35px),linear-gradient(180deg,transparent,rgba(255,46,136,.12));transform:perspective(300px) rotateX(58deg);transform-origin:bottom;opacity:.55}
+  main{width:100%;position:relative;z-index:1}
+  .avatar{border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:3px solid var(--pink);box-shadow:0 0 0 3px rgba(34,211,238,.75),0 0 34px rgba(255,46,136,.75),0 0 70px rgba(168,85,247,.45)}
+  h1{font-family:"Arial Black",Impact,system-ui,sans-serif;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:0 0 6px rgba(255,46,136,.95),0 0 18px rgba(255,46,136,.75),3px 3px 0 rgba(34,211,238,.85),0 0 42px rgba(168,85,247,.6)}
+  h2,h3{color:#fff}
+  .tag{color:var(--muted);line-height:1.55}
+  footer{margin-top:32px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
+  footer a,.back{color:#7dd3fc}
+  footer a:hover,.back:hover{color:#fda4af;text-shadow:0 0 12px rgba(255,46,136,.8)}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  main{max-width:640px}
+  .avatar{width:110px;height:110px;margin:0 auto 14px;display:block}
+  h1{font-size:25px;text-align:center}
+  .tag{margin:10px 0 20px;font-size:15px;text-align:center}
+  .spoiler{background:linear-gradient(135deg,rgba(255,176,46,.20),rgba(255,46,136,.12));border:1px solid rgba(255,176,46,.75);border-radius:16px;padding:16px 18px;margin:14px 0;font-size:15px;line-height:1.65;color:#ffedd5;box-shadow:0 0 22px rgba(255,176,46,.22)}
+  .search{width:100%;background:rgba(7,3,26,.82);border:1px solid var(--line);border-radius:14px;color:#fff;padding:14px 16px;font-size:16px;margin:6px 0 14px;box-shadow:0 0 18px rgba(34,211,238,.18)}
+  .search::placeholder{color:#9fb0dd}
   nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-  nav a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
-  nav a:hover{background:rgba(255,46,136,.25);border-color:#ff2e88}
-  section{margin:26px 0}
-  section h2{font-size:21px;margin-bottom:6px}
-  .intro{color:#cfd8ff;font-size:14px;line-height:1.6;margin-bottom:12px}
-  .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 18px;margin:10px 0}
+  nav a{background:rgba(7,3,26,.75);border:1px solid var(--line);color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+  nav a:hover{border-color:var(--pink);box-shadow:0 0 16px rgba(255,46,136,.5)}
+  section{margin:28px 0}
+  section h2{font-size:21px;margin-bottom:6px;text-shadow:0 0 16px rgba(255,46,136,.55)}
+  .intro{color:var(--muted);font-size:14px;line-height:1.65;margin-bottom:12px}
+  .card{background:linear-gradient(150deg,rgba(255,46,136,.09),var(--card) 42%,rgba(34,211,238,.09));border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0;box-shadow:0 0 18px rgba(168,85,247,.16)}
   .card h3{font-size:16px;margin-bottom:5px}
-  .card p{color:#e6ebff;font-size:14px;line-height:1.6}
-  .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;margin-bottom:8px}
-  .badge.probado{background:rgba(46,255,170,.16);border:1px solid rgba(46,255,170,.5);color:#9dffd9}
-  .badge.por-probar{background:rgba(255,176,46,.12);border:1px solid rgba(255,176,46,.5);color:#ffd9a0}
-  .vacio{color:#cfd8ff;text-align:center;padding:24px 0;display:none}
-  .back{display:block;text-align:center;margin:24px 0 8px;color:#cfd8ff}
-  footer{margin-top:28px;color:#8f9bbd;font-size:13px;line-height:1.6;text-align:center}
-  footer a{color:#cfd8ff}
+  .card p{color:#e8edff;font-size:14px;line-height:1.65}
+  .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;margin-bottom:8px}
+  .badge.probado{background:rgba(46,255,170,.14);border:1px solid rgba(46,255,170,.65);color:#a7f3d0}
+  .badge.por-probar{background:rgba(255,176,46,.12);border:1px solid rgba(255,176,46,.6);color:#fde68a}
+  .vacio{color:var(--muted);text-align:center;padding:24px 0;display:none}
+  .back{display:block;text-align:center;margin:24px 0 8px}
 </style>
 </head>
 <body>
