@@ -111,7 +111,10 @@ window.GUIA = [
     {t:"Watson Bay, Grassrivers y Mariana", d:"Safe House La Polilla Negra 1819 · pecio Gabriella 0521 · Palmer Fishing 1886 · Sunrise RV Park 6769 · caravana Cottonmouth Lake 44017 · Pelican Valley: generador + PC CLEAVES + caja 0072 y puerta 0212.", estado:"por-probar"},
     {t:"Keys y norte de Mariana", d:"BURG Outpost submarina 80085 bajo boya amarilla · pecio 4242 y yate volcado 731997 en Belpoint · base IAA escotilla 085355.", estado:"por-probar"},
     {t:"Extrarradio, Leonard y Lummox", d:"Nova Auto Junkyard 7777 · hangar de Pete 3718 · Farm Fix 2121 · Biker Hideout 1982 · lavandería abandonada 62412 · Mount Hailes 1818 · Big Day Motel hab. 115 puerta 4242 · búnker del Presidente 2975 (puerta 010317) · Firewatch 69185 · sala ritual Evergreen 7304.", estado:"por-probar"},
-    {t:"Garajes especiales de Lummox", d:"Grayson 2727 · Moreau 6156 · búnker Frampton 3612 · Red Apple 360782 · Frogswater 120113.", estado:"por-probar"}
+    {t:"Garajes especiales de Lummox", d:"Grayson 2727 · Moreau 6156 · búnker Frampton 3612 · Red Apple 360782 · Frogswater 120113.", estado:"por-probar"},
+    {t:"Key Lento · Moonstone y Brian", d:"Trastienda de Moonstone Boutique 0420 · trastero de Brian 7700. Dato de guía (Vandal vía SomosXbox), por probar en directo.", estado:"por-probar"},
+    {t:"Cómo sacar un código aleatorio", d:"Busca la nota en la oficina, registra a un guardia caído o apunta a un empleado hasta que salga la opción de pedirle el código. El modo enfoque (los dos sticks) resalta las pistas cercanas y el juego recuerda la combinación descubierta en el panel. Fuente: Vandal, por probar.", estado:"por-probar"},
+    {t:"Sin código: explosivos y cajas pequeñas", d:"Las bombas lapa abren cajas sin combinación desde el Cap. 3, pero destruyen parte del botín y activan búsqueda policial. Hay más de 300 cajas en Leonida según Vandal; las pequeñas se fuerzan sin código y guardan poco. Por probar.", estado:"por-probar"}
   ]
 },
 {

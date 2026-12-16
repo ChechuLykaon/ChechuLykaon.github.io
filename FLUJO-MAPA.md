@@ -15,17 +15,29 @@ ese fichero: añadir un descubrimiento = añadir una entrada, sin reescribir HTM
    descubrimiento viene de la comunidad, se prueba en la partida y se acredita.
 4. **Pin + tarjeta**: entrada en `datos.js` con categoría
    (`codigos`/`secretos`/`coleccionables`/`armas-vehiculos`), título, zona,
-   posición x/y 0-100 sobre el esquema propio (solo con zona verificada),
-   dónde, código, recompensa, cómo, enlaces al vídeo y fecha de verificación.
+   posición x/y en % sobre el mapa oficial de Leonida `media/mapa-leonida.jpg` (solo con zona verificada),
+   dónde, código, recompensa, cómo y fecha de verificación. **Sin enlaces
+   directos a VOD de Twitch** (desaparecen con el tiempo): cada tarjeta lleva
+   `imagen: "media/<id>.jpg"` y `clip: "media/<id>.mp4"` propios, clip corto
+   de 5-10 s a 640px descargado del tramo del VOD y fotograma representativo,
+   guardados en `media/` del repo. Enlaces a vídeos públicos propios de
+   Instagram/YouTube sí se mantienen.
 5. **Publicación solo con el vídeo ya público**: nunca antes del estreno
    (sin enlaces anticipados). Subir `datos.js` con el flujo GitHub habitual
    (verificar rama main y head, push-files, actualizar registro de
    sincronización) y verificar en vivo HTTP 200 con la entrada nueva.
 
-## Esquema
-El mapa es un esquema propio dibujado por nosotros, etiquetado
-«ESQUEMA PROPIO · NO ES EL MAPA DEL JUEGO». No se copia el mapa de ningún
-tercero. Las zonas nombradas son las regiones oficiales de Leonida.
+## Mapa
+Base: mapa oficial de Leonida aportado por Jesus el 16/12/2026
+(`media/mapa-leonida.jpg`, optimizado para web; original de trabajo en
+`~/workspace/instagram/chechulykaonyt/assets/mapa-leonida-oficial.jpg`).
+Crédito visible en la página: «Mapa oficial de Leonida», sin logos añadidos
+ni deformar la imagen. Los pines van por zona verificada con coordenadas %
+sobre la imagen; sin zona verificada, «por ubicar» sin inventar posición.
+Referencias de coordenadas % (x,y): Little Cuba ≈ (66, 51.6),
+Port Gellhorn ≈ (29-30.5, 38-39.2), Key Lento/Cayo Lento ≈ (57-57.5, 83.8-85.4),
+Watson Bay ≈ (42, 70). Hoja de comprobación visual de pines en
+`~/workspace/proactivity/mapa-oficial/comprobacion-pines.jpg`.
 
 ## Correcciones
 Si un parche cambia un código, se corrige la entrada con fecha.

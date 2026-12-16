@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Códigos y secretos · ChechuLykaonYT</title>
-<meta name="description" content="Códigos, cajas fuertes y secretos de GTA VI probados en la partida de ChechuLykaonYT, con mapa esquemático propio de descubrimientos.">
+<meta name="description" content="Códigos, cajas fuertes y secretos de GTA VI probados en la partida de ChechuLykaonYT, con mapa oficial de Leonida y descubrimientos marcados.">
 <style>
   :root{--pink:#ff2e88;--cyan:#22d3ee;--violet:#a855f7;--ink:#07031a;--card:rgba(16,8,42,.78);--line:rgba(34,211,238,.35);--muted:#c9d4ff;--text:#f4f7ff}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -39,26 +39,31 @@
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
   .filters button{background:rgba(7,3,26,.75);border:1px solid var(--line);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
   .filters button.active{background:rgba(255,46,136,.30);border-color:var(--pink);box-shadow:0 0 16px rgba(255,46,136,.5)}
-  svg.map{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 0 26px rgba(34,211,238,.28)}
-  svg.map rect{fill:#041e33}
-  svg.map path{fill:#102a4d;stroke:#22d3ee;filter:drop-shadow(0 0 5px rgba(34,211,238,.8))}
-  svg.map ellipse{fill:rgba(168,85,247,.35)}
-  svg.map text{fill:#e0f2fe}
-  .pin{cursor:pointer;filter:drop-shadow(0 0 7px rgba(255,46,136,.95))}
+  .mapbox{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 26px rgba(34,211,238,.28);border:1px solid var(--line)}
+  .mapbox img.mapa{width:100%;height:auto;display:block}
+  .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,46,136,.92);border:2px solid #fff;color:#fff;font-size:14px;line-height:26px;text-align:center;text-decoration:none;box-shadow:0 0 14px rgba(255,46,136,.9);z-index:2}
+  .pin:hover,.pin:focus-visible{background:#ff2e88;outline:3px solid var(--cyan);outline-offset:2px}
+  .mapcredit{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
   .unlocated{margin-top:12px}.unlocated h3{font-size:15px;margin-bottom:6px}
   .unlocated li{color:#e8edff;font-size:14px;line-height:1.65;margin-left:18px}
   .back{display:block;text-align:center;margin:24px 0 8px}
+  .card img.foto,.card video.clip{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:10px 0;box-shadow:0 0 18px rgba(34,211,238,.25)}
+  .card video.clip{background:#000}
+  .hero{margin:0 0 22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 26px rgba(255,46,136,.35),0 0 44px rgba(34,211,238,.20)}
+  .hero img{width:100%;height:auto;display:block}
+  .hero figcaption{font-size:11px;color:var(--muted);text-align:center;padding:6px 8px;background:rgba(7,3,26,.72)}
 </style>
 </head>
 <body>
 <main>
+  <figure class="hero"><img src="media/arte-hero-codigos.jpg" alt="Jason y Lucía preparados para la acción"><figcaption>Arte oficial de GTA VI</figcaption></figure>
   <img class="avatar" src="avatar.png" alt="@ChechuLykaonYT">
   <h1>🔑 Códigos y secretos</h1>
   <p class="tag">Cajas fuertes, cartas y botines de GTA VI probados en mi partida. Solo datos verificados jugando, nada de copiar a nadie. El mapa se alimenta de lo que voy descubriendo en mis directos.</p>
 
   <section class="mapwrap" id="mapa">
     <h2>🗺️ Mi mapa de descubrimientos</h2>
-    <p class="mapnote">Esquema propio de Leonida (no es el mapa del juego ni de ninguna web): cada pin es algo que he encontrado y probado en mi partida. Lo que aún no sé ubicar va en la lista de «por ubicar», sin inventar posición.</p>
+    <p class="mapnote">Sobre el mapa oficial de Leonida: cada pin es algo que he encontrado y probado en mi partida, situado por zona verificada. Lo que aún no sé ubicar va en la lista de «por ubicar», sin inventar posición. Toca un pin para ir a su tarjeta.</p>
     <div class="filters" id="filtros">
       <button data-cat="todo" class="active">Todo</button>
       <button data-cat="codigos">🔑 Códigos</button>
@@ -66,22 +71,11 @@
       <button data-cat="coleccionables">🃏 Coleccionables</button>
       <button data-cat="armas-vehiculos">🚔 Armas y vehículos</button>
     </div>
-    <svg class="map" viewBox="0 0 400 460" role="img" aria-label="Esquema de Leonida con pines de descubrimientos">
-      <rect x="0" y="0" width="400" height="460" rx="14" fill="#0a2e3a"/>
-      <path d="M70 30 L300 15 L345 90 L330 200 L360 300 L300 400 L180 435 L90 390 L45 300 L60 180 L40 90 Z" fill="#14532d" stroke="#2ea36b" stroke-width="2"/>
-      <ellipse cx="150" cy="215" rx="72" ry="46" fill="#166534" opacity=".65"/>
-      <path d="M300 400 q40 26 78 20 l-8 26 q-44 4 -78 -22 Z" fill="#14532d" stroke="#2ea36b"/>
-      <g font-family="system-ui,sans-serif" font-size="13" fill="#d9fbe8" font-weight="600">
-        <text x="235" y="70">Mount Kalaga</text>
-        <text x="88" y="140">Ambrosia</text>
-        <text x="95" y="220">Grassrivers</text>
-        <text x="62" y="330">Port Gellhorn</text>
-        <text x="238" y="330">Vice City</text>
-        <text x="268" y="438">Leonida Keys</text>
-      </g>
-      <g id="pines"></g>
-      <text x="200" y="452" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#8f9bbd">ESQUEMA PROPIO · NO ES EL MAPA DEL JUEGO</text>
-    </svg>
+    <div class="mapbox">
+      <img class="mapa" src="media/mapa-leonida.jpg" alt="Mapa oficial de Leonida con los descubrimientos de ChechuLykaonYT marcados" loading="lazy">
+      <div id="pines"></div>
+    </div>
+    <p class="mapcredit">Mapa oficial de Leonida</p>
     <div class="unlocated" id="por-ubicar"></div>
   </section>
 
@@ -110,8 +104,7 @@
     var lista = visibles();
     // Pines solo con zona y posición verificadas
     document.getElementById("pines").innerHTML = lista.filter(function(d){return d.x!=null&&d.y!=null;}).map(function(d){
-      var cx = d.x*4, cy = d.y*4.6;
-      return '<g class="pin"><a href="#'+esc(d.id)+'"><circle cx="'+cx+'" cy="'+cy+'" r="13" fill="#ff2e88" stroke="#fff" stroke-width="2"/><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="12">'+(iconos[d.categoria]||"📍")+'</text><title>'+esc(d.titulo)+'</title></a></g>';
+      return '<a class="pin" style="left:'+d.x+'%;top:'+d.y+'%" href="#'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'">'+(iconos[d.categoria]||"📍")+'</a>';
     }).join("");
     // Por ubicar: sin zona verificada, sin inventar posición
     var sinZona = lista.filter(function(d){return d.x==null||d.y==null;});
@@ -122,6 +115,8 @@
     // Tarjetas
     document.getElementById("tarjetas").innerHTML = lista.map(function(d){
       var h = '<article class="card" id="'+esc(d.id)+'"><span class="badge">Probado en mi partida ✅</span><h2>'+esc(d.titulo)+'</h2>';
+      if(d.imagen) h += '<img class="foto" src="'+esc(d.imagen)+'" alt="'+esc(d.titulo)+'" loading="lazy">';
+      if(d.clip) h += '<video class="clip" controls preload="none" playsinline'+(d.imagen?' poster="'+esc(d.imagen)+'"':'')+' src="'+esc(d.clip)+'"></video>';
       if(d.zona) h += "<p><strong>Zona:</strong> "+esc(d.zona)+"</p>";
       if(d.donde) h += "<p><strong>Dónde:</strong> "+esc(d.donde)+"</p>";
       if(d.codigo) h += '<div class="code">'+esc(d.codigo)+"</div>";
@@ -130,7 +125,6 @@
       var vids = [];
       if(d.videoInstagram) vids.push('<a href="'+esc(d.videoInstagram)+'">reel en Instagram</a>');
       if(d.videoYoutube) vids.push('<a href="'+esc(d.videoYoutube)+'">Short en YouTube</a>');
-      if(d.videoTwitch) vids.push('<a href="'+esc(d.videoTwitch)+'">directo en Twitch</a>');
       if(vids.length) h += "<p>🎬 Míralo en vídeo: "+vids.join(" · ")+"</p>";
       if(d.verificado) h += "<p><small>Verificado el "+esc(d.verificado)+" en mi gameplay.</small></p>";
       return h + "</article>";
