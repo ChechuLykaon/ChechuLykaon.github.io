@@ -69,7 +69,7 @@
     <div class="unlocated"><h3>🧭 Apartados de escaneo del juego</h3>
     <ul>
       <li>🔐 <strong>Cajas fuertes y códigos</strong> — cajas por regiones y puertas con clave</li>
-      <li>🃏 <strong>Coleccionables</strong> — cartas 480 · WAiNK 108 · flamencos 125 · perros y gatos 34 · murales · relojes · meditaciones 18 · tesoros submarinos 33</li>
+      <li>🃏 <strong>Coleccionables</strong> — cartas 480 · WAiNK 108 · flamencos 125 · perros y gatos 34 · murales 1010 (5) · arte AHOL 112 · relojes 34 · meditaciones 18 · tesoros Kenton 45 · submarinos 33 · revistas/libros/listas 86</li>
       <li>🚐 <strong>Vehículos escaneados por clase</strong> — furgonetas 13/14 · camionetas 13/17 · industriales 3/6 · especiales, aéreos y encargos</li>
       <li>🔫 <strong>Armas</strong> — armerías y armas escondidas</li>
       <li>🏪 <strong>Tiendas y servicios</strong> — ropa, gasolineras, empeños, pesca</li>
@@ -171,10 +171,10 @@
         var cuenta = it.total!=null ? " — "+(it.conseguido==null?"?":it.conseguido)+"/"+it.total
                      : (it.conseguido!=null ? " — "+it.conseguido+" en mi partida" : " — pendiente de captura");
         var barra = (it.total&&it.conseguido!=null) ? '<div style="height:8px;border-radius:99px;background:rgba(255,255,255,.14);margin:4px 0 8px"><div style="height:8px;border-radius:99px;width:'+Math.min(100,Math.round(it.conseguido/it.total*100))+'%;background:linear-gradient(90deg,#ff2e88,#22d3ee)"></div></div>' : "";
-        return "<li>"+marca+" "+esc(it.nombre)+cuenta+barra+"</li>";
+        return "<li>"+marca+" "+esc(it.nombre)+cuenta+(it.nota?'<div class="mapnote">'+esc(it.nota)+"</div>":"")+barra+"</li>";
       }).join("")+"</ul>";
     }).join("") +
-    '<p class="mapnote">✅ conseguido verificado en mi partida · 🧪 por probar · ⬜ pendiente. Se actualiza con mis capturas del juego.</p>';
+    '<p class="mapnote">✅ conseguido verificado en mi partida · 🧪 por probar · ⬜ pendiente. Totales de coleccionables contrastados con guías públicas (referencia: <a href="https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/coleccionables">Vandal</a>), reescritos con mis palabras y marcados por probar hasta verificarlos jugando. Se actualiza con mis capturas del juego.</p>';
   document.getElementById("buscador").addEventListener("input", function(){
     busqueda = this.value.trim().toLowerCase(); render();
   });
