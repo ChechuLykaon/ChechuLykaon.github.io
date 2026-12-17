@@ -893,7 +893,9 @@ window.RADIO_TV = {
      "artista": "Will to Power",
      "titulo": "Baby, I Love Your Way / Freebird"
     }
-   ]
+   ],
+   "logo": "media/radio-logos/emotion-98-3.svg",
+   "logo_alt": "Icono recreado de Emotion 98.3 (logo oficial pendiente)"
   },
   {
    "nombre": "Flash FM",
@@ -1093,7 +1095,9 @@ window.RADIO_TV = {
      "artista": "Sister Rosetta Tharpe",
      "titulo": "Didn't It Rain"
     }
-   ]
+   ],
+   "logo": "media/radio-logos/gloriana-blues-radio.svg",
+   "logo_alt": "Icono recreado de Gloriana Blues Radio (logo oficial pendiente)"
   },
   {
    "nombre": "Honey FM",
@@ -1230,7 +1234,9 @@ window.RADIO_TV = {
      "artista": "Toni Braxton",
      "titulo": "You're Makin' Me High"
     }
-   ]
+   ],
+   "logo": "media/radio-logos/honey-fm.svg",
+   "logo_alt": "Icono recreado de Honey FM (logo oficial pendiente)"
   },
   {
    "nombre": "Kaleidoscope FM",
@@ -1238,7 +1244,9 @@ window.RADIO_TV = {
    "locutores": "Jeremy Irons (DJ Dicky)",
    "tipo": "musical",
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
-   "canciones": []
+   "canciones": [],
+   "logo": "media/radio-logos/kaleidoscope-fm.svg",
+   "logo_alt": "Icono recreado de Kaleidoscope FM (logo oficial pendiente)"
   },
   {
    "nombre": "Leonida Jazz Radio",
@@ -1246,7 +1254,9 @@ window.RADIO_TV = {
    "locutores": "Randy Brecker, Stanley Clarke, Yussef Dayes",
    "tipo": "musical",
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
-   "canciones": []
+   "canciones": [],
+   "logo": "media/radio-logos/leonida-jazz-radio.svg",
+   "logo_alt": "Icono recreado de Leonida Jazz Radio (logo oficial pendiente)"
   },
   {
    "nombre": "Radio La Ola",
@@ -1355,7 +1365,9 @@ window.RADIO_TV = {
      "artista": "Willy Chirino",
      "titulo": "Soy Guajiro"
     }
-   ]
+   ],
+   "logo": "media/radio-logos/radio-la-ola.svg",
+   "logo_alt": "Icono recreado de Radio La Ola (logo oficial pendiente)"
   },
   {
    "nombre": "Radio On-U",
@@ -1428,7 +1440,9 @@ window.RADIO_TV = {
      "artista": "The Revolutionaries",
      "titulo": "Ragnampaiza Version"
     }
-   ]
+   ],
+   "logo": "media/radio-logos/radio-on-u.svg",
+   "logo_alt": "Icono recreado de Radio On-U (logo oficial pendiente)"
   },
   {
    "nombre": "Stockyard FM",
@@ -1561,7 +1575,9 @@ window.RADIO_TV = {
      "artista": "Zimmer90",
      "titulo": "What Love Is"
     }
-   ]
+   ],
+   "logo": "media/radio-logos/stockyard-fm.svg",
+   "logo_alt": "Icono recreado de Stockyard FM (logo oficial pendiente)"
   },
   {
    "nombre": "Symphony FM",
@@ -1634,7 +1650,9 @@ window.RADIO_TV = {
      "artista": "Wolfgang Amadeus Mozart",
      "titulo": "Sinfonia concertante for Violin and Viola in E-Flat Major"
     }
-   ]
+   ],
+   "logo": "media/radio-logos/symphony-fm.svg",
+   "logo_alt": "Icono recreado de Symphony FM (logo oficial pendiente)"
   },
   {
    "nombre": "The Chamber 106.6",
@@ -1689,7 +1707,9 @@ window.RADIO_TV = {
    "locutores": "DJ Pretzel (escanear 1 póster en The Vault)",
    "tipo": "oculta/desbloqueable",
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
-   "canciones": []
+   "canciones": [],
+   "logo": "media/radio-logos/the-vault-radio.svg",
+   "logo_alt": "Icono recreado de The Vault Radio (Oculta) (logo oficial pendiente)"
   },
   {
    "nombre": "Thrillbilly Mud Club (Local)",
@@ -1697,7 +1717,9 @@ window.RADIO_TV = {
    "locutores": "Solo suena en los alrededores del Mud Club",
    "tipo": "local",
    "nota": "Emisora local del club de barro. Sus temas constan en la selección combinada de The Chamber 106.6, con exclusivas de Korn y Linkin Park.",
-   "canciones": []
+   "canciones": [],
+   "logo": "media/radio-logos/thrillbilly-mud-club.svg",
+   "logo_alt": "Icono recreado de Thrillbilly Mud Club (Local) (logo oficial pendiente)"
   },
   {
    "nombre": "V-Rock",
@@ -1705,7 +1727,9 @@ window.RADIO_TV = {
    "locutores": "Lindsey Buckingham (The Buck), Michael McDonald",
    "tipo": "musical",
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
-   "canciones": []
+   "canciones": [],
+   "logo": "media/radio-logos/v-rock.svg",
+   "logo_alt": "Icono recreado de V-Rock (logo oficial pendiente)"
   },
   {
    "nombre": "VCRR",
@@ -1713,7 +1737,9 @@ window.RADIO_TV = {
    "locutores": "JT, DJ Stevie J, Charlamagne tha God e Ivy Rivera",
    "tipo": "musical",
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
-   "canciones": []
+   "canciones": [],
+   "logo": "media/radio-logos/vcrr.svg",
+   "logo_alt": "Icono recreado de VCRR (logo oficial pendiente)"
   },
   {
    "nombre": "Vice City FM",
@@ -1721,7 +1747,9 @@ window.RADIO_TV = {
    "locutores": "\"Weird Al\" Yankovic (DJ Al), Brigitte Nielsen",
    "tipo": "musical",
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
-   "canciones": []
+   "canciones": [],
+   "logo": "media/radio-logos/vice-city-fm.svg",
+   "logo_alt": "Icono recreado de Vice City FM (logo oficial pendiente)"
   },
   {
    "nombre": "Worldwide FM",
@@ -1729,7 +1757,9 @@ window.RADIO_TV = {
    "locutores": "Gilles Peterson",
    "tipo": "musical",
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
-   "canciones": []
+   "canciones": [],
+   "logo": "media/radio-logos/worldwide-fm.svg",
+   "logo_alt": "Icono recreado de Worldwide FM (logo oficial pendiente)"
   },
   {
    "nombre": "The Sniper of La Perle (Oculta)",
@@ -1737,7 +1767,9 @@ window.RADIO_TV = {
    "locutores": "Kodak Black (escanear 4 pósteres en La Perle/Crosstown)",
    "tipo": "oculta/desbloqueable",
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
-   "canciones": []
+   "canciones": [],
+   "logo": "media/radio-logos/the-sniper-of-la-perle.svg",
+   "logo_alt": "Icono recreado de The Sniper of La Perle (Oculta) (logo oficial pendiente)"
   },
   {
    "nombre": "The Wipe / WKTT",
@@ -1745,7 +1777,9 @@ window.RADIO_TV = {
    "locutores": "Programas de debate sin música",
    "tipo": "tertulia",
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
-   "canciones": []
+   "canciones": [],
+   "logo": "media/radio-logos/the-wipe-wktt.svg",
+   "logo_alt": "Icono recreado de The Wipe / WKTT (logo oficial pendiente)"
   }
  ],
  "extra": {
