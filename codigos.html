@@ -97,18 +97,19 @@
   .mapa-cab{padding:14px 18px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
   .mapa-cab h2{font-size:20px;text-shadow:0 0 14px rgba(255,46,136,.6)}
   .mapa-cab p{color:var(--muted);font-size:13px;width:100%}
-  .mapa-viewport{position:relative;flex:1;margin:0 14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a1a33;min-height:520px;touch-action:none;cursor:grab}
+  .mapa-viewport{position:relative;flex:1;margin:0 14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a1a33;min-height:520px;touch-action:none;overscroll-behavior:none;cursor:grab}
   .mapa-viewport:active{cursor:grabbing}
-  .mapa-stage{position:absolute;left:50%;top:0;width:min(760px,100%);transform-origin:0 0;will-change:transform}
+  .mapa-stage{position:absolute;left:50%;top:0;width:min(760px,100%);transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-select:none}
   .mapa-stage img.mapa{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
-  .pin{position:absolute;transform:translate(-50%,-100%);width:34px;height:34px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.94);border:2px solid #fff;box-shadow:0 0 14px rgba(255,46,136,.9);cursor:pointer;padding:0}
-  .pin span{display:block;rotate:45deg;font-size:15px;line-height:30px;text-align:center}
+  .pin{position:absolute;transform:translate(-50%,-100%);width:var(--pin-tam,34px);height:var(--pin-tam,34px);border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.94);border:calc(var(--pin-tam,34px)*.06) solid #fff;box-shadow:0 0 14px rgba(255,46,136,.9);cursor:pointer;padding:0;touch-action:none}
+  .pin span{display:block;rotate:45deg;font-size:calc(var(--pin-tam,34px)*.44);line-height:calc(var(--pin-tam,34px)*.88);text-align:center}
   .pin.encontrado{background:rgba(46,255,170,.9);box-shadow:0 0 14px rgba(46,255,170,.8)}
   .pin.por-probar{background:rgba(245,158,11,.92);border-style:dashed;box-shadow:0 0 14px rgba(245,158,11,.85)}
   .pin:hover{z-index:5;filter:brightness(1.2)}
   .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:6}
-  .zoom button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+  .zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
   .zoom button:hover{border-color:var(--pink)}
+  .ayuda-mapa{display:none;position:absolute;left:12px;bottom:12px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700;color:var(--muted);pointer-events:none;max-width:calc(100% - 24px)}
   .leyenda{position:absolute;left:12px;bottom:12px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--muted);line-height:1.6;max-width:260px}
   .menu-movil{display:none}
   /* Ficha / popup */
@@ -199,6 +200,7 @@
     .menu-movil{display:block;position:absolute;left:12px;top:12px;z-index:8;background:var(--panel);border:1px solid var(--pink);color:#fff;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:800;cursor:pointer}
     .mapa-viewport{margin:0 8px;min-height:72vh}
     .leyenda{display:none}
+    .ayuda-mapa{display:block}
     .ficha{left:12px;right:12px;width:auto}
   }
 
@@ -261,12 +263,12 @@
   <section class="mapa-zona" id="mapa">
     <div class="mapa-cab">
       <h2>🗺️ MAPA INTERACTIVO GTA VI</h2>
-      <p><strong>Guía útil para todo el público y repositorio de mi partida:</strong> en «🎯 Por visitar» tienes a la vista todos los marcadores/objetivos por categoría con su total; aquí solo llevan pin los probados en mi gameplay, sin posiciones inventadas. Arrastra para moverte, usa + / − o la rueda y toca un pin para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
+      <p><strong>Guía útil para todo el público y repositorio de mi partida:</strong> en «🎯 Por visitar» tienes a la vista todos los marcadores/objetivos por categoría con su total; aquí solo llevan pin los probados en mi gameplay, sin posiciones inventadas. Navega como en un mapa de verdad: arrastra para recorrerlo, pellizca con dos dedos o usa +/− · doble toque para acercar, ⌂ para volver a la vista general, y toca un pin para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
     </div>
     <div class="mapa-viewport" id="viewport">
       <button class="menu-movil" id="menu-movil" type="button">☰ Categorías</button>
       <div class="mapa-stage" id="stage">
-        <img class="mapa" src="media/mapa-leonida.jpg" alt="Mapa oficial de Leonida con los descubrimientos de ChechuLykaonYT marcados" draggable="false" decoding="async" fetchpriority="high">
+        <img class="mapa" src="media/mapa-leonida.jpg" width="1400" height="1916" alt="Mapa oficial de Leonida con los descubrimientos de ChechuLykaonYT marcados" draggable="false" decoding="async" fetchpriority="high">
         <div id="pines"></div>
       </div>
       <div class="zoom">
@@ -274,7 +276,8 @@
         <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
         <button type="button" id="zoom-reset" aria-label="Restablecer vista">⌂</button>
       </div>
-      <div class="leyenda"><strong>Leyenda</strong><br>📍 Rosa: probado en mi partida, zona verificada<br>🧪 Ámbar: localización por probar<br>✅ Verde: ya lo marcaste<br>✋ Cian: marcado por ChechuLykaon YT sin VOD<br>🎯 Objetivo sin pin: en «Por visitar», aún por cazar<br>👁️ Activa u oculta categorías en el panel</div>
+      <div class="ayuda-mapa">🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar</div>
+      <div class="leyenda"><strong>Leyenda</strong><br>🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar · ⌂ vista general<br>📍 Rosa: probado en mi partida, zona verificada<br>🧪 Ámbar: localización por probar<br>✅ Verde: ya lo marcaste<br>✋ Cian: marcado por ChechuLykaon YT sin VOD<br>🎯 Objetivo sin pin: en «Por visitar», aún por cazar<br>👁️ Activa u oculta categorías en el panel</div>
       <article class="ficha" id="ficha" hidden></article>
     </div>
   </section>
@@ -773,40 +776,226 @@
   });
   $("menu-movil").addEventListener("click",function(){$("panel").classList.toggle("abierto");});
 
-  /* Zoom y desplazamiento del mapa */
+  /* Navegación del mapa, tipo mapa de verdad: arrastre con inercia,
+     pinch con dos dedos, doble toque, rueda y botones con zoom anclado
+     en el punto tocado. El stage va centrado (left:50%, translate -50%),
+     así que el origen del mapa en el viewport es ox=(vpW-ancho)/2+tx, oy=ty. */
   var escala=1,tx=0,ty=0;
+  var ESCALA_MIN=0.7;
+  var reduceMotion=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function maxEscala(){
+    /* media/mapa-leonida.jpg: 1400 px nativos. Tope ~2x el nativo
+       (2800 px mostrados): 4x en escritorio (stage 760), hasta 6x en móvil. */
+    var ancho=$("stage").offsetWidth||760;
+    return Math.min(6,Math.max(4,2800/ancho));
+  }
+  function clampEje(pos,tam,vpTam){
+    /* Sin perder el mapa: si cabe, queda cerca del centro; si no cabe,
+       se puede recorrer entero con un margen de sobre-recorrido, y al
+       invertir el arrastre responde al momento (clamp incremental). */
+    var margen=Math.min(96,vpTam*0.15);
+    if(tam<=vpTam){
+      var centro=(vpTam-tam)/2,holgura=Math.min(80,centro+margen);
+      return Math.min(centro+holgura,Math.max(centro-holgura,pos));
+    }
+    return Math.min(margen,Math.max(vpTam-tam-margen,pos));
+  }
   function aplicarTransform(){
     var vp=$("viewport"),stage=$("stage");
-    var ancho=stage.offsetWidth;
-    tx=Math.min(vp.clientWidth*0.35,Math.max(vp.clientWidth-ancho*escala-vp.clientWidth*0.35,tx));
-    ty=Math.min(vp.clientHeight*0.35,Math.max(vp.clientHeight-stage.offsetHeight*escala-vp.clientHeight*0.35,ty));
-    stage.style.transform="translate(calc(-50% + "+tx+"px),"+ty+"px) scale("+escala+")";
+    var ancho=stage.offsetWidth,alto=stage.offsetHeight;
+    escala=Math.min(maxEscala(),Math.max(ESCALA_MIN,escala));
+    if(ancho&&alto){
+      var ox=clampEje((vp.clientWidth-ancho)/2+tx,ancho*escala,vp.clientWidth);
+      tx=ox-(vp.clientWidth-ancho)/2;
+      ty=clampEje(ty,alto*escala,vp.clientHeight);
+    }
+    stage.style.transform="translate(calc(-50% "+(tx<0?"- "+(-tx):"+ "+tx)+"px), "+ty+"px) scale("+escala+")";
+    /* Pines legibles y tocables a cualquier escala: contra-escala parcial,
+       tamaño visible entre 36 y 54 px sea cual sea el zoom. */
+    var pinVisible=Math.min(54,Math.max(36,34*Math.pow(escala,0.35)));
+    stage.style.setProperty("--pin-tam",(pinVisible/escala)+"px");
   }
-  function zoom(factor){
-    escala=Math.min(4,Math.max(0.7,escala*factor)); aplicarTransform();
-  }
-  $("zoom-mas").addEventListener("click",function(){zoom(1.3);});
-  $("zoom-menos").addEventListener("click",function(){zoom(1/1.3);});
-  $("zoom-reset").addEventListener("click",function(){escala=1;tx=0;ty=0;aplicarTransform();});
-  $("viewport").addEventListener("wheel",function(e){
-    e.preventDefault(); zoom(e.deltaY<0?1.12:1/1.12);
-  },{passive:false});
-  var arrastrando=null;
-  $("viewport").addEventListener("pointerdown",function(e){
-    if(e.target.closest("button,.ficha")) return;
-    arrastrando={x:e.clientX,y:e.clientY,tx:tx,ty:ty};
-    $("viewport").setPointerCapture(e.pointerId);
-  });
-  $("viewport").addEventListener("pointermove",function(e){
-    if(!arrastrando) return;
-    tx=arrastrando.tx+(e.clientX-arrastrando.x);
-    ty=arrastrando.ty+(e.clientY-arrastrando.y);
+  function zoomEnPunto(factor,ax,ay){
+    /* ax,ay en coordenadas del viewport: ese punto del mapa no se mueve. */
+    var vp=$("viewport"),ancho=$("stage").offsetWidth;
+    var nueva=Math.min(maxEscala(),Math.max(ESCALA_MIN,escala*factor));
+    var ratio=nueva/escala;
+    var ox=(vp.clientWidth-ancho)/2+tx;
+    ox=ax-(ax-ox)*ratio;
+    ty=ay-(ay-ty)*ratio;
+    tx=ox-(vp.clientWidth-ancho)/2;
+    escala=nueva;
     aplicarTransform();
+  }
+  var animacion=null,inercia=null;
+  function cancelarAnimacion(){if(animacion){cancelAnimationFrame(animacion);animacion=null;}}
+  function cancelarInercia(){if(inercia){cancelAnimationFrame(inercia);inercia=null;}}
+  function animarA(destino,duracion){
+    cancelarAnimacion();cancelarInercia();
+    if(reduceMotion||!duracion){escala=destino.escala;tx=destino.tx;ty=destino.ty;aplicarTransform();return;}
+    var ini={escala:escala,tx:tx,ty:ty},t0=performance.now();
+    function paso(t){
+      var k=Math.min(1,(t-t0)/duracion);k=1-Math.pow(1-k,3);
+      escala=Math.exp(Math.log(ini.escala)+(Math.log(destino.escala)-Math.log(ini.escala))*k);
+      tx=ini.tx+(destino.tx-ini.tx)*k;
+      ty=ini.ty+(destino.ty-ini.ty)*k;
+      aplicarTransform();
+      animacion=k<1?requestAnimationFrame(paso):null;
+    }
+    animacion=requestAnimationFrame(paso);
+  }
+  function zoomAnimado(factor,ax,ay){
+    var vp=$("viewport"),ancho=$("stage").offsetWidth;
+    var nueva=Math.min(maxEscala(),Math.max(ESCALA_MIN,escala*factor));
+    var ratio=nueva/escala;
+    var ox=(vp.clientWidth-ancho)/2+tx;
+    animarA({escala:nueva,tx:(ax-(ax-ox)*ratio)-(vp.clientWidth-ancho)/2,ty:ay-(ay-ty)*ratio},260);
+  }
+  function vistaGeneral(){animarA({escala:1,tx:0,ty:0},300);}
+  function lanzarInercia(vx,vy){
+    if(reduceMotion) return;
+    var ultimo=performance.now();
+    function paso(t){
+      var dt=Math.min(50,Math.max(1,t-ultimo));ultimo=t;
+      var txAntes=tx,tyAntes=ty;
+      tx+=vx*dt;ty+=vy*dt;aplicarTransform();
+      if(tx===txAntes) vx=0;
+      if(ty===tyAntes) vy=0;
+      var friccion=Math.exp(-dt/260);vx*=friccion;vy*=friccion;
+      inercia=(Math.abs(vx)>0.02||Math.abs(vy)>0.02)?requestAnimationFrame(paso):null;
+    }
+    inercia=requestAnimationFrame(paso);
+  }
+  $("zoom-mas").addEventListener("click",function(){
+    var vp=$("viewport");zoomAnimado(1.35,vp.clientWidth/2,vp.clientHeight/2);
   });
-  ["pointerup","pointercancel"].forEach(function(ev){
-    $("viewport").addEventListener(ev,function(){arrastrando=null;});
+  $("zoom-menos").addEventListener("click",function(){
+    var vp=$("viewport");zoomAnimado(1/1.35,vp.clientWidth/2,vp.clientHeight/2);
   });
+  $("zoom-reset").addEventListener("click",vistaGeneral);
+  function puntoEnViewport(clientX,clientY){
+    var r=$("viewport").getBoundingClientRect();
+    return {x:clientX-r.left,y:clientY-r.top};
+  }
+  $("viewport").addEventListener("wheel",function(e){
+    if(e.target.closest(".ficha")) return;
+    e.preventDefault();cancelarAnimacion();cancelarInercia();
+    var delta=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?$("viewport").clientHeight:1);
+    var factor=Math.min(1.3,Math.max(1/1.3,Math.exp(-delta*0.0016)));
+    var p=puntoEnViewport(e.clientX,e.clientY);
+    zoomEnPunto(factor,p.x,p.y);
+  },{passive:false});
+
+  /* Gestos: un dedo arrastra (también desde un pin), dos dedos hacen pinch.
+     Sin setPointerCapture: así el clic limpio sobre un pin sigue llegando
+     al pin; el arrastre/pinch se sigue en window y suprime el clic final. */
+  var punteros=new Map(),gesto=null,suprimirClicHasta=0,ultimoToque=null;
+  function distancia(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+  function centroDe(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
+  $("viewport").addEventListener("pointerdown",function(e){
+    if(e.target.closest(".zoom,.ficha,.menu-movil")) return;
+    if(e.pointerType==="mouse"&&e.button!==0) return;
+    cancelarAnimacion();cancelarInercia();
+    $("panel").classList.remove("abierto");
+    if(punteros.size>=2) return;
+    punteros.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    var ahora=performance.now();
+    if(punteros.size===1){
+      gesto={inicio:ahora,x0:e.clientX,y0:e.clientY,movido:false,pinch:false,
+        ultimoX:e.clientX,ultimoY:e.clientY,ultimoT:ahora,ultimoMovT:ahora,
+        muestras:[{t:ahora,x:e.clientX,y:e.clientY}],
+        sobrePin:!!e.target.closest("[data-pin]")};
+    }else{
+      var pts=Array.from(punteros.values());
+      gesto.pinch=true;gesto.movido=true;gesto.muestras=[];
+      gesto.ultimaDist=distancia(pts[0],pts[1]);
+      gesto.ultimoCentro=centroDe(pts[0],pts[1]);
+      gesto.ultimoT=ahora;
+      suprimirClicHasta=ahora+400;
+    }
+  });
+  window.addEventListener("pointermove",function(e){
+    if(!gesto||!punteros.has(e.pointerId)) return;
+    punteros.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    var ahora=performance.now();
+    if(punteros.size===2){
+      e.preventDefault();
+      var pts=Array.from(punteros.values());
+      var d=distancia(pts[0],pts[1]),c=centroDe(pts[0],pts[1]);
+      tx+=c.x-gesto.ultimoCentro.x;
+      ty+=c.y-gesto.ultimoCentro.y;
+      var p=puntoEnViewport(c.x,c.y);
+      if(gesto.ultimaDist>0) zoomEnPunto(d/gesto.ultimaDist,p.x,p.y);
+      else aplicarTransform();
+      gesto.ultimaDist=d;gesto.ultimoCentro=c;gesto.ultimoT=ahora;
+      suprimirClicHasta=ahora+400;
+    }else if(punteros.size===1){
+      var dx=e.clientX-gesto.ultimoX,dy=e.clientY-gesto.ultimoY;
+      if(Math.hypot(e.clientX-gesto.x0,e.clientY-gesto.y0)>8) gesto.movido=true;
+      if(gesto.movido){
+        e.preventDefault();
+        tx+=dx;ty+=dy;aplicarTransform();
+        if(dx||dy){
+          gesto.ultimoMovT=ahora;
+          gesto.muestras.push({t:ahora,x:e.clientX,y:e.clientY});
+          while(gesto.muestras.length>2&&ahora-gesto.muestras[0].t>120) gesto.muestras.shift();
+        }
+        suprimirClicHasta=ahora+400;
+      }
+      gesto.ultimoX=e.clientX;gesto.ultimoY=e.clientY;gesto.ultimoT=ahora;
+    }
+  });
+  function finPuntero(e){
+    if(!punteros.has(e.pointerId)) return;
+    punteros.delete(e.pointerId);
+    var ahora=performance.now();
+    if(!gesto) return;
+    if(punteros.size===1&&gesto.pinch){
+      /* Queda un dedo tras el pinch: seguir arrastrando sin salto. */
+      var p=Array.from(punteros.values())[0];
+      gesto.ultimoX=p.x;gesto.ultimoY=p.y;gesto.ultimoT=ahora;
+      gesto.muestras=[{t:ahora,x:p.x,y:p.y}];gesto.ultimoMovT=ahora;
+      suprimirClicHasta=ahora+400;
+      return;
+    }
+    if(punteros.size>0) return;
+    var g=gesto;gesto=null;
+    if(g.movido){
+      suprimirClicHasta=ahora+400;
+      ultimoToque=null;
+      /* Inercia solo si solto en movimiento: velocidad de los ultimos
+         ~100 ms; si se quedo quieto antes de soltar, no hay impulso. */
+      if(!g.pinch&&ahora-g.ultimoMovT<60&&g.muestras.length>1){
+        var m0=g.muestras[0],m1=g.muestras[g.muestras.length-1];
+        var dtm=Math.max(1,m1.t-m0.t);
+        var vx=(m1.x-m0.x)/dtm,vy=(m1.y-m0.y)/dtm;
+        var mod=Math.hypot(vx,vy);
+        if(mod>1.6){vx*=1.6/mod;vy*=1.6/mod;}
+        if(mod>0.08) lanzarInercia(vx,vy);
+      }
+      return;
+    }
+    /* Toque limpio (sin arrastre): doble toque acerca donde tocas;
+       otro doble toque vuelve a la vista general. Sobre un pin manda la ficha. */
+    if(e.type==="pointercancel"||g.sobrePin){ultimoToque=null;return;}
+    if(ultimoToque&&ahora-ultimoToque.t<340&&
+       Math.hypot(e.clientX-ultimoToque.x,e.clientY-ultimoToque.y)<44){
+      ultimoToque=null;
+      if(escala>=2) vistaGeneral();
+      else{var p2=puntoEnViewport(e.clientX,e.clientY);zoomAnimado(2.5/escala,p2.x,p2.y);}
+    }else{
+      ultimoToque={t:ahora,x:e.clientX,y:e.clientY};
+    }
+  }
+  window.addEventListener("pointerup",finPuntero);
+  window.addEventListener("pointercancel",finPuntero);
+  $("viewport").addEventListener("click",function(e){
+    if(performance.now()<suprimirClicHasta){e.preventDefault();e.stopPropagation();}
+  },true);
   window.addEventListener("resize",aplicarTransform);
+  var imgMapa=$("stage").querySelector("img.mapa");
+  if(imgMapa&&!imgMapa.complete) imgMapa.addEventListener("load",aplicarTransform);
+  aplicarTransform();
 
   /* ===== Exportar / importar marcas ===== */
   function textoMarcas(){
