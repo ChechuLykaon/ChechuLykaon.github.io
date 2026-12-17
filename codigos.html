@@ -104,7 +104,9 @@
   .mapa-viewport:active{cursor:grabbing}
   .mapa-stage{position:absolute;left:50%;top:0;width:min(760px,100%);transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-select:none}
   .mapa-stage img.mapa{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
-  .pin{position:absolute;transform:translate(-50%,-100%);width:var(--pin-tam,34px);height:var(--pin-tam,34px);border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.94);border:calc(var(--pin-tam,34px)*.06) solid #fff;box-shadow:0 0 14px rgba(255,46,136,.9);cursor:pointer;padding:0;touch-action:none}
+  #pines{position:absolute;inset:0;z-index:3;pointer-events:none}
+  #pines .pin,#pines .cluster{pointer-events:auto}
+  .pin{position:absolute;z-index:3;transform:translate(-50%,-100%);width:var(--pin-tam,34px);height:var(--pin-tam,34px);border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.94);border:calc(var(--pin-tam,34px)*.06) solid #fff;box-shadow:0 0 14px rgba(255,46,136,.9);cursor:pointer;padding:0;touch-action:none}
   .pin span{display:block;rotate:45deg;font-size:calc(var(--pin-tam,34px)*.44);line-height:calc(var(--pin-tam,34px)*.88);text-align:center}
   .pin.encontrado{background:rgba(46,255,170,.9);box-shadow:0 0 14px rgba(46,255,170,.8)}
   .pin.por-probar{background:rgba(245,158,11,.92);border-style:dashed;box-shadow:0 0 14px rgba(245,158,11,.85)}
@@ -607,12 +609,15 @@
   secciones.forEach(function(x){iconos[x[0]]=x[1];nombres[x[0]]=x[2];grupoDe[x[0]]=x[3];
     var sub=x[3].subs.filter(function(y){return y.id===x[0];})[0]; totalJuegoDe[x[0]]=sub?sub.totalJuego:null;});
   var activas={}; secciones.forEach(function(x){activas[x[0]]=true;});
+  /* Blindaje: si faltara la taxonomía, ningún descubrimiento queda
+     filtrado fuera del mapa por una categoría desconocida. */
+  datos.forEach(function(d){ if(d.sub&&activas[d.sub]===undefined) activas[d.sub]=true; });
   var busqueda="";
   var gruposMenuAbiertos={};
   function encontrado(d){return !!marcas["desc-"+d.id]||!!marcasJesus["desc-"+d.id];}
   function jesusDesc(d){return !!marcasJesus["desc-"+d.id];}
   function visibles(){return datos.filter(function(d){
-    if(!activas[d.sub]) return false;
+    if(activas[d.sub]===false) return false;
     if(soloPendientes&&encontrado(d)) return false;
     if(!busqueda) return true;
     return (d.titulo+" "+(d.zona||"")+" "+(d.subcategoria||"")+" "+(d.donde||"")+" "+(nombres[d.sub]||"")+" "+(grupoDe[d.sub]?grupoDe[d.sub].titulo:"")).toLowerCase().indexOf(busqueda)>-1;
