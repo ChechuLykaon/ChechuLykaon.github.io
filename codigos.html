@@ -5,11 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapa interactivo de Leonida · ChechuLykaonYT</title>
 <meta name="description" content="Mapa interactivo de Leonida por categorías: coleccionables, códigos, vehículos, armas y secretos probados en la partida de ChechuLykaonYT, con verificador para miembros de La cueva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Passion+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Tipografías: Pricedown local si está instalada; Passion One libre como respaldo web. Cuerpo Poppins libre, cercano al estilo Rockstar. */
+  @font-face{font-family:"Pricedown";src:local("Pricedown Bl"),local("Pricedown Black"),local("Pricedown");font-weight:400;font-style:normal;font-display:swap}
+  :root{--font-title:"Pricedown","Passion One","Arial Black",Impact,system-ui,sans-serif;--font-body:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  button,input,select,textarea{font-family:inherit}
+  h1,h2,h3{font-family:var(--font-title);font-weight:400;letter-spacing:.4px}
   :root{--pink:#ff2e88;--cyan:#22d3ee;--violet:#a855f7;--ok:#2effaa;--panel:rgba(10,5,34,.92);--panel2:rgba(18,8,48,.88);--line:rgba(34,211,238,.32);--muted:#c9d4ff;--text:#f4f7ff}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:
+  body{font-family:var(--font-body);color:var(--text);background:
     radial-gradient(700px 380px at 88% -5%,rgba(255,46,136,.35),transparent 60%),
     radial-gradient(640px 380px at 2% 10%,rgba(34,211,238,.28),transparent 60%),
     linear-gradient(180deg,#050218,#12062e 45%,#03182b);background-attachment:fixed;min-height:100vh}
@@ -20,14 +28,14 @@
   aside.panel{background:var(--panel);border-right:1px solid var(--line);padding:16px 14px 20px;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin}
   .brand{display:flex;gap:12px;align-items:center;margin-bottom:6px}
   .brand img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:2px solid var(--pink);box-shadow:0 0 0 2px rgba(34,211,238,.7),0 0 20px rgba(255,46,136,.65)}
-  .brand h1{font-family:"Arial Black",Impact,system-ui,sans-serif;font-size:17px;letter-spacing:1px;text-transform:uppercase;line-height:1.25;text-shadow:0 0 6px rgba(255,46,136,.9),2px 2px 0 rgba(34,211,238,.8)}
+  .brand h1{font-family:var(--font-title);font-size:19px;letter-spacing:1px;text-transform:uppercase;line-height:1.25;text-shadow:0 0 6px rgba(255,46,136,.9),2px 2px 0 rgba(34,211,238,.8)}
   .brand p{color:var(--muted);font-size:12px;margin-top:2px}
   .buscador{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(7,3,26,.9);color:#fff;font-size:15px;margin:12px 0 8px}
   #resultados{margin-bottom:6px}
   #resultados button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;background:rgba(34,211,238,.08);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer;margin-bottom:6px}
   #resultados button:hover{border-color:var(--pink)}
   .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0 14px}
-  .tabs a{text-align:center;text-decoration:none;color:#fff;border:1px solid var(--line);background:rgba(7,3,26,.75);border-radius:10px;padding:9px 4px;font-size:13px;font-weight:700}
+  .tabs a{font-family:var(--font-title);letter-spacing:.4px;text-align:center;text-decoration:none;color:#fff;border:1px solid var(--line);background:rgba(7,3,26,.75);border-radius:10px;padding:9px 4px;font-size:15px;font-weight:400}
   .tabs a:hover{border-color:var(--pink);box-shadow:0 0 12px rgba(255,46,136,.45)}
   .panel h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#a5f3fc;margin:16px 2px 8px}
   .progreso{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
@@ -42,10 +50,10 @@
   .cat-row .cnt{color:#a5f3fc;font-weight:800;font-size:13px;white-space:nowrap}
   .cat-row .ojo{font-size:15px;opacity:.95}
   .cat-row.off{opacity:.42}
-  .grupo-titulo{font-size:14px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#f9a8d4;margin:14px 2px 7px}
+  .grupo-titulo{font-family:var(--font-title);font-size:16px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#f9a8d4;margin:14px 2px 7px}
   .cat-row.sub{margin-left:14px;width:calc(100% - 14px);padding:8px 10px;font-size:13px}
   h3.subseccion{margin:18px 4px 8px;font-size:16px;color:#a5f3fc}
-  .grupo-verif{margin:22px 2px 4px;font-size:17px;color:#f9a8d4;text-transform:uppercase;letter-spacing:.8px}
+  .grupo-verif{font-family:var(--font-title);margin:22px 2px 4px;font-size:19px;color:#f9a8d4;text-transform:uppercase;letter-spacing:.8px}
   .cat-row.off .nom{text-decoration:line-through}
   .acciones{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
   .acciones button{background:rgba(7,3,26,.75);border:1px solid var(--line);color:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
@@ -82,7 +90,7 @@
   .ficha h3{font-size:18px;margin:4px 34px 6px 0}
   .ficha p{color:#e8edff;font-size:14px;line-height:1.6;margin:6px 0}
   .ficha img.foto,.ficha video.clip{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:10px 0;background:#000}
-  .code{font-family:"Arial Black",Impact,monospace;font-size:30px;letter-spacing:7px;text-align:center;color:#a5f3fc;background:rgba(2,6,23,.72);border:1px solid var(--cyan);border-radius:12px;padding:10px;margin:12px 0;text-shadow:0 0 18px rgba(34,211,238,.8)}
+  .code{font-family:var(--font-title);font-size:30px;letter-spacing:7px;text-align:center;color:#a5f3fc;background:rgba(2,6,23,.72);border:1px solid var(--cyan);border-radius:12px;padding:10px;margin:12px 0;text-shadow:0 0 18px rgba(34,211,238,.8)}
   label.verifica{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);cursor:pointer;font-size:15px;font-weight:700}
   label.verifica input{width:24px;height:24px;accent-color:var(--pink);cursor:pointer;flex:0 0 auto}
   /* ===== Secciones bajo el mapa ===== */
@@ -98,10 +106,10 @@
   .global{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
   .global .cuenta{font-weight:800;font-size:17px;color:#a5f3fc}
   .global .barra{flex:1;min-width:140px;margin-top:0}
-  button.reiniciar{background:rgba(255,46,136,.18);border:1px solid var(--pink);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
+  button.reiniciar{font-family:var(--font-title);letter-spacing:.4px;background:rgba(255,46,136,.18);border:1px solid var(--pink);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
   button.reiniciar:disabled{opacity:.4;cursor:not-allowed}
   details.categoria{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:rgba(7,3,26,.55)}
-  details.categoria summary{cursor:pointer;padding:13px 15px;font-weight:700;font-size:15px;list-style:none}
+  details.categoria summary{font-family:var(--font-title);letter-spacing:.4px;cursor:pointer;padding:13px 15px;font-weight:400;font-size:17px;list-style:none}
   details.categoria summary::-webkit-details-marker{display:none}
   details.categoria summary::after{content:"▸";float:right;color:var(--cyan)}
   details.categoria[open] summary::after{content:"▾"}
@@ -128,7 +136,7 @@
   .puerta label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
   .puerta input,.puerta select{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(7,3,26,.9);color:#fff;font-size:15px}
   .puerta .fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .puerta button,.puerta a.boton{background:rgba(255,46,136,.28);border:1px solid var(--pink);color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+  .puerta button,.puerta a.boton{font-family:var(--font-title);letter-spacing:.4px;background:rgba(255,46,136,.28);border:1px solid var(--pink);color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
   .puerta a.boton{background:rgba(34,211,238,.18);border-color:var(--cyan)}
   .puerta .error{color:#fda4af;font-weight:700}
   input[type=checkbox]:disabled{opacity:.35;cursor:not-allowed}

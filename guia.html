@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía GTA VI por capítulos · ChechuLykaonYT</title>
 <meta name="description" content="Guía consultable de GTA VI en español: dinero, perdibles, coleccionables, vehículos, radios, códigos por regiones, checklist del 100% y curiosidades de la saga, con aviso de spoilers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Passion+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Tipografías: Pricedown local si está instalada; Passion One libre como respaldo web. Cuerpo Poppins libre, cercano al estilo Rockstar. */
+  @font-face{font-family:"Pricedown";src:local("Pricedown Bl"),local("Pricedown Black"),local("Pricedown");font-weight:400;font-style:normal;font-display:swap}
+  :root{--font-title:"Pricedown","Passion One","Arial Black",Impact,system-ui,sans-serif;--font-body:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  button,input,select,textarea{font-family:inherit}
+  h1,h2,h3{font-family:var(--font-title);font-weight:400;letter-spacing:.4px}
   :root{--pink:#ff2e88;--cyan:#22d3ee;--violet:#a855f7;--ink:#07031a;--card:rgba(16,8,42,.78);--line:rgba(34,211,238,.35);--muted:#c9d4ff;--text:#f4f7ff}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:32px 16px;background:
+  body{font-family:var(--font-body);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:32px 16px;background:
     radial-gradient(600px 320px at 85% -5%,rgba(255,46,136,.38),transparent 60%),
     radial-gradient(560px 320px at 5% 8%,rgba(34,211,238,.30),transparent 60%),
     radial-gradient(700px 420px at 50% 110%,rgba(168,85,247,.32),transparent 65%),
@@ -16,7 +24,7 @@
   body::before{content:"";position:fixed;inset:auto 0 0 0;height:38vh;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 34px,rgba(34,211,238,.10) 34px 35px),linear-gradient(180deg,transparent,rgba(255,46,136,.12));transform:perspective(300px) rotateX(58deg);transform-origin:bottom;opacity:.55}
   main{width:100%;position:relative;z-index:1}
   .avatar{border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:3px solid var(--pink);box-shadow:0 0 0 3px rgba(34,211,238,.75),0 0 34px rgba(255,46,136,.75),0 0 70px rgba(168,85,247,.45)}
-  h1{font-family:"Arial Black",Impact,system-ui,sans-serif;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:0 0 6px rgba(255,46,136,.95),0 0 18px rgba(255,46,136,.75),3px 3px 0 rgba(34,211,238,.85),0 0 42px rgba(168,85,247,.6)}
+  h1{font-family:var(--font-title);font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:0 0 6px rgba(255,46,136,.95),0 0 18px rgba(255,46,136,.75),3px 3px 0 rgba(34,211,238,.85),0 0 42px rgba(168,85,247,.6)}
   h2,h3{color:#fff}
   .tag{color:var(--muted);line-height:1.55}
   footer{margin-top:32px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
@@ -27,13 +35,13 @@
 
   main{max-width:640px}
   .avatar{width:110px;height:110px;margin:0 auto 14px;display:block}
-  h1{font-size:25px;text-align:center}
+  h1{font-size:30px;text-align:center}
   .tag{margin:10px 0 20px;font-size:15px;text-align:center}
   .spoiler{background:linear-gradient(135deg,rgba(255,176,46,.20),rgba(255,46,136,.12));border:1px solid rgba(255,176,46,.75);border-radius:16px;padding:16px 18px;margin:14px 0;font-size:15px;line-height:1.65;color:#ffedd5;box-shadow:0 0 22px rgba(255,176,46,.22)}
   .search{width:100%;background:rgba(7,3,26,.82);border:1px solid var(--line);border-radius:14px;color:#fff;padding:14px 16px;font-size:16px;margin:6px 0 14px;box-shadow:0 0 18px rgba(34,211,238,.18)}
   .search::placeholder{color:#9fb0dd}
   nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-  nav a{background:rgba(7,3,26,.75);border:1px solid var(--line);color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+  nav a{font-family:var(--font-title);letter-spacing:.4px;background:rgba(7,3,26,.75);border:1px solid var(--line);color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-size:15px;font-weight:400}
   nav a:hover{border-color:var(--pink);box-shadow:0 0 16px rgba(255,46,136,.5)}
   section{margin:28px 0}
   section h2{font-size:21px;margin-bottom:6px;text-shadow:0 0 16px rgba(255,46,136,.55)}
