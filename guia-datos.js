@@ -102,7 +102,7 @@ window.GUIA = [
 {
   id: "radios", icono: "📻", titulo: "Radios de Leonida: emisoras y locutores",
   spoiler: false,
-  intro: "21 emisoras de música con 742 canciones, 2 de tertulia, listas que se desbloquean escaneando carteles y una emisora que solo suena en un lugar. Marcado por probar hasta escucharlo en mi partida.",
+  intro: "21 emisoras de música con 742 canciones, 2 de tertulia, listas que se desbloquean escaneando carteles y una emisora que solo suena en un lugar. Reescrito aquí, sin la lista completa de canciones, y marcado por probar hasta escucharlo en mi partida.",
   items: [
     {t:"Cómo sintonizar la radio", d:"En un vehículo, mantén pulsado el botón del menú del vehículo en la cruceta y elige emisora con el joystick derecho. A pie hacen falta auriculares de tienda de electrónica: te los pones desde el arsenal y eliges en el menú del jugador.", estado:"por-probar"},
     {t:"Ojo si emites en directo", d:"En ajustes hay una opción para silenciar la música con licencia y mantener el resto del audio: útil para directos sin reclamaciones.", estado:"por-probar"},
@@ -137,7 +137,7 @@ window.GUIA = [
 {
   id: "codigos", icono: "🔑", titulo: "Códigos de cajas fuertes por regiones",
   spoiler: false,
-  intro: "Combinaciones por probar en mi partida. Regla general: misiones y operaciones mantienen código fijo entre partidas (teclea todos los dígitos, ceros iniciales incluidos); bancos, joyerías y tiendas en modo libre generan código aleatorio por atraco, que sale de una nota del local o del personal. Salvo el 0135, todo está por probar en mi partida.",
+  intro: "Combinaciones reescritas aquí, por probar en mi partida. Regla general: misiones y operaciones mantienen código fijo entre partidas (teclea todos los dígitos, ceros iniciales incluidos); bancos, joyerías y tiendas en modo libre generan código aleatorio por atraco, que sale de una nota del local o del personal. Salvo el 0135, todo está por probar en mi partida.",
   items: [
     {t:"✅ Royal Bay Marina, Watson Bay · 0135", d:"Probado en mi partida: dentro había dinero y la carta coleccionable de Leroy Rook. La pista serían los últimos 4 dígitos del teléfono del cartel de la marina; ubicación exacta por confirmar en directo.", estado:"probado"},
     {t:"Vice City · Little Cuba", d:"Casa Guardia 1965 · Saber Shipping Yard 8046. Las pistas están en mapas de oficinas de Saber Shipping.", estado:"por-probar"},

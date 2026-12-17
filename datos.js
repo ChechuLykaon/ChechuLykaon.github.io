@@ -1355,7 +1355,10 @@ window.VERIFICADOR = [
 
 /* ===== Taxonomía del mapa (listado de Jesus, 17/12/2026) =====
    Grupos 1-5 con subcategorías. Totales marcados 🧪 por probar
-   hasta verificarlos en la partida de Jesus. */
+   hasta verificarlos en la partida de Jesus.
+   Corrección de slugs: payday-loan = préstamos rápidos (7) y
+   gang-operation = operaciones ilegales (40); las casas de empeño y
+   joyerías atracables van dentro de robos relámpago. */
 window.TAXONOMIA = [
  {id:"robos", numero:"1", icono:"💰", titulo:"Robos", subs:[
   {id:"robos-relampago", icono:"💎", titulo:"Robos relámpago (tiendas, empeños y joyerías)", totalJuego:35},
