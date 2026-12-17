@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F151A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Guía GTA VI · Repositorio útil · ChechuLykaonYT</title>
 <meta name="description" content="Repositorio consultable de GTA VI en español: dinero, perdibles, coleccionables, vehículos, códigos por regiones, checklist del 100%, curiosidades de la saga, actividades (carreras, gimnasios, campos de tiro, pesca, caza, meditación, golf y drones) y radio y TV de Leonida, con aviso de spoilers.">
+<link rel="canonical" href="https://chechulykaon.github.io/guia.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChechuLykaon YT">
+<meta property="og:title" content="Guía GTA VI · ChechuLykaonYT">
+<meta property="og:description" content="Guía completísima de GTA VI en español: 325 entradas con su zona 📍, códigos, coleccionables, dinero y camino al 100%.">
+<meta property="og:url" content="https://chechulykaon.github.io/guia.html">
+<meta property="og:image" content="https://chechulykaon.github.io/media/arte-hero-guia.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Passion+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -33,12 +43,13 @@
   h1{font-size:27px;line-height:1.12;text-transform:uppercase;color:#fff;background:var(--degradado-atardecer);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 2px 0 rgba(216,59,76,.55)) drop-shadow(0 0 18px rgba(248,149,168,.45))}
   .tag{color:var(--muted);font-size:14px;line-height:1.55;margin:6px 0 12px}
   .accesos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-  .accesos a{font-family:var(--font-title);letter-spacing:.4px;background:rgba(31,21,26,.75);border:1px solid var(--line);color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-size:15px}
+  .accesos a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-title);letter-spacing:.4px;background:rgba(31,21,26,.75);border:1px solid var(--line);color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:15px}
   .accesos a:hover{border-color:var(--pink);box-shadow:0 0 16px rgba(248,149,168,.5)}
 
   /* Avisos desplegables compactos */
   details.aviso{border-radius:14px;margin:10px 0;font-size:14px;line-height:1.6}
-  details.aviso summary{cursor:pointer;padding:11px 14px;font-weight:700;list-style:none}
+  details.aviso summary{cursor:pointer;padding:12px 14px;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;list-style:none}
+  details.aviso summary::after{margin-left:auto}
   details.aviso summary::-webkit-details-marker{display:none}
   details.aviso summary::after{content:"▸";float:right;transition:transform .2s}
   details.aviso[open] summary::after{transform:rotate(90deg)}
@@ -51,11 +62,11 @@
   .search{width:100%;background:rgba(31,21,26,.92);border:1px solid var(--line);border-radius:14px;color:#fff;padding:14px 16px;font-size:16px;box-shadow:0 0 18px rgba(206,132,158,.18)}
   .search::placeholder{color:#D8BBA6}
   .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
-  .chip{background:rgba(31,21,26,.8);border:1px solid var(--line);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+  .chip{background:rgba(31,21,26,.8);border:1px solid var(--line);color:#fff;border-radius:999px;padding:9px 14px;min-height:44px;font-size:13px;font-weight:700;cursor:pointer}
   .chip[aria-pressed="true"]{background:linear-gradient(135deg,#D83B4C,#B92A3B);border-color:var(--pink);box-shadow:0 0 14px rgba(248,149,168,.55)}
   .conteo{margin-left:auto;color:var(--muted);font-size:13px;font-weight:600}
   .todo{margin-left:auto;display:flex;gap:6px}
-  .todo button{background:none;border:1px solid rgba(201,212,255,.35);color:var(--muted);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+  .todo button{background:none;border:1px solid rgba(201,212,255,.35);color:var(--muted);border-radius:999px;padding:8px 13px;min-height:44px;font-size:12px;font-weight:600;cursor:pointer}
   .todo button:hover{color:#fff;border-color:var(--acento-suave)}
 
   /* Menú de categorías */
@@ -87,7 +98,7 @@
   .ent-panel{padding:0 13px 13px}
   .ent-panel p{color:#FDEFE3;font-size:14px;line-height:1.65}
   .ent-panel img.foto{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:0 0 10px;box-shadow:0 0 18px rgba(206,132,158,.25)}
-  .ent-panel a.abrir{display:inline-block;margin-top:10px;font-family:var(--font-title);letter-spacing:.4px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#D83B4C,#B92A3B);border:1px solid var(--pink);border-radius:999px;padding:8px 14px;font-size:15px;box-shadow:0 0 14px rgba(248,149,168,.45)}
+  .ent-panel a.abrir{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;font-family:var(--font-title);letter-spacing:.4px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#D83B4C,#B92A3B);border:1px solid var(--pink);border-radius:999px;padding:8px 14px;font-size:15px;box-shadow:0 0 14px rgba(248,149,168,.45)}
   .ent-panel a.abrir:hover{box-shadow:0 0 20px rgba(248,149,168,.75)}
   .ent-panel p.loc{margin-top:9px;font-size:13.5px;font-weight:700}
   .ent-panel p.loc-probado{color:#6ee7b7}
@@ -95,18 +106,22 @@
   .ent-panel p.loc-sin{color:#b6bdd6}
   .leyenda-loc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:700;margin:10px 0 2px}
   .leyenda-loc .verde{color:#6ee7b7}.leyenda-loc .cian{color:#67e8f9}.leyenda-loc .ambar{color:#fcd34d}.leyenda-loc .gris{color:#b6bdd6}
-  .ent-panel a.ver-mapa{display:inline-block;margin:8px 8px 0 0;font-family:var(--font-title);letter-spacing:.4px;color:#06202b;text-decoration:none;background:linear-gradient(135deg,#22d3ee,#2effaa);border:1px solid #22d3ee;border-radius:999px;padding:7px 13px;font-size:15px;box-shadow:0 0 14px rgba(34,211,238,.45)}
+  .ent-panel a.ver-mapa{display:inline-flex;align-items:center;min-height:48px;margin:8px 8px 0 0;font-family:var(--font-title);letter-spacing:.4px;color:#06202b;text-decoration:none;background:linear-gradient(135deg,#22d3ee,#2effaa);border:1px solid #22d3ee;border-radius:999px;padding:7px 13px;font-size:15px;box-shadow:0 0 14px rgba(34,211,238,.45)}
   .ent-panel a.ver-mapa:hover{box-shadow:0 0 20px rgba(34,211,238,.8)}
   .grupo{font-family:var(--font-title);letter-spacing:.4px;color:var(--acento-suave);font-size:15px;text-transform:uppercase;margin:16px 4px 2px;text-shadow:0 0 12px rgba(206,132,158,.45)}
   [hidden]{display:none!important}
   .vacio{color:var(--muted);text-align:center;padding:26px 0}
+  .vacio button{margin-top:12px;background:linear-gradient(135deg,#D83B4C,#B92A3B);border:1px solid var(--pink);color:#fff;border-radius:999px;padding:11px 18px;min-height:48px;font-weight:800;cursor:pointer;font-family:inherit}
+  .categoria,.bloque{scroll-margin-top:170px}
+  .entrada{scroll-margin-top:180px}
+  .ent-panel button.copiar{display:inline-flex;align-items:center;min-height:48px;margin:8px 8px 0 0;background:rgba(31,21,26,.8);border:1px solid var(--line);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit}
   footer{margin-top:32px;color:#D8BBA6;font-size:13px;line-height:1.7;text-align:center}
-  footer a{color:#F7ACB2}
+  footer a{color:#F7ACB2;display:inline-flex;align-items:center;min-height:44px;padding:2px 6px}
   footer a:hover{color:#F895A8;text-shadow:0 0 12px rgba(248,149,168,.8)}
 
   /* Navegación común entre webs + perfil ChechuLykaon YT */
   .webs-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto;max-width:860px;position:relative;z-index:5}
-  .webs-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 13px;border-radius:999px;border:1px solid rgba(206,132,158,.55);background:rgba(66,54,67,.82);box-shadow:0 0 14px rgba(206,132,158,.16)}
+  .webs-nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid rgba(206,132,158,.55);background:rgba(66,54,67,.82);box-shadow:0 0 14px rgba(206,132,158,.16)}
   .webs-nav a:hover{border-color:#F895A8;box-shadow:0 0 18px rgba(248,149,168,.45)}
   .webs-nav a[aria-current="page"]{background:linear-gradient(135deg,#D83B4C,#B92A3B);border-color:#fff}
   .perfil-chechu{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:0 auto 16px;color:#E9CDB4;font-size:13px;text-align:center}
@@ -116,20 +131,37 @@
   .perfil-chechu a:hover{color:#F895A8}
   aside.panel .webs-nav{justify-content:flex-start;margin:12px 0}
   aside.panel .perfil-chechu{justify-content:flex-start;text-align:left;margin-bottom:8px}
-  .perfil-chechu a.seguir{color:#fff;background:linear-gradient(135deg,#D83B4C,#B92A3B);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:7px 11px;box-shadow:0 0 14px rgba(248,149,168,.35)}
+  .perfil-chechu a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px}
+  .perfil-chechu a.seguir{color:#fff;background:linear-gradient(135deg,#D83B4C,#B92A3B);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 13px;box-shadow:0 0 14px rgba(248,149,168,.35)}
   .perfil-chechu a.seguir:hover{color:#fff;border-color:#F7ACB2;box-shadow:0 0 18px rgba(206,132,158,.5)}
 </style>
 </head>
 <body>
 <main>
-  <figure class="hero"><img src="media/arte-hero-guia.jpg" alt="Postal de Vice City"><figcaption>Arte oficial de GTA VI</figcaption></figure>
+  <figure class="hero"><img src="media/arte-hero-guia.svg" width="960" height="540" alt="Postal de Vice City"><figcaption>Arte oficial de GTA VI</figcaption></figure>
   <div class="cabecera">
-    <img class="avatar" src="avatar.png" alt="@ChechuLykaonYT">
+    <img class="avatar" src="media/avatar.svg" width="256" height="256" alt="@ChechuLykaonYT">
     <h1>📖 Guía GTA VI</h1>
   </div>
   <p class="tag">Repositorio útil para consultar desde el móvil mientras juegas: abre solo la categoría que necesitas. <strong>Información pública, sin registro</strong>; el verificador del mapa es para miembros de LA CUEVA DE CHECHULYKAON.</p>
   <p class="leyenda-loc" id="progreso" aria-live="polite"></p>
-  <nav class="webs-nav" aria-label="Webs de ChechuLykaon YT"><a href="index.html">🏠 Inicio</a><a href="codigos.html">🗺️ Mapa interactivo</a><a href="guia.html" aria-current="page">📖 Guía</a><a href="radio-tv.html">📻📺 Radio y TV</a></nav><div class="perfil-chechu"><img src="avatar.png" alt="ChechuLykaon YT"><strong>ChechuLykaon YT</strong><span>GTA VI en español desde Vallekas</span><a class="seguir" href="https://www.instagram.com/chechulykaonyt/">📸 Seguirme en Instagram</a><a class="seguir" href="https://www.youtube.com/@ChechuLykaonYT?sub_confirmation=1">▶️ Suscribirse · plataforma roja</a><a class="seguir" href="https://www.tiktok.com/@chechulykaonyt">🎵 Seguirme en TikTok</a><a class="seguir" href="https://www.twitch.tv/chechulykaonyt">🟣 Seguirme · plataforma morada</a><a class="seguir" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a Discord</a><a href="index.html">Perfil y enlaces</a></div>
+  <div class="toolbar">
+    <input class="search" id="buscador" type="search" autocomplete="off" enterkeyhint="search" placeholder="🔎 Busca: código, carrera, gimnasio, tiro, flamencos…" aria-label="Buscar en la guía">
+    <div class="fila" role="group" aria-label="Filtrar por estado">
+      <button class="chip" type="button" data-filtro="todo" aria-pressed="true">Todo</button>
+      <button class="chip" type="button" data-filtro="probado" aria-pressed="false">✅ Probado</button>
+      <button class="chip" type="button" data-filtro="por-probar" aria-pressed="false">🧪 Por probar</button>
+      <button class="chip" type="button" data-filtro="me-falta" aria-pressed="false">🧪 Me falta</button>
+      <span class="conteo" id="conteo" aria-live="polite"></span>
+    </div>
+    <div class="fila">
+      <span class="todo">
+        <button type="button" id="abrir-todo">Abrir todo</button>
+        <button type="button" id="cerrar-todo">Cerrar todo</button>
+      </span>
+    </div>
+  </div>
+  <nav class="webs-nav" aria-label="Webs de ChechuLykaon YT"><a href="index.html">🏠 Inicio</a><a href="codigos.html">🗺️ Mapa interactivo</a><a href="guia.html" aria-current="page">📖 Guía</a><a href="radio-tv.html">📻📺 Radio y TV</a></nav><div class="perfil-chechu"><img src="media/avatar.svg" width="256" height="256" alt="ChechuLykaon YT"><strong>ChechuLykaon YT</strong><span>GTA VI en español desde Vallekas</span><a class="seguir" href="https://www.instagram.com/chechulykaonyt/">📸 Seguirme en Instagram</a><a class="seguir" href="https://www.youtube.com/@ChechuLykaonYT?sub_confirmation=1">▶️ Suscribirse · plataforma roja</a><a class="seguir" href="https://www.tiktok.com/@chechulykaonyt">🎵 Seguirme en TikTok</a><a class="seguir" href="https://www.twitch.tv/chechulykaonyt">🟣 Seguirme · plataforma morada</a><a class="seguir" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a Discord</a><a href="index.html">Perfil y enlaces</a></div>
 
   <details class="aviso spoiler">
     <summary>⚠️ Aviso de spoilers — toca para leerlo</summary>
@@ -146,25 +178,9 @@
     <p>Cada entrada lleva su línea 📍 con la zona. En el mapa interactivo es lo mismo: pin rosa = probado con zona verificada, ámbar = por probar, verde = ya lo marcaste tú y cian = marcado por ChechuLykaon YT.</p>
   </details>
 
-  <div class="toolbar">
-    <input class="search" id="buscador" type="search" placeholder="🔎 Busca: código, carrera, gimnasio, tiro, flamencos…" aria-label="Buscar en la guía">
-    <div class="fila" role="group" aria-label="Filtrar por estado">
-      <button class="chip" type="button" data-filtro="todo" aria-pressed="true">Todo</button>
-      <button class="chip" type="button" data-filtro="probado" aria-pressed="false">✅ Probado</button>
-      <button class="chip" type="button" data-filtro="por-probar" aria-pressed="false">🧪 Por probar</button>
-      <button class="chip" type="button" data-filtro="me-falta" aria-pressed="false">🧪 Me falta</button>
-      <span class="conteo" id="conteo" aria-live="polite"></span>
-    </div>
-    <div class="fila">
-      <span class="todo">
-        <button type="button" id="abrir-todo">Abrir todo</button>
-        <button type="button" id="cerrar-todo">Cerrar todo</button>
-      </span>
-    </div>
-  </div>
 
   <div id="guia"></div>
-  <p class="vacio" id="vacio" hidden>Nada por aquí con esa búsqueda. Prueba con otra palabra 🌴</p>
+  <div class="vacio" id="vacio" hidden><p>Nada por aquí con esa búsqueda. Prueba con otra palabra 🌴</p><button type="button" id="limpiar-busqueda">Limpiar búsqueda y filtros</button></div>
 
   <details class="aviso como" open>
     <summary>💬 LA CUEVA DE CHECHULYKAON — aporta tu descubrimiento</summary>
@@ -228,7 +244,7 @@
           : '<span class="badge por-probar">🧪 Por probar</span>';
         var foto = it.imagen ? '<img class="foto" src="'+esc(it.imagen)+'" alt="'+esc(it.t)+'" loading="lazy">' : "";
         var pid = "ent-"+s.id+"-"+idx;
-        return cabGrupo + '<article class="entrada" data-estado="'+esc(it.estado)+'" data-ambar="'+(it.estado!=="probado"&&!/sin punto fijo|por ubicar/i.test(it.loc||"")?"1":"0")+'" data-busca="'+esc(norm(s.titulo+" "+(it.grupo||"")+" "+it.t+" "+it.d+" "+(it.loc||"")+" "+(it.busca||"")))+'">'
+        return cabGrupo + '<article class="entrada" id="'+pid.replace("ent-","entrada-")+'" data-estado="'+esc(it.estado)+'" data-ambar="'+(it.estado!=="probado"&&!/sin punto fijo|por ubicar/i.test(it.loc||"")?"1":"0")+'" data-busca="'+esc(norm(s.titulo+" "+(it.grupo||"")+" "+it.t+" "+it.d+" "+(it.loc||"")+" "+(it.busca||"")))+'">'
           + '<button class="ent-btn" type="button" aria-expanded="false" aria-controls="'+pid+'">'
           + '<span class="nom">'+esc(it.t)
           + (it.loc ? (function(){var sin=/sin punto fijo|por ubicar/i.test(it.loc);var cls=it.estado==="probado"?"loc-probado":(sin?"loc-sin":"loc-por-probar");var ico=it.estado==="probado"?"✅ ":(sin?"⚪ ":"🧪 ");return '<span class="loc-visible '+cls+'">'+ico+esc(it.loc)+(it.mapa?" · 🗺️ en el mapa":"")+"</span>";})() : "")
@@ -237,6 +253,7 @@
           + (it.loc ? (function(){var sin=/sin punto fijo|por ubicar/i.test(it.loc);var cls=it.estado==="probado"?"loc-probado":(sin?"loc-sin":"loc-por-probar");var ico=it.estado==="probado"?"✅ ":(sin?"⚪ ":"🧪 ");return '<p class="loc '+cls+'">'+ico+esc(it.loc)+"</p>";})() : "")
           + (it.mapa ? '<a class="ver-mapa" href="codigos.html#'+esc(it.mapa)+'">🗺️ Ver en el mapa</a>' : "")
           + (it.enlace ? '<a class="abrir" href="'+esc(it.enlace)+'">Abrir apartado →</a>' : "")
+          + '<button type="button" class="copiar" data-copiar-entrada="'+pid.replace("ent-","entrada-")+'">🔗 Copiar enlace</button>'
           + "</div></article>";
       }).join("");
       return '<section class="categoria" id="'+esc(s.id)+'" data-cat="'+esc(s.id)+'">'
@@ -281,22 +298,26 @@
     if(btn) alternar(btn);
   });
 
+  var estadoPrevio = null;
   function aplicar(){
     var q = norm(buscador.value.trim());
     var activo = q !== "" || filtro !== "todo";
     var visibles = 0;
+    if(activo && !estadoPrevio){
+      estadoPrevio = {};
+      document.querySelectorAll(".cat-btn,.ent-btn").forEach(function(btn){
+        estadoPrevio[btn.getAttribute("aria-controls")] = btn.getAttribute("aria-expanded")==="true";
+      });
+    }
     document.querySelectorAll(".bloque").forEach(function(bloque){
       var bloqueVisible = false;
       bloque.querySelectorAll(".categoria").forEach(function(cat){
         var catVisible = 0;
         cat.querySelectorAll(".entrada").forEach(function(ent){
-          var ok = (!q || ent.dataset.busca.indexOf(q)!==-1)
+          var ok = (!q || q.split(/\s+/).every(function(t){return ent.dataset.busca.indexOf(t)!==-1;}))
                 && (filtro==="todo" || ent.dataset.estado===filtro || (filtro==="me-falta" && ent.dataset.ambar==="1"));
           ent.hidden = !ok;
-          if(ok){
-            catVisible++; visibles++;
-            if(activo) fijar(ent.querySelector(".ent-btn"), true);
-          }
+          if(ok){ catVisible++; visibles++; }
         });
         cat.querySelectorAll(".grupo").forEach(function(g){
           var n = g.nextElementSibling, hay = false;
@@ -313,13 +334,34 @@
       bloque.hidden = activo && !bloqueVisible;
     });
     if(!activo){
-      document.querySelectorAll(".cat-btn,.ent-btn").forEach(function(btn){ fijar(btn,false); });
+      if(estadoPrevio){
+        document.querySelectorAll(".cat-btn,.ent-btn").forEach(function(btn){
+          fijar(btn, !!estadoPrevio[btn.getAttribute("aria-controls")]);
+        });
+        estadoPrevio = null;
+      }
       conteo.textContent = totalEntradas+" entradas";
     } else {
+      /* Con pocos resultados se abren solos; con cientos, categorías abiertas
+         y entradas cerradas para poder recorrerlas (antes se abrían 252). */
+      var abrirEntradas = visibles <= 12;
+      document.querySelectorAll(".entrada:not([hidden]) .ent-btn").forEach(function(btn){ fijar(btn, abrirEntradas); });
       conteo.textContent = visibles+(visibles===1?" resultado":" resultados");
     }
     vacio.hidden = visibles!==0;
   }
+  document.getElementById("limpiar-busqueda").addEventListener("click",function(){
+    buscador.value = ""; filtro = "todo";
+    document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c.dataset.filtro==="todo"?"true":"false"); });
+    aplicar(); buscador.focus();
+  });
+  document.getElementById("guia").addEventListener("click",function(ev){
+    var b = ev.target.closest("[data-copiar-entrada]"); if(!b) return;
+    var url = location.origin + location.pathname + "#" + b.getAttribute("data-copiar-entrada");
+    function hecho(){ b.textContent = "✅ Enlace copiado"; setTimeout(function(){ b.textContent = "🔗 Copiar enlace"; }, 2200); }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(hecho).catch(function(){ location.hash = b.getAttribute("data-copiar-entrada"); });
+    else location.hash = b.getAttribute("data-copiar-entrada");
+  });
 
   buscador.addEventListener("input", aplicar);
   document.querySelectorAll(".chip").forEach(function(chip){
@@ -346,7 +388,12 @@
     var id = decodeURIComponent((location.hash||"").slice(1));
     if(!id) return;
     var cat = document.getElementById(id);
-    if(cat && cat.classList.contains("bloque")){
+    if(cat && cat.classList.contains("entrada")){
+      var seccion = cat.closest(".categoria");
+      if(seccion) fijar(seccion.querySelector(".cat-btn"), true);
+      fijar(cat.querySelector(".ent-btn"), true);
+      cat.scrollIntoView({block:"start"});
+    } else if(cat && cat.classList.contains("bloque")){
       cat.querySelectorAll(".cat-btn").forEach(function(btn){ fijar(btn,true); });
       cat.scrollIntoView({block:"start"});
     } else if(cat && cat.classList.contains("categoria")){

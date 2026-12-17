@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F151A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>ChechuLykaon YT · Mapa y guía de GTA VI en español</title>
 <meta name="description" content="Mapa interactivo y guía completísima de GTA VI en español, gratis y pública para todos: 141 descubrimientos, 325 entradas de guía y radio/TV de Leonida. Directos y comunidad de ChechuLykaon YT.">
+<link rel="canonical" href="https://chechulykaon.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChechuLykaon YT">
+<meta property="og:title" content="ChechuLykaon YT · Mapa y guía de GTA VI en español">
+<meta property="og:description" content="Mapa interactivo y guía completísima de GTA VI en español, gratis y pública para todos: 141 descubrimientos, 325 entradas de guía y radio/TV de Leonida.">
+<meta property="og:url" content="https://chechulykaon.github.io/">
+<meta property="og:image" content="https://chechulykaon.github.io/avatar.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Passion+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +25,7 @@
      Fondo ciruela/negro cálido, acento rosa atardecer, CTA rojo logo, bordes malva, texto crema.
      Verde/cian/ámbar/gris quedan solo como código de estado (✅ ✋ 🧪 ⚪ y pines), no como marca. */
   :root{--fondo:#1F151A;--fondo-ciruela:#423643;--superficie:rgba(66,54,67,.72);--superficie-oscura:rgba(31,21,26,.84);--texto:#FDEFE3;--texto-suave:#E9CDB4;--acento:#F895A8;--acento-suave:#F7ACB2;--coral:#F49B84;--crema:#F5D9C1;--malva:#CE849E;--borde:rgba(206,132,158,.42);--cta:#D83B4C;--cta-oscuro:#B92A3B;--enlace:#F7ACB2;--azul-palido:#D3E1E4;--degradado-atardecer:linear-gradient(120deg,#F895A8 0%,#F49B84 48%,#F5D9C1 100%);--pink:#F895A8;--cyan:#F7ACB2;--violet:#CE849E;--ok:#2effaa;--ink:#1F151A;--card:rgba(66,54,67,.72);--panel:rgba(31,21,26,.92);--panel2:rgba(66,54,67,.66);--line:rgba(206,132,158,.42);--muted:#E9CDB4;--text:#FDEFE3}
-  :root{--font-title:"Pricedown","Passion One","Arial Black",Impact,system-ui,sans-serif}
+  :root{--font-title:"Pricedown","Passion One","Arial Black",Impact,system-ui,sans-serif;--font-body:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   button,input,select,textarea{font-family:inherit}
   h1,h2,h3{font-family:var(--font-title);font-weight:400;letter-spacing:.4px}
   /* variables en la paleta oficial de arriba */
@@ -39,10 +49,10 @@
   .hero img{width:100%;height:auto;aspect-ratio:1280/672;display:block}
   .hero-texto{position:absolute;left:5%;top:11%;text-align:left;pointer-events:none}
   .hero-gta{font-family:var(--font-title);font-size:clamp(38px,11vw,56px);line-height:.95;letter-spacing:1px;color:#fff;text-shadow:0 0 8px rgba(216,59,76,.85),3px 3px 0 rgba(185,42,59,.75),0 0 26px rgba(248,149,168,.65)}
-  .hero-sub{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;letter-spacing:2.2px;color:var(--crema);background:rgba(31,21,26,.58);border:1px solid rgba(245,217,193,.55);border-radius:999px;padding:4px 11px}
+  .hero-sub{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;letter-spacing:2.2px;color:var(--crema);background:rgba(31,21,26,.58);border:1px solid rgba(245,217,193,.55);border-radius:999px;padding:4px 11px}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   footer{margin-top:28px;color:#D8BBA6;font-size:13px;line-height:1.7;text-align:center}
-  footer a{color:#F7ACB2}
+  footer a{color:#F7ACB2;display:inline-flex;align-items:center;min-height:44px;padding:2px 6px}
   footer a:hover{color:#F895A8;text-shadow:0 0 12px rgba(248,149,168,.8)}
   :focus-visible{outline:3px solid var(--acento-suave);outline-offset:3px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F151A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Radio y televisión de GTA VI · ChechuLykaonYT</title>
 <meta name="description" content="Canales de televisión y emisoras de radio de Leonida en GTA VI: programas, anuncios, locutores y listas de canciones, en español y desde el móvil.">
+<link rel="canonical" href="https://chechulykaon.github.io/radio-tv.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChechuLykaon YT">
+<meta property="og:title" content="Radio y televisión de GTA VI · ChechuLykaonYT">
+<meta property="og:description" content="24 emisoras, 344 canciones y 3 canales de TV de Leonida en GTA VI, en español y desde el móvil.">
+<meta property="og:url" content="https://chechulykaon.github.io/radio-tv.html">
+<meta property="og:image" content="https://chechulykaon.github.io/media/arte-hero-guia.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Passion+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -32,7 +42,7 @@
   .search{width:100%;background:rgba(31,21,26,.82);border:1px solid var(--line);border-radius:14px;color:#fff;padding:14px 16px;font-size:16px;margin:6px 0 10px;box-shadow:0 0 18px rgba(206,132,158,.18);font-family:inherit}
   .search::placeholder{color:#D8BBA6}
   nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;justify-content:center}
-  nav a,nav button{font-family:var(--font-title);letter-spacing:.4px;background:rgba(31,21,26,.75);border:1px solid var(--line);color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-size:15px;cursor:pointer}
+  nav a,nav button{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-title);letter-spacing:.4px;background:rgba(31,21,26,.75);border:1px solid var(--line);color:#fff;text-decoration:none;border-radius:999px;padding:9px 15px;font-size:15px;cursor:pointer}
   nav a:hover,nav button:hover,nav button.activo{border-color:var(--pink);box-shadow:0 0 16px rgba(248,149,168,.5)}
   section{margin:30px 0}
   section>h2{font-size:24px;margin-bottom:6px;text-shadow:0 0 16px rgba(248,149,168,.55)}
@@ -65,15 +75,18 @@
   .video button{position:absolute;inset:0;width:100%;background:linear-gradient(135deg,rgba(248,149,168,.35),rgba(31,21,26,.85) 60%,rgba(206,132,158,.35));color:#fff;border:0;cursor:pointer;font-family:var(--font-title);font-size:20px;letter-spacing:.4px;padding:16px}
   .vacio{color:var(--muted);text-align:center;padding:24px 0;display:none}
   .resultado{color:var(--muted);font-size:13px;text-align:center;min-height:18px}
-  .back{display:block;text-align:center;margin:24px 0 8px;color:#F7ACB2}
+  .back{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;margin:10px 0 4px;color:#F7ACB2;font-weight:700}
+  section{scroll-margin-top:16px}
+  details{scroll-margin-top:16px}
+  .vacio button{margin-top:12px;background:linear-gradient(135deg,#D83B4C,#B92A3B);border:1px solid var(--pink);color:#fff;border-radius:999px;padding:11px 18px;min-height:48px;font-weight:800;cursor:pointer;font-family:inherit}
   footer{margin-top:32px;color:#D8BBA6;font-size:13px;line-height:1.7;text-align:center}
-  footer a{color:#F7ACB2}
+  footer a{color:#F7ACB2;display:inline-flex;align-items:center;min-height:44px;padding:2px 6px}
   :focus-visible{outline:3px solid var(--acento-suave);outline-offset:3px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
   /* Navegación común entre webs + perfil ChechuLykaon YT */
   .webs-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto;max-width:860px;position:relative;z-index:5}
-  .webs-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 13px;border-radius:999px;border:1px solid rgba(206,132,158,.55);background:rgba(66,54,67,.82);box-shadow:0 0 14px rgba(206,132,158,.16)}
+  .webs-nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid rgba(206,132,158,.55);background:rgba(66,54,67,.82);box-shadow:0 0 14px rgba(206,132,158,.16)}
   .webs-nav a:hover{border-color:#F895A8;box-shadow:0 0 18px rgba(248,149,168,.45)}
   .webs-nav a[aria-current="page"]{background:linear-gradient(135deg,#D83B4C,#B92A3B);border-color:#fff}
   .perfil-chechu{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:0 auto 16px;color:#E9CDB4;font-size:13px;text-align:center}
@@ -83,23 +96,24 @@
   .perfil-chechu a:hover{color:#F895A8}
   aside.panel .webs-nav{justify-content:flex-start;margin:12px 0}
   aside.panel .perfil-chechu{justify-content:flex-start;text-align:left;margin-bottom:8px}
-  .perfil-chechu a.seguir{color:#fff;background:linear-gradient(135deg,#D83B4C,#B92A3B);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:7px 11px;box-shadow:0 0 14px rgba(248,149,168,.35)}
+  .perfil-chechu a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px}
+  .perfil-chechu a.seguir{color:#fff;background:linear-gradient(135deg,#D83B4C,#B92A3B);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 13px;box-shadow:0 0 14px rgba(248,149,168,.35)}
   .perfil-chechu a.seguir:hover{color:#fff;border-color:#F7ACB2;box-shadow:0 0 18px rgba(206,132,158,.5)}
 </style>
 </head>
 <body>
 <main>
-  <img class="avatar" src="avatar.png" alt="@ChechuLykaonYT">
+  <img class="avatar" src="media/avatar.svg" width="256" height="256" alt="@ChechuLykaonYT">
   <h1>📺 Radio y TV de Leonida</h1>
-  <nav class="webs-nav" aria-label="Webs de ChechuLykaon YT"><a href="index.html">🏠 Inicio</a><a href="codigos.html">🗺️ Mapa interactivo</a><a href="guia.html">📖 Guía</a><a href="radio-tv.html" aria-current="page">📻📺 Radio y TV</a></nav><div class="perfil-chechu"><img src="avatar.png" alt="ChechuLykaon YT"><strong>ChechuLykaon YT</strong><span>GTA VI en español desde Vallekas</span><a class="seguir" href="https://www.instagram.com/chechulykaonyt/">📸 Seguirme en Instagram</a><a class="seguir" href="https://www.youtube.com/@ChechuLykaonYT?sub_confirmation=1">▶️ Suscribirse · plataforma roja</a><a class="seguir" href="https://www.tiktok.com/@chechulykaonyt">🎵 Seguirme en TikTok</a><a class="seguir" href="https://www.twitch.tv/chechulykaonyt">🟣 Seguirme · plataforma morada</a><a class="seguir" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a Discord</a><a href="index.html">Perfil y enlaces</a></div>
+  <nav class="webs-nav" aria-label="Webs de ChechuLykaon YT"><a href="index.html">🏠 Inicio</a><a href="codigos.html">🗺️ Mapa interactivo</a><a href="guia.html">📖 Guía</a><a href="radio-tv.html" aria-current="page">📻📺 Radio y TV</a></nav><div class="perfil-chechu"><img src="media/avatar.svg" width="256" height="256" alt="ChechuLykaon YT"><strong>ChechuLykaon YT</strong><span>GTA VI en español desde Vallekas</span><a class="seguir" href="https://www.instagram.com/chechulykaonyt/">📸 Seguirme en Instagram</a><a class="seguir" href="https://www.youtube.com/@ChechuLykaonYT?sub_confirmation=1">▶️ Suscribirse · plataforma roja</a><a class="seguir" href="https://www.tiktok.com/@chechulykaonyt">🎵 Seguirme en TikTok</a><a class="seguir" href="https://www.twitch.tv/chechulykaonyt">🟣 Seguirme · plataforma morada</a><a class="seguir" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a Discord</a><a href="index.html">Perfil y enlaces</a></div>
   <p class="tag">Los canales de televisión
   y las emisoras de radio de GTA VI: programas, anuncios ficticios, locutores y listas de canciones para consultar desde el móvil mientras juegas. <strong>Información pública, sin registro.</strong></p>
+  <input class="search" id="buscador" type="search" autocomplete="off" enterkeyhint="search" placeholder="🔎 Busca: Weazel, Bad Bunny, salsa, telenovela, Korn…" aria-label="Buscar en radio y televisión">
+  <p class="resultado" id="resultado" aria-live="polite"></p>
   <div class="contadores" id="contadores"></div>
   <p class="centrado"><span class="badge por-probar">🧪 Por probar en directo</span></p>
   <p class="tag">Todo esto lo iré comprobando en mis directos. Lo que aún no he visto en mi partida va marcado como por probar, y las listas parciales lo dicen tal cual: sin inventar canciones.</p>
 
-  <input class="search" id="buscador" type="search" placeholder="🔎 Busca: Weazel, Bad Bunny, salsa, telenovela, Korn…" aria-label="Buscar en radio y televisión">
-  <p class="resultado" id="resultado" aria-live="polite"></p>
   <nav>
     <a href="#television">📺 Televisión</a>
     <a href="#radio">📻 Radio</a>
@@ -135,7 +149,7 @@
     <div id="tertulia-lista"></div>
   </section>
 
-  <p class="vacio" id="vacio">Nada por aquí con esa búsqueda. Prueba con otra palabra 🌴</p>
+  <div class="vacio" id="vacio"><p>Nada por aquí con esa búsqueda. Prueba con otra palabra 🌴</p><button type="button" id="limpiar-busqueda">Limpiar búsqueda y filtros</button></div>
 
   <a class="back" href="guia.html">📖 Guía GTA VI por capítulos</a>
   <a class="back" href="codigos.html">🔑 Códigos y secretos probados en mi partida</a>
@@ -153,6 +167,8 @@
   var D = window.RADIO_TV || {tv:[],emisoras:[],extra:{},conteos:{}};
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  function slug(s){return norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+  function coincide(texto,q){return q.split(/\s+/).every(function(t){return texto.indexOf(t)!==-1;});}
   var c=D.conteos||{};
   document.getElementById("contadores").innerHTML =
     '<span class="contador"><strong>'+esc(c.canales)+'</strong> canales de TV</span>'+
@@ -172,8 +188,8 @@
     var anuncios = canal.anuncios.length ? '<h3>Anuncios y espacios</h3><ul class="anuncios">'+canal.anuncios.map(function(a){
       return '<li><strong>'+esc(a.titulo)+'</strong> · '+esc(a.descripcion)+'</li>';
     }).join("")+'</ul>' : "";
-    return '<details data-buscar="'+esc(norm(buscar))+'"><summary>'+
-      '<img class="logo" src="'+esc(canal.logo)+'" alt="'+esc(canal.logo_alt)+'" loading="lazy">'+
+    return '<details id="canal-'+slug(canal.canal)+'" data-buscar="'+esc(norm(buscar))+'"><summary>'+
+      '<img class="logo" src="'+esc(canal.logo)+'" alt="'+esc(canal.logo_alt)+'" loading="lazy" width="54" height="54">'+
       '<span><h3>'+esc(canal.canal)+'</h3><small>'+esc(canal.programas.length)+' programas · '+esc(canal.anuncios.length)+' anuncios y espacios</small></span>'+
       '</summary><div class="cuerpo"><p>'+esc(canal.nota)+'</p>'+progs+anuncios+'</div></details>';
   }).join("");
@@ -190,7 +206,7 @@
           return '<li><strong>'+esc(s.artista)+'</strong> — '+esc(s.titulo)+'</li>';
         }).join("")+'</ol>'
       : '<p class="nota">Sin lista de canciones recogida todavía.</p>';
-    return '<details data-tipo="'+esc(e.tipo)+'" data-buscar="'+esc(norm(buscar))+'"><summary>'+
+    return '<details id="emisora-'+slug(e.nombre)+'" data-tipo="'+esc(e.tipo)+'" data-buscar="'+esc(norm(buscar))+'"><summary>'+
       (e.logo ? '<img class="logo-radio" src="'+esc(e.logo)+'" alt="'+esc(e.logo_alt||("Insignia recreada de "+e.nombre))+'" loading="lazy" width="54" height="54">' : "")+
       '<span><h3>'+esc(e.nombre)+'</h3><small>'+esc(e.genero)+' · '+esc(e.canciones.length)+' canciones listadas</small></span>'+
       '</summary><div class="cuerpo"><p><strong>Locutores:</strong> '+esc(e.locutores)+'</p>'+
@@ -208,11 +224,13 @@
   });
 
   var filtro = "todas";
+  var autoAbiertos = [];
   function aplicar(){
     var q = norm(document.getElementById("buscador").value.trim());
     var visibles = 0;
+    if(!q){ autoAbiertos.forEach(function(el){ el.open = false; }); autoAbiertos = []; }
     document.querySelectorAll("[data-buscar]").forEach(function(el){
-      var okBusqueda = !q || el.getAttribute("data-buscar").indexOf(q) !== -1;
+      var okBusqueda = !q || coincide(el.getAttribute("data-buscar"), q);
       var tipo = el.getAttribute("data-tipo");
       var okFiltro = true;
       if(tipo){
@@ -224,14 +242,35 @@
       el.style.display = mostrar ? "" : "none";
       if(mostrar){
         visibles++;
-        if(q && el.tagName==="DETAILS") el.open = true;
+        if(q && el.tagName==="DETAILS" && !el.open){ el.open = true; autoAbiertos.push(el); }
       }
     });
+    /* Secciones sin nada visible (o fuera del filtro) no dejan cabeceras huérfanas */
+    ["television","radio","tertulia"].forEach(function(id){
+      var sec = document.getElementById(id);
+      var hay = Array.prototype.some.call(sec.querySelectorAll("[data-buscar]"),function(el){return el.style.display!=="none";});
+      var fueraDeFiltro = (filtro!=="todas" && id==="television") || (filtro==="musical"||filtro==="especial") && id==="tertulia";
+      sec.style.display = (hay && !fueraDeFiltro) ? "" : "none";
+    });
+    document.getElementById("video-trailer").style.display = (q || filtro!=="todas") ? "none" : "";
     document.getElementById("vacio").style.display = visibles ? "none" : "block";
-    document.getElementById("resultado").textContent = q
-      ? visibles+" resultado"+(visibles===1?"":"s")+" para tu búsqueda"
+    document.getElementById("resultado").textContent = (q || filtro!=="todas")
+      ? visibles+" resultado"+(visibles===1?"":"s")+(q?" para tu búsqueda":" con este filtro")
       : "";
   }
+  document.getElementById("limpiar-busqueda").addEventListener("click",function(){
+    document.getElementById("buscador").value = "";
+    filtro = "todas";
+    document.querySelectorAll("#filtros button").forEach(function(x){x.classList.toggle("activo",x.getAttribute("data-filtro")==="todas");});
+    aplicar();
+    document.getElementById("buscador").focus();
+  });
+  function abrirHash(){
+    var id = decodeURIComponent((location.hash||"").slice(1));
+    var el = id && document.getElementById(id);
+    if(el && el.tagName==="DETAILS"){ el.open = true; el.scrollIntoView({block:"start"}); }
+  }
+  window.addEventListener("hashchange",abrirHash);
   document.getElementById("buscador").addEventListener("input",aplicar);
   document.querySelectorAll("#filtros button").forEach(function(b){
     b.addEventListener("click",function(){
@@ -242,6 +281,7 @@
     });
   });
   aplicar();
+  abrirHash();
 })();
 </script>
 <script data-goatcounter="https://chechulykaon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
