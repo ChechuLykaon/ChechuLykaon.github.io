@@ -63,6 +63,7 @@
   .pin{position:absolute;transform:translate(-50%,-100%);width:34px;height:34px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.94);border:2px solid #fff;box-shadow:0 0 14px rgba(255,46,136,.9);cursor:pointer;padding:0}
   .pin span{display:block;rotate:45deg;font-size:15px;line-height:30px;text-align:center}
   .pin.encontrado{background:rgba(46,255,170,.9);box-shadow:0 0 14px rgba(46,255,170,.8)}
+  .pin.por-probar{background:rgba(245,158,11,.92);border-style:dashed;box-shadow:0 0 14px rgba(245,158,11,.85)}
   .pin:hover{z-index:5;filter:brightness(1.2)}
   .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:6}
   .zoom button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
@@ -181,7 +182,7 @@
   <section class="mapa-zona" id="mapa">
     <div class="mapa-cab">
       <h2>🗺️ Mapa interactivo de Leonida</h2>
-      <p>Cada pin es algo probado en mi partida con zona verificada. Arrastra para moverte, usa + / − o la rueda para acercar y toca un pin para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
+      <p>Pin rosa: probado en mi partida con zona verificada. Pin ámbar 🧪: localización contrastada en guías de la comunidad, aún por probar en mi partida. Arrastra para moverte, usa + / − o la rueda para acercar y toca un pin para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
     </div>
     <div class="mapa-viewport" id="viewport">
       <button class="menu-movil" id="menu-movil" type="button">☰ Categorías</button>
@@ -194,7 +195,7 @@
         <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
         <button type="button" id="zoom-reset" aria-label="Restablecer vista">⌂</button>
       </div>
-      <div class="leyenda">📍 Pin rosa: por encontrar<br>✅ Pin verde: ya lo marcaste<br>👁️ Activa u oculta categorías en el panel</div>
+      <div class="leyenda">📍 Pin rosa: probado en mi partida<br>🧪 Pin ámbar: zona de guías, por probar<br>✅ Pin verde: ya lo marcaste<br>👁️ Activa u oculta categorías en el panel</div>
       <article class="ficha" id="ficha" hidden></article>
     </div>
   </section>
@@ -434,7 +435,8 @@
   }
   function fichaHTML(d,conCerrar){
     var h=(conCerrar?'<button class="cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">✕</button>':"")+
-      '<span class="badge">Probado en mi partida ✅</span>'+
+      (d.estado==="por-probar"?'<span class="badge">🧪 Por probar en mi partida</span>':'<span class="badge">Probado en mi partida ✅</span>')+
+      (d.zonaFuente?'<span class="badge">🧪 Zona según guías, por probar</span>':"")+
       (d.subcategoria?'<span class="badge">'+esc(d.subcategoria)+"</span>":"")+
       "<h3>"+esc(d.titulo)+"</h3>";
     if(d.imagen) h+='<img class="foto" src="'+esc(d.imagen)+'" alt="'+esc(d.titulo)+'" loading="lazy">';
@@ -466,7 +468,7 @@
     renderMenu(); renderPanelProgreso();
     var lista=visibles();
     $("pines").innerHTML=lista.filter(function(d){return d.x!=null&&d.y!=null;}).map(function(d){
-      return '<button type="button" class="pin'+(encontrado(d)?" encontrado":"")+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.seccion]||"📍")+"</span></button>";
+      return '<button type="button" class="pin'+(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaFuente?" por-probar":""))+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.seccion]||"📍")+"</span></button>";
     }).join("");
     var sinZona=lista.filter(function(d){return d.x==null||d.y==null;});
     $("por-ubicar").innerHTML=sinZona.length?sinZona.map(function(d){
