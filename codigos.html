@@ -109,14 +109,14 @@
   .zoom button[aria-pressed="true"]{background:rgba(245,158,11,.42);border-color:#F59E0B}
   .objetivos-cuenta-mapa{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:6;background:var(--panel);border:1px solid rgba(245,158,11,.75);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;color:#FDE68A;pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
   #pines .pin,#pines .cluster{pointer-events:auto}
-  .pin{position:absolute;z-index:3;transform:translate(-50%,-100%);width:var(--pin-tam,34px);height:var(--pin-tam,34px);border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.94);border:calc(var(--pin-tam,34px)*.06) solid #fff;box-shadow:0 0 14px rgba(255,46,136,.9);cursor:pointer;padding:0;touch-action:none}
+  .pin{position:absolute;z-index:3;transform:translate(-50%,-100%);width:var(--pin-tam,34px);height:var(--pin-tam,34px);border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.94);border:calc(var(--pin-tam,34px)*.06) solid #fff;box-shadow:0 0 calc(14px*var(--inv,1)) rgba(255,46,136,.9);cursor:pointer;padding:0;touch-action:none}
   .pin span{display:block;rotate:45deg;font-size:calc(var(--pin-tam,34px)*.44);line-height:calc(var(--pin-tam,34px)*.88);text-align:center}
-  .pin.encontrado{background:rgba(46,255,170,.9);box-shadow:0 0 14px rgba(46,255,170,.8)}
-  .pin.por-probar{background:rgba(245,158,11,.92);border-style:dashed;box-shadow:0 0 14px rgba(245,158,11,.85)}
+  .pin.encontrado{background:rgba(46,255,170,.9);box-shadow:0 0 calc(14px*var(--inv,1)) rgba(46,255,170,.8)}
+  .pin.por-probar{background:rgba(245,158,11,.92);border-style:dashed;box-shadow:0 0 calc(14px*var(--inv,1)) rgba(245,158,11,.85)}
   .pin:hover{z-index:5;filter:brightness(1.2)}
-  .pin .etiqueta{display:none;position:absolute;left:130%;top:50%;transform:translateY(-50%) rotate(45deg);transform-origin:left center;background:rgba(31,21,26,.92);border:1px solid var(--pink);color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none}
+  .pin .etiqueta{display:none;position:absolute;left:130%;top:50%;transform:translateY(-50%) rotate(45deg);transform-origin:left center;background:rgba(31,21,26,.92);border:calc(1px*var(--inv,1)) solid var(--pink);color:#fff;border-radius:calc(999px*var(--inv,1));padding:calc(3px*var(--inv,1)) calc(9px*var(--inv,1));font-size:calc(12.5px*var(--inv,1));line-height:1.25;font-weight:700;white-space:nowrap;max-width:calc(230px*var(--inv,1));overflow:hidden;text-overflow:ellipsis;pointer-events:none;text-shadow:none}
   .mapa-stage.etiquetas .pin .etiqueta{display:block}
-  .cluster{position:absolute;transform:translate(-50%,-50%);width:var(--pin-tam,40px);height:var(--pin-tam,40px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7ACB2,#D83B4C 70%);border:3px solid #fff;box-shadow:0 0 18px rgba(216,59,76,.85);color:#fff;font-weight:800;cursor:pointer;padding:0;touch-action:none;z-index:4}
+  .cluster{position:absolute;transform:translate(-50%,-50%);width:var(--pin-tam,40px);height:var(--pin-tam,40px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7ACB2,#D83B4C 70%);border:calc(var(--pin-tam,40px)*.075) solid #fff;box-shadow:0 0 calc(18px*var(--inv,1)) rgba(216,59,76,.85);color:#fff;font-weight:800;cursor:pointer;padding:0;touch-action:none;z-index:4}
   .cluster span{display:block;font-size:calc(var(--pin-tam,40px)*.42);line-height:calc(var(--pin-tam,40px)*.92);text-align:center}
   .cluster:hover{filter:brightness(1.15);z-index:6}
   .nivel-zoom{position:absolute;right:12px;bottom:12px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;color:var(--muted);pointer-events:none}
@@ -194,7 +194,7 @@
   .item.jesus-marcado{border-left:3px solid var(--cyan);padding-left:8px}
   .item .jesus-marca{color:#F7ACB2;font-size:13px;font-weight:700;margin:3px 0 0 32px}
   .card.jesus-marcado{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(34,211,238,.45)}
-  .pin.jesus{background:rgba(34,211,238,.92);box-shadow:0 0 14px rgba(34,211,238,.9)}
+  .pin.jesus{background:rgba(34,211,238,.92);box-shadow:0 0 calc(14px*var(--inv,1)) rgba(34,211,238,.9)}
   .puerta textarea{width:100%;min-height:76px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(31,21,26,.9);color:#fff;font-size:13px}
   .puerta .ok{color:#a7f3d0;font-weight:700}
   .objetivos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
@@ -753,6 +753,22 @@
       }
     });
   });
+  puntosObjetivos.sort(function(a,b){return a.grupo<b.grupo?-1:(a.grupo>b.grupo?1:0);});
+  var ultimoDibujoObjetivos={escala:0,factor:0},dibujoObjetivosPendiente=false;
+  function programarDibujoObjetivos(){
+    /* Al hacer zoom/pinch la capa se redibuja (con rAF y solo si la
+       escala cambió >2%): si no, puntos y textos escalaban con el
+       stage y se volvían enormes o diminutos. */
+    if(dibujoObjetivosPendiente) return;
+    dibujoObjetivosPendiente=true;
+    requestAnimationFrame(function(){
+      dibujoObjetivosPendiente=false;
+      var esc=(typeof escala!=="undefined"?escala:1);
+      var canvas=$("objetivos-capa"),stage=$("stage");
+      var factor=(canvas&&stage&&canvas.width)?(stage.offsetWidth/canvas.width)*esc:0;
+      if(Math.abs(esc/ultimoDibujoObjetivos.escala-1)>0.02||Math.abs(factor/ultimoDibujoObjetivos.factor-1)>0.02) dibujarObjetivos();
+    });
+  }
   function dibujarObjetivos(){
     var canvas=$("objetivos-capa"); if(!canvas||!canvas.getContext) return;
     var ctx=canvas.getContext("2d");
@@ -770,36 +786,48 @@
       var cx=z.x/100*canvas.width, cy=z.y/100*canvas.height;
       var radio=Math.min(210,54+Math.sqrt(n)*5.2);
       var grad=ctx.createRadialGradient(cx,cy,0,cx,cy,radio);
-      grad.addColorStop(0,"rgba(245,158,11,.20)");
-      grad.addColorStop(0.72,"rgba(245,158,11,.08)");
+      var alfaHalo=(typeof escala!=="undefined"&&escala>=2.5)?0.10:0.20;
+      grad.addColorStop(0,"rgba(245,158,11,"+alfaHalo+")");
+      grad.addColorStop(0.72,"rgba(245,158,11,"+(alfaHalo*0.4)+")");
       grad.addColorStop(1,"rgba(245,158,11,0)");
       ctx.fillStyle=grad;ctx.beginPath();ctx.arc(cx,cy,radio,0,Math.PI*2);ctx.fill();
     });
     var escalaObj=(typeof escala!=="undefined"?escala:1);
-    var radioPunto=Math.max(2.1,4.3/Math.pow(escalaObj,0.55));
-    ctx.lineWidth=1;ctx.strokeStyle="rgba(255,255,255,.38)";
+    /* Tamaños en píxeles de PANTALLA constantes: el canvas (1400px)
+       se muestra a stage.offsetWidth*escala, así que se convierte
+       dividiendo por ese factor. Texto y puntos legibles a todo zoom. */
+    var stageObj=$("stage");
+    var factorPantalla=((stageObj&&stageObj.offsetWidth)?stageObj.offsetWidth:760)/canvas.width*escalaObj;
+    ultimoDibujoObjetivos={escala:escalaObj,factor:factorPantalla};
+    var px=function(v){return v/factorPantalla;};
+    var radioPunto=px(escalaObj<1.15?2.0:(escalaObj<2.5?2.4:2.8));
+    ctx.lineWidth=px(0.7);ctx.strokeStyle="rgba(255,255,255,.38)";
     var grupoActual="";
-    visiblesObj.slice().sort(function(a,b){return a.grupo<b.grupo?-1:(a.grupo>b.grupo?1:0);}).forEach(function(p){
+    visiblesObj.forEach(function(p){
       if(p.grupo!==grupoActual){grupoActual=p.grupo;ctx.fillStyle=coloresObjetivos[p.grupo]||"#F59E0B";}
       ctx.beginPath();
       ctx.arc(p.x/100*canvas.width,p.y/100*canvas.height,radioPunto,0,Math.PI*2);
       ctx.fill();ctx.stroke();
     });
-    /* Etiquetas de cluster por zona con su total activo. */
+    /* Etiquetas de cluster por zona con su total activo, a tamaño de
+       pantalla constante (~13px). Al acercar mucho desaparecen: ya
+       mandan las etiquetas de cada pin y no tapan el mapa. */
+    if(escalaObj<3){
     ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.font="800 "+Math.max(24,36/Math.pow(escalaObj,0.45))+"px system-ui,sans-serif";
+    ctx.font="800 "+px(13)+"px system-ui,sans-serif";
     zonasObjetivos.forEach(function(z){
       var n=porZona[z.id]||0; if(!n) return;
       var txt="🎯 "+n.toLocaleString("es-ES");
       var cx=z.x/100*canvas.width, cy=z.y/100*canvas.height;
-      var ancho=ctx.measureText(txt).width+28, alto=Math.max(34,50/Math.pow(escalaObj,0.45));
+      var ancho=ctx.measureText(txt).width+px(20), alto=px(24);
       ctx.fillStyle="rgba(31,21,26,.88)";
-      ctx.strokeStyle="rgba(245,158,11,.95)";ctx.lineWidth=2;
+      ctx.strokeStyle="rgba(245,158,11,.95)";ctx.lineWidth=px(1.2);
       ctx.beginPath();
       if(ctx.roundRect) ctx.roundRect(cx-ancho/2,cy-alto/2,ancho,alto,alto/2); else ctx.rect(cx-ancho/2,cy-alto/2,ancho,alto);
       ctx.fill();ctx.stroke();
-      ctx.fillStyle="#FDE68A";ctx.fillText(txt,cx,cy+1);
+      ctx.fillStyle="#FDE68A";ctx.fillText(txt,cx,cy+px(0.5));
     });
+    }
     if(cuenta) cuenta.textContent="🎯 "+visiblesObj.length.toLocaleString("es-ES")+" objetivos por zona · esquemáticos";
   }
   function renderMapa(){
@@ -986,10 +1014,13 @@
       ty=clampEje(ty,alto*escala,vp.clientHeight);
     }
     stage.style.transform="translate(calc(-50% "+(tx<0?"- "+(-tx):"+ "+tx)+"px), "+ty+"px) scale("+escala+")";
-    /* Pines legibles y tocables a cualquier escala: contra-escala parcial,
-       tamaño visible entre 36 y 54 px sea cual sea el zoom. */
-    var pinVisible=Math.min(54,Math.max(36,34*Math.pow(escala,0.35)));
+    /* Texto y pines adaptativos: contra-escala para tamaño de pantalla
+       casi constante. Pin visible 34-46px (tocable sin tapar el mapa
+       al acercar) y --inv=1/escala para etiquetas, bordes y sombras. */
+    var pinVisible=Math.min(46,Math.max(34,34*Math.pow(escala,0.18)));
     stage.style.setProperty("--pin-tam",(pinVisible/escala)+"px");
+    stage.style.setProperty("--inv",String(1/escala));
+    if(typeof programarDibujoObjetivos==="function") programarDibujoObjetivos();
     /* Adaptativo por nivel de zoom: etiquetas al acercar, clusters al
        alejar (re-render solo al cruzar de nivel), indicador y minimapa. */
     stage.classList.toggle("etiquetas",escala>=2.1);
