@@ -37,14 +37,14 @@ window.GUIA = [
     "t": "Vacía el buzón de Brian",
     "d": "Recoge todo lo que haya en el buzón antes del punto de no retorno, que después ya no estará.",
     "estado": "por-probar",
-    "loc": "📍 Casa de Brian · Leonida Keys (Cayo Lento) 🧪",
+    "loc": "📍 Casa de Brian · Leonida Keys (Cayo Lento)",
     "mapa": "escondite-brian"
    },
    {
     "t": "4 paquetes en Cottonmouth Lake",
     "d": "Hay cuatro paquetes escondidos por la zona del lago que conviene recoger antes de cerrar el capítulo.",
     "estado": "por-probar",
-    "loc": "📍 Cottonmouth Lake · zona del lago 🧪"
+    "loc": "📍 Cottonmouth Lake · zona del lago"
    }
   ]
  },
@@ -59,25 +59,25 @@ window.GUIA = [
     "t": "Cap. 1 · Shirley",
     "d": "Cadena perdible del primer capítulo: mejora la concentración (Focus) y deja un coche gratis en ese tramo.",
     "estado": "por-probar",
-    "loc": "📍 Sin punto fijo en el mapa · cadena del capítulo 1"
+    "loc": "📍 Casa de Shirley y Three Sheets Liquor · Key Lento"
    },
    {
     "t": "Cap. 1 · Revólver H&L .38 de Donnie",
     "d": "Tras la misión Don Gone, revisa el maletero: ahí espera este revólver único. Si avanzas sin cogerlo, se pierde. De paso, gafas de aviador en el baño de la caravana.",
     "estado": "por-probar",
-    "loc": "📍 Maletero y caravana de Donnie · por ubicar 🧪"
+    "loc": "📍 Maletero del coche de Donnie · su caravana en Key Lento"
    },
    {
     "t": "Cap. 1 · Caja de puros Macizo",
     "d": "En casa de Mandy durante Pipework. Coleccionable fácil de pasar por alto.",
     "estado": "por-probar",
-    "loc": "📍 Casa de Mandy · por ubicar 🧪"
+    "loc": "📍 Calle frente a casa de Mandy · Peach Palm Drive, Key Lento"
    },
    {
     "t": "Cap. 1 · Meditación de Lucia",
     "d": "Meditación matinal disponible tras Down to Earth; suma para el total de puntos de meditación.",
     "estado": "por-probar",
-    "loc": "📍 Casa de Jason · Cayo Lento 🧪"
+    "loc": "📍 Casa de Jason · Cayo Lento"
    },
    {
     "t": "Cap. 1-2 · Kirk y los críptidos",
@@ -89,14 +89,14 @@ window.GUIA = [
     "t": "Cap. 1-2 · Kyle McKittrick",
     "d": "Ojo con esta cadena: si Kyle muere o la avioneta explota, reinicia el checkpoint en vez de seguir, o la pierdes.",
     "estado": "por-probar",
-    "loc": "📍 Granja de Kyle · por ubicar 🧪",
+    "loc": "📍 Granja de Kyle · por ubicar",
     "mapa": "granja-kyle-pilot-wanted"
    },
    {
     "t": "Cap. 1-3 · Kenton, el buceo",
     "d": "7 pecios con tesoros y 99 doblones. Vende los doblones a Kenton: paga mejor que la casa de empeños.",
     "estado": "por-probar",
-    "loc": "📍 Pecios de Key Lento, Belpoint y Bobcat Key 🧪",
+    "loc": "📍 Pecios de Key Lento, Belpoint y Bobcat Key",
     "mapa": "kenton-caza-tesoros"
    },
    {
@@ -110,7 +110,7 @@ window.GUIA = [
     "t": "Cap. 2 · Bret Vogel (solo Jason)",
     "d": "Cadena de cazarrecompensas exclusiva de Jason.",
     "estado": "por-probar",
-    "loc": "📍 Cabaña de Bret · por ubicar en el mapa",
+    "loc": "📍 Cabaña de Bret · norte de Lummox, cerca del Monte Kalaga",
     "mapa": "killtelligence-bret"
    },
    {
@@ -130,19 +130,19 @@ window.GUIA = [
     "t": "Fin Cap. 2 · Collar de Tomas (475 $)",
     "d": "Antes de Checking Out: collar en The Siren's Chest valorado en 475 $.",
     "estado": "por-probar",
-    "loc": "📍 The Siren's Chest · por ubicar 🧪"
+    "loc": "📍 The Siren's Chest · sur de Key Lento, junto a la peluquería"
    },
    {
     "t": "Fin Cap. 2 · Carta de Vicki en Delights",
     "d": "Durante Afternoon Delight, sobre las 18:00, hay una carta coleccionable esperándote en el local.",
     "estado": "por-probar",
-    "loc": "📍 Delights · Port Gellhorn 🧪"
+    "loc": "📍 Delights · Port Gellhorn"
    },
    {
     "t": "Fin Cap. 2 · Casa y Andrea",
     "d": "Haz las reparaciones de la casa antes de Coming Home y responde a Andrea sobre Felipe antes de Power Play.",
     "estado": "por-probar",
-    "loc": "📍 Casa de Jason y Lucia · por ubicar 🧪"
+    "loc": "📍 Casa de Jason y Lucia · Key Lento"
    },
    {
     "t": "Cap. 2-3 · Yago, carreras (solo Jason)",
@@ -190,7 +190,7 @@ window.GUIA = [
     "t": "Cap. 3-4 · Detalles que se escapan",
     "d": "Entrega la estatua en Capri antes del gran golpe y haz la misión de gimnasio con Lucia al día siguiente de entrenar juntos.",
     "estado": "por-probar",
-    "loc": "📍 Capri (estatua) y gimnasios de Leonida 🧪",
+    "loc": "📍 Capri (estatua) y gimnasios de Leonida",
     "mapa": "mercado-capri"
    }
   ]
@@ -234,21 +234,21 @@ window.GUIA = [
     "t": "Tesoros de Kenton · 7 pecios",
     "d": "Fondos de Key Lento, Belpoint y Bobcat Key, con 99 doblones. 5 sets para el 100% y trofeo al cerrar la cadena de Kenton. En mi partida: Urca de Santa Sierra completada, Cinco Torres 1/6, Nuestra Señora de la Noche 3/7 y 6 objetos de la Lujuriosa.",
     "estado": "por-probar",
-    "loc": "📍 Fondos de Key Lento, Belpoint y Bobcat Key 🧪",
+    "loc": "📍 Fondos de Key Lento, Belpoint y Bobcat Key",
     "mapa": "kenton-caza-tesoros"
    },
    {
     "t": "Descubrimientos submarinos · 33",
     "d": "29 en Mariana y el resto repartidos por Kelly, Vice-Dale y Leonard. Hacen falta los 33 para el 100%: basta nadar cerca para registrarlos.",
     "estado": "por-probar",
-    "loc": "📍 Mariana (29) y Kelly, Vice-Dale y Leonard 🧪",
+    "loc": "📍 Mariana (29) y Kelly, Vice-Dale y Leonard",
     "mapa": "santo-marfil-submarino"
    },
    {
     "t": "Murales 1010 · 5",
     "d": "Rockridge, dos en Downtown, Ocean Beach (Barlow St) y el tren de Crosstown. Tras publicarlos en Snapmatic en el Cap. 3, el código 1010 abre Southside Storage… y dentro espera un Cheetah muy especial.",
     "estado": "por-probar",
-    "loc": "📍 Rockridge, Downtown, Ocean Beach y Crosstown 🧪",
+    "loc": "📍 Rockridge, Downtown, Ocean Beach y Crosstown",
     "mapa": "mural-little-cuba"
    },
    {
@@ -280,7 +280,7 @@ window.GUIA = [
     "t": "Misterios de Leonida",
     "d": "Skunk Ape en Grassrivers solo de noche, QR ocultos por Vice City, búnker de Sharktooth Island (puerta 010317) y base IAA al norte de Mariana (escotilla 085355).",
     "estado": "por-probar",
-    "loc": "📍 Grassrivers, Vice City, Sharktooth Island y norte de Mariana 🧪"
+    "loc": "📍 Grassrivers, Vice City, Sharktooth Island y norte de Mariana"
    }
   ]
  },
@@ -372,43 +372,43 @@ window.GUIA = [
     "t": "Granforma Zorrusso · Ocean Beach",
     "d": "Garaje Hathaway, planta 1. Es el primero de la lista de Randy y desbloquea el clonador de llaves.",
     "estado": "por-probar",
-    "loc": "📍 Garaje Hathaway, planta 1 · Ocean Beach 🧪"
+    "loc": "📍 Garaje Hathaway, planta 1 · Ocean Beach"
    },
    {
     "t": "Pegassi Infernus '96 · Crosstown",
     "d": "Depósito policial, planta 7; puerta lateral con código 5270 y huida por la rampa de la azotea.",
     "estado": "por-probar",
-    "loc": "📍 Depósito policial, planta 7 · Crosstown 🧪"
+    "loc": "📍 Depósito policial, planta 7 · Crosstown"
    },
    {
     "t": "Pegassi Vitello y Tempesta",
     "d": "Vitello en el garaje sur de la mansión al sureste de Waning Sands/Vinewood; Tempesta en casa de Vespucci Island o cabaña del Lake Tallaloko.",
     "estado": "por-probar",
-    "loc": "📍 Waning Sands/Vinewood, Vespucci Island y Lake Tallaloko 🧪"
+    "loc": "📍 Waning Sands/Vinewood, Vespucci Island y Lake Tallaloko"
    },
    {
     "t": "Piccia Furia · Peacock Estates",
     "d": "Garaje de la última mansión de la isla sur.",
     "estado": "por-probar",
-    "loc": "📍 Peacock Estates · última mansión de la isla sur 🧪"
+    "loc": "📍 Peacock Estates · última mansión de la isla sur"
    },
    {
     "t": "Concesionario Bayside",
     "d": "Windsor Drop, Jubilee, Itali RSX, Paragon y Dubsta al oeste de Dynamix Fitness.",
     "estado": "por-probar",
-    "loc": "📍 Concesionario Bayside · al oeste de Dynamix Fitness 🧪"
+    "loc": "📍 Concesionario Bayside · al oeste de Dynamix Fitness"
    },
    {
     "t": "Toros, Growler, Banshee azul y Cypher",
     "d": "Toros y Growler en los edificios hexagonales del noreste de Southside; Banshee azul en Sunrise Premium Autos.",
     "estado": "por-probar",
-    "loc": "📍 Noreste de Southside y Sunrise Premium Autos 🧪"
+    "loc": "📍 Noreste de Southside y Sunrise Premium Autos"
    },
    {
     "t": "Gauntlet Hellfire, Jugular, Coquette, Mamba y Thrax",
     "d": "Hellfire en el desguace All Grade Scrap de Hamlet o parking de Hair by Clair en Capri; Jugular en garaje norte de Belville; Coquette D10 en muelles al oeste de Waxman; Mamba GT al sur de Leaf Links; Thrax en Dalton Island Country Club.",
     "estado": "por-probar",
-    "loc": "📍 Hamlet, Capri, Belville, Waxman, Leaf Links y Dalton Island 🧪"
+    "loc": "📍 Hamlet, Capri, Belville, Waxman, Leaf Links y Dalton Island"
    },
    {
     "t": "Armas únicas · hasta 130 variantes",
@@ -441,83 +441,83 @@ window.GUIA = [
     "t": "✅ Royal Bay Marina, Watson Bay · 0135",
     "d": "Probado en mi partida: dentro había dinero y la carta coleccionable de Leroy Rook. La pista serían los últimos 4 dígitos del teléfono del cartel de la marina; ubicación exacta por confirmar en directo.",
     "estado": "probado",
-    "loc": "📍 Royal Bay Marina · Watson Bay 🧪",
+    "loc": "📍 Royal Bay Marina · Watson Bay",
     "mapa": "caja-fuerte-leroy-rook"
    },
    {
     "t": "Vice City · Little Cuba",
     "d": "Casa Guardia 1965 · Saber Shipping Yard 8046. Las pistas están en mapas de oficinas de Saber Shipping.",
     "estado": "por-probar",
-    "loc": "📍 Little Cuba · Vice City 🧪"
+    "loc": "📍 Little Cuba · Vice City"
    },
    {
     "t": "Vice City · Balsero / Salton",
     "d": "Saber Shipping Facility 1122 (alternativa 1965) · Leonida Carrier 9256 (acceso por techo) · Black Eagle caja 031462 y puerta de oficina 789987 · Kitty Litter Lab 1999 · Southside Storage 1010 tras los murales.",
     "estado": "por-probar",
-    "loc": "📍 Balsero / Salton · Vice City 🧪"
+    "loc": "📍 Balsero / Salton · Vice City"
    },
    {
     "t": "Vice City · La Perle / San4San",
     "d": "Janjak's Garage 4444 · Illegal Sneaker Trade 4124 · Slum House 9790 (alternativo 6291) · Garaje de Vanessa 92665, perdible en el Cap. 3.",
     "estado": "por-probar",
-    "loc": "📍 La Perle / San4San · Vice City 🧪"
+    "loc": "📍 La Perle / San4San · Vice City"
    },
    {
     "t": "Vice City · Ocean Beach",
     "d": "Marbelle Hotel 955214 · casa de empeño 1680 · Legendary Custom Jewelry 4207 en encargo · laboratorio 24/7 1379 · garaje No Flushers 8554013 tras escanear grafitis.",
     "estado": "por-probar",
-    "loc": "📍 Ocean Beach · Vice City 🧪"
+    "loc": "📍 Ocean Beach · Vice City"
    },
    {
     "t": "Vice City · Downtown y Decor District",
     "d": "Richardson Jewelry 6815 · Icegem Diamonds 2532 · Olympian Rental 3101 · Blanc & Giroux 1632 · Roval 7256 · Covgari 0502.",
     "estado": "por-probar",
-    "loc": "📍 Downtown y Decor District · Vice City 🧪"
+    "loc": "📍 Downtown y Decor District · Vice City"
    },
    {
     "t": "Vice City · Bayside, Peacock Bay, Waxman",
     "d": "Uncle Jack's Liquor 7869 · Donovan Banks 0104 · Chatfield Storage 5800 · garaje Raul 2404 · comisaría Crosstown puerta 5270.",
     "estado": "por-probar",
-    "loc": "📍 Bayside, Peacock Bay y Waxman · Vice City 🧪"
+    "loc": "📍 Bayside, Peacock Bay y Waxman · Vice City"
    },
    {
     "t": "Port Gellhorn y Kelly County",
     "d": "Brooks Boatworks 6823 · La Cascara Motel 6969 · Kingpin Bowling 0300 (con cero inicial) · Delights oficina trasera 2008 · Deserted Home 23554 escrito en la letrina exterior. En mi partida: la caja de la oficina del puerto de Port Gellhorn se abrió sin código y dio +537 $; Kingpin 0300 sigue por probar.",
     "estado": "por-probar",
-    "loc": "📍 Port Gellhorn y Kelly County 🧪",
+    "loc": "📍 Port Gellhorn y Kelly County",
     "mapa": "caja-fuerte-puerto-537"
    },
    {
     "t": "Watson Bay, Grassrivers y Mariana",
     "d": "Safe House La Polilla Negra 1819 · pecio Gabriella 0521 · Palmer Fishing 1886 · Sunrise RV Park 6769 · caravana Cottonmouth Lake 44017 · Pelican Valley: generador + PC CLEAVES + caja 0072 y puerta 0212.",
     "estado": "por-probar",
-    "loc": "📍 Watson Bay, Grassrivers y Mariana 🧪",
+    "loc": "📍 Watson Bay, Grassrivers y Mariana",
     "mapa": "caja-caravana-cayos-pampano"
    },
    {
     "t": "Keys y norte de Mariana",
     "d": "BURG Outpost submarina 80085 bajo boya amarilla · pecio 4242 y yate volcado 731997 en Belpoint · base IAA escotilla 085355.",
     "estado": "por-probar",
-    "loc": "📍 Keys y norte de Mariana 🧪"
+    "loc": "📍 Keys y norte de Mariana"
    },
    {
     "t": "Extrarradio, Leonard y Lummox",
     "d": "Nova Auto Junkyard 7777 · hangar de Pete 3718 · Farm Fix 2121 · Biker Hideout 1982 · lavandería abandonada 62412 · Mount Hailes 1818 · Big Day Motel hab. 115 puerta 4242 · búnker del Presidente 2975 (puerta 010317) · Firewatch 69185 · sala ritual Evergreen 7304.",
     "estado": "por-probar",
-    "loc": "📍 Extrarradio, Leonard y Lummox 🧪",
+    "loc": "📍 Extrarradio, Leonard y Lummox",
     "mapa": "farmfix-complejo"
    },
    {
     "t": "Garajes especiales de Lummox",
     "d": "Grayson 2727 · Moreau 6156 · búnker Frampton 3612 · Red Apple 360782 · Frogswater 120113.",
     "estado": "por-probar",
-    "loc": "📍 Garajes de Lummox County 🧪"
+    "loc": "📍 Garajes de Lummox County"
    },
    {
     "t": "Key Lento · Moonstone y Brian",
     "d": "Trastienda de Moonstone Boutique 0420 · trastero de Brian 7700. Por probar en directo.",
     "estado": "por-probar",
-    "loc": "📍 Key Lento · Moonstone y escondite de Brian 🧪",
+    "loc": "📍 Key Lento · Moonstone y escondite de Brian",
     "mapa": "escondite-brian"
    },
    {
@@ -620,7 +620,7 @@ window.GUIA = [
     "t": "San Andreas · Pie Grande, de mito a oficial",
     "d": "En 2004 medio internet lo buscaba en los bosques y Rockstar confirmó que no existía; en GTA V acabó siendo misión y transformación con peyotes dorados. En mi partida aún no lo he visto: queda por seguir en directo por Grassrivers.",
     "estado": "por-probar",
-    "loc": "📍 Grassrivers, de noche 🧪"
+    "loc": "📍 Grassrivers, de noche"
    },
    {
     "t": "San Andreas · «Aquí arriba no hay easter eggs. Vete»",

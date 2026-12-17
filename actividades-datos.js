@@ -26,70 +26,70 @@ window.ACTIVIDADES = [
     "d": "Carrera callejera (Street Race nº 1). Inscripción 250 $ (500 $ desde el capítulo 3). Clasificación 500–850, 4 corredores y 1 vuelta. Ganar paga 2.500 $ (5.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Vice City · La Perle 🧪"
+    "loc": "📍 Vice City · La Perle"
    },
    {
     "t": "La Perle · Hit 'n' Run VC: Tour de murales",
     "d": "Carrera callejera (Street Race nº 2). Inscripción 315 $ (630 $ desde el capítulo 3). Clasificación 500–850, 4 corredores y 1 vuelta. Ganar paga 3.150 $ (6.300 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Vice City · La Perle 🧪"
+    "loc": "📍 Vice City · La Perle"
    },
    {
     "t": "Salton · Hit 'n' Run VC: Carrera en el aeropuerto",
     "d": "Serie Salton nº 3. Inscripción 225 $ (450 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–780, 6 corredores y 1 vuelta. Ganar paga 2.250 $ (4.500 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Vice City · Salton 🧪"
+    "loc": "📍 Vice City · Salton"
    },
    {
     "t": "Salton · Hit 'n' Run VC: Carrera en la autopista",
     "d": "Serie Salton nº 2. Inscripción 190 $ (380 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–780, 6 corredores y 1 vuelta. Ganar paga 1.900 $ (3.800 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Vice City · Salton 🧪"
+    "loc": "📍 Vice City · Salton"
    },
    {
     "t": "Salton · Hit 'n' Run VC: Shoreline",
     "d": "Serie Salton nº 1. Inscripción 150 $ (300 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–780, 6 corredores y 1 vuelta. Ganar paga 1.500 $ (3.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Vice City · Salton 🧪"
+    "loc": "📍 Vice City · Salton"
    },
    {
     "t": "Cayo Gloriana · Hit 'n' Run VC: El túnel",
     "d": "Serie Cayo Gloriana nº 2. Inscripción 315 $ (630 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–850, 8 corredores y 1 vuelta. Ganar paga 3.150 $ (6.300 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Vice City · Cayo Gloriana 🧪"
+    "loc": "📍 Vice City · Cayo Gloriana"
    },
    {
     "t": "Cayo Gloriana · Hit 'n' Run VC: Crucero por el puerto",
     "d": "Serie Cayo Gloriana nº 1. Inscripción 250 $ (500 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–850, 6 corredores y 1 vuelta. Ganar paga 2.500 $ (5.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Vice City · Cayo Gloriana 🧪"
+    "loc": "📍 Vice City · Cayo Gloriana"
    },
    {
     "t": "Ocean Beach · Hit 'n' Run VC: Potencia playera",
     "d": "Serie Ocean Beach nº 2. Inscripción 600 $ (1.200 $ desde el capítulo 3) y alquiler desde 300 $. Clasificación 500–999, 4 corredores y 2 vueltas. Ganar paga 6.000 $ (12.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Vice Beach",
-    "loc": "📍 Vice Beach · Ocean Beach 🧪"
+    "loc": "📍 Vice Beach · Ocean Beach"
    },
    {
     "t": "Ocean Beach · Hit 'n' Run VC: Carrera en Rialto",
     "d": "Serie Ocean Beach nº 1. Inscripción 500 $ (1.000 $ desde el capítulo 3) y alquiler desde 300 $. Clasificación 500–999, 6 corredores y 1 vuelta. Ganar paga 5.000 $ (10.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Vice Beach",
-    "loc": "📍 Vice Beach · Ocean Beach 🧪"
+    "loc": "📍 Vice Beach · Ocean Beach"
    },
    {
     "t": "Pista rápida de Boone: Oval",
     "d": "Supercoches nº 1 en Boone Speedway, Hamlet. Inscripción 190 $ (380 $ desde el capítulo 3) y alquiler desde 300 $. Clasificación 700–999, 12 corredores y 5 vueltas. Ganar paga 1.900 $ (3.800 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Resto de Vice-Dale · Hamlet",
-    "loc": "📍 Resto de Vice-Dale · Hamlet · Pista rápida de Boone: Oval 🧪",
+    "loc": "📍 Resto de Vice-Dale · Hamlet · Pista rápida de Boone: Oval",
     "mapa": "pista-rapida-boone"
    },
    {
@@ -97,7 +97,7 @@ window.ACTIVIDADES = [
     "d": "Supercoches nº 2 en Boone Speedway, Hamlet. Inscripción 150 $ (300 $ desde el capítulo 3) y alquiler desde 300 $. Clasificación 700–999, 12 corredores y 6 vueltas. Ganar paga 1.500 $ (3.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Resto de Vice-Dale · Hamlet",
-    "loc": "📍 Resto de Vice-Dale · Hamlet · Pista rápida de Boone: Figure 8 🧪",
+    "loc": "📍 Resto de Vice-Dale · Hamlet · Pista rápida de Boone: Figure 8",
     "mapa": "pista-rapida-boone"
    },
    {
@@ -105,14 +105,14 @@ window.ACTIVIDADES = [
     "d": "Circuito BMX improvisado: suma puntos con acrobacias y saltos grandes. Medallas por puntuación: oro 3.000, plata 2.000 y bronce 1.000.",
     "estado": "por-probar",
     "grupo": "Resto de Vice-Dale · Hamlet",
-    "loc": "📍 Resto de Vice-Dale · Hamlet · Carrera acrobática de BMX en Hamlet 🧪"
+    "loc": "📍 Resto de Vice-Dale · Hamlet · Carrera acrobática de BMX en Hamlet"
    },
    {
     "t": "Prueba de la pista rápida de Boone",
     "d": "Contrarreloj en Boone Speedway: cruza la meta lo antes posible. Medallas: oro 0:21, plata 0:32 y bronce 0:55.",
     "estado": "por-probar",
     "grupo": "Resto de Vice-Dale · Hamlet",
-    "loc": "📍 Resto de Vice-Dale · Hamlet · Prueba de la pista rápida de Boone 🧪",
+    "loc": "📍 Resto de Vice-Dale · Hamlet · Prueba de la pista rápida de Boone",
     "mapa": "pista-rapida-boone"
    },
    {
@@ -120,21 +120,21 @@ window.ACTIVIDADES = [
     "d": "Serie Big Pine nº 1. Inscripción 250 $ (500 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–780, 8 corredores y 2 vueltas. Ganar paga 2.500 $ (5.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Mariana County",
-    "loc": "📍 Mariana County · Grassrivers 🧪"
+    "loc": "📍 Mariana County · Grassrivers"
    },
    {
     "t": "Grassrivers · Animalotes: Vertedero",
     "d": "Serie Big Pine nº 2. Inscripción 315 $ (630 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–780, 6 corredores y 1 vuelta. Ganar paga 3.150 $ (6.300 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Mariana County",
-    "loc": "📍 Mariana County · Grassrivers 🧪"
+    "loc": "📍 Mariana County · Grassrivers"
    },
    {
     "t": "Thrillbilly: Bucle de deslizamiento",
     "d": "Serie Oval nº 1 en Frogswater. Inscripción 190 $ (380 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–999, 8 corredores y 3 vueltas. Ganar paga 1.900 $ (3.800 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Club del barro Thrillbilly",
-    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Bucle de deslizamiento 🧪",
+    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Bucle de deslizamiento",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -142,7 +142,7 @@ window.ACTIVIDADES = [
     "d": "Serie Oval nº 2 en Frogswater. Inscripción 315 $ (630 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–999, 8 corredores y 4 vueltas. Ganar paga 3.150 $ (6.300 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Club del barro Thrillbilly",
-    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Relámpago en 8 🧪",
+    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Relámpago en 8",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -150,21 +150,21 @@ window.ACTIVIDADES = [
     "d": "Carrera de demolición nº 1, solo con vehículos de alquiler. Inscripción 190 $ (380 $ desde el capítulo 3) y alquiler desde 150 $. 12 corredores y 6 vueltas. Ganar paga 1.900 $ (3.800 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Ambrosía",
-    "loc": "📍 Kelly County · Ambrosía · Pista de Ambrosía: Oval 🧪"
+    "loc": "📍 Kelly County · Ambrosía · Pista de Ambrosía: Oval"
    },
    {
     "t": "Pista de Ambrosía: Figure 8",
     "d": "Carrera de demolición nº 2, solo con vehículos de alquiler. Inscripción 315 $ (630 $ desde el capítulo 3) y alquiler desde 150 $. 12 corredores y 8 vueltas. Ganar paga 3.150 $ (6.300 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Ambrosía",
-    "loc": "📍 Kelly County · Ambrosía · Pista de Ambrosía: Figure 8 🧪"
+    "loc": "📍 Kelly County · Ambrosía · Pista de Ambrosía: Figure 8"
    },
    {
     "t": "Thrillbilly: Gran barrizal",
     "d": "Pista de tierra nº 6 en Frogswater. Inscripción 600 $ (1.200 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–999, 12 corredores y 1 vuelta. Ganar paga 6.000 $ (12.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Club del barro Thrillbilly",
-    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Gran barrizal 🧪",
+    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Gran barrizal",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -172,7 +172,7 @@ window.ACTIVIDADES = [
     "d": "Pista de tierra nº 5 en Frogswater. Inscripción 315 $ (630 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–999, 12 corredores y 2 vueltas. Ganar paga 3.150 $ (6.300 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Club del barro Thrillbilly",
-    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Vorágine entre puercos 🧪",
+    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Vorágine entre puercos",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -180,7 +180,7 @@ window.ACTIVIDADES = [
     "d": "Pista de tierra nº 4 en Frogswater. Inscripción 400 $ (800 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–999, 12 corredores y 1 vuelta. Ganar paga 4.000 $ (8.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Club del barro Thrillbilly",
-    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Tumulto en el fango 🧪",
+    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Tumulto en el fango",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -188,7 +188,7 @@ window.ACTIVIDADES = [
     "d": "Pista de tierra nº 3 en Frogswater. Inscripción 250 $ (500 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–999, 12 corredores y 3 vueltas. Ganar paga 2.500 $ (5.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Club del barro Thrillbilly",
-    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Golpe de tierra 🧪",
+    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Golpe de tierra",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -196,7 +196,7 @@ window.ACTIVIDADES = [
     "d": "Pista de tierra nº 2 en Frogswater. Inscripción 190 $ (380 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–999, 12 corredores y 2 vueltas. Ganar paga 1.900 $ (3.800 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Club del barro Thrillbilly",
-    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Fiebre del lodo 🧪",
+    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Fiebre del lodo",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -204,7 +204,7 @@ window.ACTIVIDADES = [
     "d": "Pista de tierra nº 1 en Frogswater. Inscripción 150 $ (300 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–999, 12 corredores y 2 vueltas. Ganar paga 1.500 $ (3.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Club del barro Thrillbilly",
-    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Huida mugrienta 🧪",
+    "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Huida mugrienta",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -212,7 +212,7 @@ window.ACTIVIDADES = [
     "d": "Serie Keep It PG nº 4 en la pista internacional de Gellhorn. Inscripción 375 $ (750 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–780, 16 corredores y 2 vueltas. Ganar paga 3.750 $ (7.500 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Gellhorn",
-    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito largo 🧪",
+    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito largo",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -220,7 +220,7 @@ window.ACTIVIDADES = [
     "d": "Serie Keep It PG nº 3, en sentido contrario. Inscripción 315 $ (630 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–780 (coche), 16 corredores y 3 vueltas. Ganar paga 3.150 $ (6.300 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Gellhorn",
-    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito intermedio inverso 🧪",
+    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito intermedio inverso",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -228,7 +228,7 @@ window.ACTIVIDADES = [
     "d": "Serie Keep It PG nº 2. Inscripción 250 $ (500 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–780 (coche), 16 corredores y 3 vueltas. Ganar paga 2.500 $ (5.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Gellhorn",
-    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito corto 🧪",
+    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito corto",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -236,7 +236,7 @@ window.ACTIVIDADES = [
     "d": "Serie Keep It PG nº 1. Inscripción 250 $ (500 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–780 (coche), 16 corredores y 5 vueltas. Ganar paga 2.500 $ (5.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Gellhorn",
-    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito básico 🧪",
+    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito básico",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -244,7 +244,7 @@ window.ACTIVIDADES = [
     "d": "Primera toma de contacto con la pista internacional de Gellhorn; el comisario de pista es Beau. Tiempo a batir: 1:00.",
     "estado": "por-probar",
     "grupo": "Kelly County · Gellhorn",
-    "loc": "📍 Kelly County · Gellhorn · Gellhorn: introducción 🧪",
+    "loc": "📍 Kelly County · Gellhorn · Gellhorn: introducción",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -252,7 +252,7 @@ window.ACTIVIDADES = [
     "d": "Superbikes nº 3, en sentido contrario. Inscripción 600 $ (1.200 $ desde el capítulo 3) y alquiler desde 300 $. Clasificación 700–999, 16 corredores y 2 vueltas. Ganar paga 6.000 $ (12.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Gellhorn",
-    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito completo inverso (Superbikes) 🧪",
+    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito completo inverso (Superbikes)",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -260,7 +260,7 @@ window.ACTIVIDADES = [
     "d": "Superbikes nº 2, en sentido contrario. Inscripción 500 $ (1.000 $ desde el capítulo 3) y alquiler desde 300 $. Clasificación 700–999, 16 corredores y 2 vueltas. Ganar paga 5.000 $ (10.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Gellhorn",
-    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito largo inverso (Superbikes) 🧪",
+    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito largo inverso (Superbikes)",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -268,7 +268,7 @@ window.ACTIVIDADES = [
     "d": "Superbikes nº 1, en sentido contrario. Inscripción 400 $ (800 $ desde el capítulo 3) y alquiler desde 300 $. Clasificación 700–999, 16 corredores y 3 vueltas. Ganar paga 4.000 $ (8.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Gellhorn",
-    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito corto inverso (Superbikes) 🧪",
+    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito corto inverso (Superbikes)",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -276,7 +276,7 @@ window.ACTIVIDADES = [
     "d": "Supercoches nº 3. Inscripción 600 $ (1.200 $ desde el capítulo 3) y alquiler desde 300 $. Clasificación 700–999, 16 corredores y 2 vueltas. Ganar paga 6.000 $ (12.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Gellhorn",
-    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito completo (Supercoches) 🧪",
+    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito completo (Supercoches)",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -284,7 +284,7 @@ window.ACTIVIDADES = [
     "d": "Supercoches nº 2. Inscripción 500 $ (1.000 $ desde el capítulo 3) y alquiler desde 300 $. Clasificación 700–999, 16 corredores y 3 vueltas. Ganar paga 5.000 $ (10.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Gellhorn",
-    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito intermedio (Supercoches) 🧪",
+    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito intermedio (Supercoches)",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -292,7 +292,7 @@ window.ACTIVIDADES = [
     "d": "Supercoches nº 1, en sentido contrario. Inscripción 400 $ (800 $ desde el capítulo 3) y alquiler desde 300 $. Clasificación 700–999, 16 corredores y 5 vueltas. Ganar paga 4.000 $ (8.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Gellhorn",
-    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito básico inverso (Supercoches) 🧪",
+    "loc": "📍 Kelly County · Gellhorn · Gellhorn: Circuito básico inverso (Supercoches)",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -300,14 +300,14 @@ window.ACTIVIDADES = [
     "d": "Contrarreloj en Ambrosia Raceway. Medallas: oro 0:15, plata 0:20 y bronce 0:35.",
     "estado": "por-probar",
     "grupo": "Kelly County · Pruebas y contrarrelojes",
-    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Prueba en la pista de Ambrosía 🧪"
+    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Prueba en la pista de Ambrosía"
    },
    {
     "t": "Gellhorn: prueba de pista de aceleración",
     "d": "A fondo por la recta de aceleración de Gellhorn. Medallas: oro 0:11, plata 0:15 y bronce 0:20.",
     "estado": "por-probar",
     "grupo": "Kelly County · Pruebas y contrarrelojes",
-    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Gellhorn: prueba de pista de aceleración 🧪",
+    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Gellhorn: prueba de pista de aceleración",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -315,7 +315,7 @@ window.ACTIVIDADES = [
     "d": "Contrarreloj por vueltas en la pista internacional de Gellhorn. Medallas: oro 3:15, plata 3:45 y bronce 4:15.",
     "estado": "por-probar",
     "grupo": "Kelly County · Pruebas y contrarrelojes",
-    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Prueba en la pista Gellhorn 🧪",
+    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Prueba en la pista Gellhorn",
     "mapa": "burnout-we-buy-sell-gellhorn"
    },
    {
@@ -323,7 +323,7 @@ window.ACTIVIDADES = [
     "d": "Contrarreloj subiendo la colina del Thrillbilly Mud Club. Medallas: oro 0:20, plata 0:30 y bronce 1:00.",
     "estado": "por-probar",
     "grupo": "Kelly County · Pruebas y contrarrelojes",
-    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: escalada en colina 🧪",
+    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: escalada en colina",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -331,7 +331,7 @@ window.ACTIVIDADES = [
     "d": "Carrera a pie por el pantano del Thrillbilly Mud Club. Medallas: oro 0:32, plata 0:45 y bronce 1:00.",
     "estado": "por-probar",
     "grupo": "Kelly County · Pruebas y contrarrelojes",
-    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: carrera pantanosa a pie 🧪",
+    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: carrera pantanosa a pie",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -339,7 +339,7 @@ window.ACTIVIDADES = [
     "d": "Contrarreloj en el rectódromo del Thrillbilly Mud Club. Medallas: oro 0:08, plata 0:10 y bronce 0:12.",
     "estado": "por-probar",
     "grupo": "Kelly County · Pruebas y contrarrelojes",
-    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: prueba de aceleración 🧪",
+    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: prueba de aceleración",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -347,7 +347,7 @@ window.ACTIVIDADES = [
     "d": "Contrarreloj por vueltas en el óvalo del Thrillbilly Mud Club. Medallas: oro 0:20, plata 0:25 y bronce 0:30.",
     "estado": "por-probar",
     "grupo": "Kelly County · Pruebas y contrarrelojes",
-    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: prueba de pista ovalada 🧪",
+    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: prueba de pista ovalada",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -355,7 +355,7 @@ window.ACTIVIDADES = [
     "d": "Carrera acrobática en el Thrillbilly Mud Club: cuanto más tiempo pases en el aire, más puntos. Medallas: oro 1.600, plata 800 y bronce 400.",
     "estado": "por-probar",
     "grupo": "Kelly County · Pruebas y contrarrelojes",
-    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: tiempo en el aire 🧪",
+    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: tiempo en el aire",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -363,7 +363,7 @@ window.ACTIVIDADES = [
     "d": "Contrarreloj en la pista de motocross del Thrillbilly Mud Club. Medallas: oro 2:45, plata 3:15 y bronce 4:00.",
     "estado": "por-probar",
     "grupo": "Kelly County · Pruebas y contrarrelojes",
-    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: prueba de pista de tierra 🧪",
+    "loc": "📍 Kelly County · Pruebas y contrarrelojes · Club del barro: prueba de pista de tierra",
     "mapa": "club-barro-thrillbilly"
    },
    {
@@ -371,56 +371,56 @@ window.ACTIVIDADES = [
     "d": "Circuito de motocross en Waning Sands: puntos por acrobacias y saltos grandes. Medallas: oro 3.000, plata 2.000 y bronce 1.000.",
     "estado": "por-probar",
     "grupo": "Leonard County",
-    "loc": "📍 Leonard County · Waning Sands 🧪"
+    "loc": "📍 Leonard County · Waning Sands"
    },
    {
     "t": "Presa Dawson · Animalotes: Mountainside",
     "d": "Serie Redshaw's nº 2, en el parque nacional del monte Kalaga. Inscripción 500 $ (1.000 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–999, 6 corredores y 1 vuelta. Ganar paga 5.000 $ (10.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Lummox County",
-    "loc": "📍 Lummox County · Presa Dawson 🧪"
+    "loc": "📍 Lummox County · Presa Dawson"
    },
    {
     "t": "Presa Dawson · Animalotes: Entre minas",
     "d": "Serie Redshaw's nº 1, en el parque nacional del monte Kalaga. Inscripción 400 $ (800 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–999, 8 corredores y 1 vuelta. Ganar paga 4.000 $ (8.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Lummox County",
-    "loc": "📍 Lummox County · Presa Dawson 🧪"
+    "loc": "📍 Lummox County · Presa Dawson"
    },
    {
     "t": "Grayson · Animalotes: Cañón Rojo",
     "d": "Serie Grayson nº 1. Inscripción 250 $ (500 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–780, 8 corredores y 1 vuelta. Ganar paga 2.500 $ (5.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Lummox County",
-    "loc": "📍 Lummox County · Grayson 🧪"
+    "loc": "📍 Lummox County · Grayson"
    },
    {
     "t": "Grayson · Animalotes: Recorrido por la granja",
     "d": "Serie Grayson nº 2. Inscripción 315 $ (630 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–780, 6 corredores y 1 vuelta. Ganar paga 3.150 $ (6.300 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Lummox County",
-    "loc": "📍 Lummox County · Grayson 🧪"
+    "loc": "📍 Lummox County · Grayson"
    },
    {
     "t": "Millport · Animalotes: Toca madera",
     "d": "Serie Ranchers nº 2. Inscripción 500 $ (1.000 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–999, 6 corredores y 1 vuelta. Ganar paga 5.000 $ (10.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Lummox County",
-    "loc": "📍 Lummox County · Millport 🧪"
+    "loc": "📍 Lummox County · Millport"
    },
    {
     "t": "Millport · Animalotes: Recorrido golfista",
     "d": "Serie Ranchers nº 1. Inscripción 400 $ (800 $ desde el capítulo 3) y alquiler desde 150 $. Clasificación 500–999, 8 corredores y 1 vuelta. Ganar paga 4.000 $ (8.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Lummox County",
-    "loc": "📍 Lummox County · Millport 🧪"
+    "loc": "📍 Lummox County · Millport"
    },
    {
     "t": "Monte Kalaga · Prueba en bicicleta",
     "d": "Descenso en bici por las pendientes del monte Kalaga, en el parque nacional. Medallas: oro 1:05, plata 1:15 y bronce 1:25.",
     "estado": "por-probar",
     "grupo": "Lummox County",
-    "loc": "📍 Lummox County · Monte Kalaga 🧪"
+    "loc": "📍 Lummox County · Monte Kalaga"
    }
   ]
  },
@@ -444,77 +444,77 @@ window.ACTIVIDADES = [
     "d": "En SO 4th Street, Vice Beach. No consta cuota de suscripción: por confirmar en directo.",
     "estado": "por-probar",
     "grupo": "Vice Beach",
-    "loc": "📍 Isla Oldby · Vice Beach 🧪"
+    "loc": "📍 Isla Oldby · Vice Beach"
    },
    {
     "t": "Muscle Sands · Ocean Beach",
     "d": "Gimnasio al aire libre sobre la arena de Ocean Beach, el clásico de la playa. No consta cuota: por confirmar en directo.",
     "estado": "por-probar",
     "grupo": "Vice Beach",
-    "loc": "📍 Ocean Beach · Vice Beach 🧪"
+    "loc": "📍 Ocean Beach · Vice Beach"
    },
    {
     "t": "Gimnasio exterior de Aichi Condominiums · Washington Beach",
     "d": "Grande y al aire libre, con equipamiento de fuerza de última generación. Está dentro de Aichi Condominiums, al norte de Washington Beach: sube en ascensor a la planta de la terraza. Suscripción: 950 $.",
     "estado": "por-probar",
     "grupo": "Vice Beach",
-    "loc": "📍 Washington Beach · Vice Beach 🧪"
+    "loc": "📍 Washington Beach · Vice Beach"
    },
    {
     "t": "Club de fitness del Hotel Y · Washington Beach",
     "d": "Centro de lujo en varias plantas, con balneario, bar de zumos y lo último en cardio y fuerza. Suscripción: 1.200 $, la más cara de Leonida.",
     "estado": "por-probar",
     "grupo": "Vice Beach",
-    "loc": "📍 Washington Beach · Vice Beach 🧪"
+    "loc": "📍 Washington Beach · Vice Beach"
    },
    {
     "t": "Venus Fitness · Ocean Beach",
     "d": "Gimnasio para mujeres con equipamiento de cardio y fuerza de última generación. Suscripción: 600 $.",
     "estado": "por-probar",
     "grupo": "Vice Beach",
-    "loc": "📍 Ocean Beach · Vice Beach 🧪"
+    "loc": "📍 Ocean Beach · Vice Beach"
    },
    {
     "t": "Dynamix Fitness · Bayside",
     "d": "Equipamiento de cardio y fuerza de última generación. Suscripción: 600 $.",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Bayside · Vice City 🧪"
+    "loc": "📍 Bayside · Vice City"
    },
    {
     "t": "Zenith · Centro",
     "d": "Gimnasio de moda con lo último en cardio y fuerza, en la planta baja, al sur del Centro. Suscripción: 750 $.",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Centro · Vice City 🧪"
+    "loc": "📍 Centro · Vice City"
    },
    {
     "t": "Gimnasio de Vice Seven Condominiums · Tequesta",
     "d": "Dentro de los apartamentos Vice Seven: sube en ascensor a la planta del bar. Equipamiento de cardio y fuerza. Suscripción: 450 $.",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Tequesta · Vice City 🧪"
+    "loc": "📍 Tequesta · Vice City"
    },
    {
     "t": "Gimnasio Grand Majestic · Tequesta",
     "d": "Gimnasio del hotel Grand Majestic: sube en ascensor a la planta del gimnasio. Cardio y fuerza por 250 $ de suscripción, de los más baratos.",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Tequesta · Vice City 🧪"
+    "loc": "📍 Tequesta · Vice City"
    },
    {
     "t": "Gimnasio del ático · Retiro de Tequesta",
     "d": "En el ático de Retiro de Tequesta, Vice City. No consta cuota: por confirmar en directo.",
     "estado": "por-probar",
     "grupo": "Vice City",
-    "loc": "📍 Retiro de Tequesta · Vice City 🧪"
+    "loc": "📍 Retiro de Tequesta · Vice City"
    },
    {
     "t": "Motel Starlet · Gellhorn",
     "d": "Junto a la piscina del Motel Starlet. Gratis desde el capítulo 2: el sitio para entrenar sin pagar cuota.",
     "estado": "por-probar",
     "grupo": "Kelly County",
-    "loc": "📍 Gellhorn · Kelly County 🧪"
+    "loc": "📍 Gellhorn · Kelly County"
    }
   ]
  },
@@ -530,7 +530,7 @@ window.ACTIVIDADES = [
     "d": "Hay dos complejos: Griffin en Balsero, con 7 campos y permiso de 5 $, y el rancho Rodgers en Port Gellhorn, con 6 pistas temáticas y permiso de 5 $; ambos venden armas, modificaciones y equipo. Las pistas temáticas van por niveles (Principiante, Intermedio, Avanzado y Maestro) y medallas. Desafíos: ganar una medalla en las dos galerías en un mismo día («Tiro preciso») y oro en el desafío de as de 3 eventos seguidos sin fallar ni abandonar («Profesional del tiro preciso»). En mi partida: solo consta una galería vista sin disparar; Griffin y Rodgers quedan por probar.",
     "estado": "por-probar",
     "busca": "campos tiro galerias como funciona desafios medallas permiso niveles griffin rodgers armas precios",
-    "loc": "📍 Balsero (Vice City) y Port Gellhorn (Kelly County) 🧪",
+    "loc": "📍 Balsero (Vice City) y Port Gellhorn (Kelly County)",
     "mapa": "astillero-jetsam-armeria-aguila"
    },
    {
@@ -538,7 +538,7 @@ window.ACTIVIDADES = [
     "d": "Recorre varias villas residenciales eliminando los objetivos que salgan; termina con el mayor tiempo restante posible. Armas: pistola, escopeta y fusil. Precio: 10 $ por arma.",
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
-    "loc": "📍 Vice City · Balsero 🧪",
+    "loc": "📍 Vice City · Balsero",
     "mapa": "astillero-jetsam-armeria-aguila"
    },
    {
@@ -546,7 +546,7 @@ window.ACTIVIDADES = [
     "d": "Asalta un complejo fortificado y limpia los objetivos del interior en el menor tiempo posible. Armas: pistola, escopeta y fusil. Precio: 10 $ por arma.",
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
-    "loc": "📍 Vice City · Balsero 🧪",
+    "loc": "📍 Vice City · Balsero",
     "mapa": "astillero-jetsam-armeria-aguila"
    },
    {
@@ -554,7 +554,7 @@ window.ACTIVIDADES = [
     "d": "Circuito largo con cuatro puestos de tiro: dispara a los objetivos en el menor tiempo posible. Armas: pistola, escopeta y fusil. Precio: 10 $ por arma.",
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
-    "loc": "📍 Vice City · Balsero 🧪",
+    "loc": "📍 Vice City · Balsero",
     "mapa": "astillero-jetsam-armeria-aguila"
    },
    {
@@ -562,7 +562,7 @@ window.ACTIVIDADES = [
     "d": "Bucle corto con siete puestos de tiro: elimina los objetivos en el menor tiempo posible. Armas: pistola, escopeta y fusil. Precio: 10 $ por arma.",
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
-    "loc": "📍 Vice City · Balsero 🧪",
+    "loc": "📍 Vice City · Balsero",
     "mapa": "astillero-jetsam-armeria-aguila"
    },
    {
@@ -570,7 +570,7 @@ window.ACTIVIDADES = [
     "d": "Cuatro posiciones que se van curvando a la derecha según avanzas. Armas: pistola, escopeta y fusil. Precio: 10 $ por arma.",
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
-    "loc": "📍 Vice City · Balsero 🧪",
+    "loc": "📍 Vice City · Balsero",
     "mapa": "astillero-jetsam-armeria-aguila"
    },
    {
@@ -578,7 +578,7 @@ window.ACTIVIDADES = [
     "d": "Tres posiciones en línea recta: limpia los objetivos de cada una en el menor tiempo posible. Armas: pistola, escopeta y fusil. Precio: 10 $ por arma.",
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
-    "loc": "📍 Vice City · Balsero 🧪",
+    "loc": "📍 Vice City · Balsero",
     "mapa": "astillero-jetsam-armeria-aguila"
    },
    {
@@ -586,7 +586,7 @@ window.ACTIVIDADES = [
     "d": "La galería profesional de Balsero: reúne 7 campos (tiro libre, tres puntos, curva, bucle, laberíntica, complejo y villa) y también vende armas, modificaciones y equipo. Permiso: 5 $.",
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
-    "loc": "📍 Vice City · Balsero 🧪",
+    "loc": "📍 Vice City · Balsero",
     "mapa": "astillero-jetsam-armeria-aguila"
    },
    {
@@ -594,7 +594,7 @@ window.ACTIVIDADES = [
     "d": "Campo abierto para disparar a las dianas todo el tiempo que quieras, con el arma que elijas. Ideal para practicar sin presión.",
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
-    "loc": "📍 Vice City · Balsero 🧪",
+    "loc": "📍 Vice City · Balsero",
     "mapa": "astillero-jetsam-armeria-aguila"
    },
    {
@@ -602,49 +602,49 @@ window.ACTIVIDADES = [
     "d": "Encuentro con visitantes de otro mundo: busca la máxima puntuación. Principiante e Intermedio con pistola y revólver, gratis; Avanzado con subfusil y fusil de asalto, 10 $; Maestro con pistola y revólver, gratis.",
     "estado": "por-probar",
     "grupo": "Kelly County · Port Gellhorn",
-    "loc": "📍 Kelly County · Port Gellhorn 🧪"
+    "loc": "📍 Kelly County · Port Gellhorn"
    },
    {
     "t": "Rancho Rodgers: galería del mercado",
     "d": "Mercadillo orgánico lleno de productos frescos: máxima puntuación con la pistola. Todos los niveles gratis.",
     "estado": "por-probar",
     "grupo": "Kelly County · Port Gellhorn",
-    "loc": "📍 Kelly County · Port Gellhorn 🧪"
+    "loc": "📍 Kelly County · Port Gellhorn"
    },
    {
     "t": "Rancho Rodgers: ladrones y policías",
     "d": "Atraco en una gasolinera, a resolver con el fusil de francotirador. Todos los niveles cuestan 10 $.",
     "estado": "por-probar",
     "grupo": "Kelly County · Port Gellhorn",
-    "loc": "📍 Kelly County · Port Gellhorn 🧪"
+    "loc": "📍 Kelly County · Port Gellhorn"
    },
    {
     "t": "Rancho y galería de tiro Rodgers (principal)",
     "d": "El rancho de Port Gellhorn reúne 6 pistas temáticas (taberna, caza, zombis, ladrones y policías, mercado y alienígenas) y vende armas, modificaciones y equipo. Permiso: 5 $.",
     "estado": "por-probar",
     "grupo": "Kelly County · Port Gellhorn",
-    "loc": "📍 Kelly County · Port Gellhorn 🧪"
+    "loc": "📍 Kelly County · Port Gellhorn"
    },
    {
     "t": "Rancho Rodgers: galería de zombis",
     "d": "Apocalipsis zombi por niveles, todos a 10 $: Principiante con subfusil, Intermedio con escopeta, Avanzado con fusil de asalto y Maestro con escopeta.",
     "estado": "por-probar",
     "grupo": "Kelly County · Port Gellhorn",
-    "loc": "📍 Kelly County · Port Gellhorn 🧪"
+    "loc": "📍 Kelly County · Port Gellhorn"
    },
    {
     "t": "Rancho Rodgers: galería de caza",
     "d": "Galería boscosa para probar tu puntería de cazador. Principiante con pistola, gratis; Intermedio con escopeta, 10 $; Avanzado con fusil táctico, 10 $; Maestro con pistola, gratis.",
     "estado": "por-probar",
     "grupo": "Kelly County · Port Gellhorn",
-    "loc": "📍 Kelly County · Port Gellhorn 🧪"
+    "loc": "📍 Kelly County · Port Gellhorn"
    },
    {
     "t": "Rancho Rodgers: galería de la taberna",
     "d": "Salvaje Oeste con bandidos futuristas. Todos los niveles a 10 $: Principiante y Avanzado con revólver; Intermedio y Maestro con fusil táctico.",
     "estado": "por-probar",
     "grupo": "Kelly County · Port Gellhorn",
-    "loc": "📍 Kelly County · Port Gellhorn 🧪"
+    "loc": "📍 Kelly County · Port Gellhorn"
    }
   ]
  },
@@ -669,7 +669,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice City",
     "busca": "pesca pescar Pámpano Permit  Vice City",
-    "loc": "📍 Vice City 🧪"
+    "loc": "📍 Vice City"
    },
    {
     "t": "Machuelo hebra atlántico",
@@ -677,7 +677,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice Beach",
     "busca": "pesca pescar Machuelo hebra atlántico Atlantic Thread Herring  Vice Beach",
-    "loc": "📍 Vice Beach 🧪"
+    "loc": "📍 Vice Beach"
    },
    {
     "t": "Cobia",
@@ -685,7 +685,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice Beach",
     "busca": "pesca pescar Cobia Cobia  Vice Beach",
-    "loc": "📍 Vice Beach 🧪"
+    "loc": "📍 Vice Beach"
    },
    {
     "t": "Isla Waxman · Róbalo blanco",
@@ -693,7 +693,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice Beach",
     "busca": "pesca pescar Róbalo blanco Common Snook Isla Waxman Vice Beach",
-    "loc": "📍 Isla Waxman · Vice Beach 🧪"
+    "loc": "📍 Isla Waxman · Vice Beach"
    },
    {
     "t": "Pez limón",
@@ -701,7 +701,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice Beach",
     "busca": "pesca pescar Pez limón Greater Amberjack  Vice Beach",
-    "loc": "📍 Vice Beach 🧪"
+    "loc": "📍 Vice Beach"
    },
    {
     "t": "Condado de Mariana Norte · Pez sol",
@@ -709,7 +709,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Pez sol Bluegill Condado de Mariana Norte Mariana County",
-    "loc": "📍 Condado de Mariana Norte · Mariana County 🧪"
+    "loc": "📍 Condado de Mariana Norte · Mariana County"
    },
    {
     "t": "Atún de aleta amarilla",
@@ -717,7 +717,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Atún de aleta amarilla Yellowfin Tuna  Mariana County",
-    "loc": "📍 Mariana County 🧪"
+    "loc": "📍 Mariana County"
    },
    {
     "t": "Pez león",
@@ -725,7 +725,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Pez león Red Lionfish  Mariana County",
-    "loc": "📍 Mariana County 🧪"
+    "loc": "📍 Mariana County"
    },
    {
     "t": "Grassrivers · Catán de Leonida",
@@ -733,7 +733,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Catán de Leonida Leonida Gar Grassrivers Mariana County",
-    "loc": "📍 Grassrivers · Mariana County 🧪"
+    "loc": "📍 Grassrivers · Mariana County"
    },
    {
     "t": "Lubina de roca",
@@ -741,7 +741,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Lubina de roca Rock Sea Bass  Mariana County",
-    "loc": "📍 Mariana County 🧪"
+    "loc": "📍 Mariana County"
    },
    {
     "t": "Grassrivers · Perca americana",
@@ -749,7 +749,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Perca americana Largemouth Bass Grassrivers Mariana County",
-    "loc": "📍 Grassrivers · Mariana County 🧪"
+    "loc": "📍 Grassrivers · Mariana County"
    },
    {
     "t": "Huachinango",
@@ -757,7 +757,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Huachinango Northern Red Snapper  Mariana County",
-    "loc": "📍 Mariana County 🧪"
+    "loc": "📍 Mariana County"
    },
    {
     "t": "Mero negro",
@@ -765,7 +765,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Mero negro Black Grouper  Mariana County",
-    "loc": "📍 Mariana County 🧪"
+    "loc": "📍 Mariana County"
    },
    {
     "t": "Grassrivers · Anguila americana",
@@ -773,7 +773,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Anguila americana American Eel Grassrivers Mariana County",
-    "loc": "📍 Grassrivers · Mariana County 🧪"
+    "loc": "📍 Grassrivers · Mariana County"
    },
    {
     "t": "Pez perro",
@@ -781,7 +781,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Pez perro Hogfish  Mariana County",
-    "loc": "📍 Mariana County 🧪"
+    "loc": "📍 Mariana County"
    },
    {
     "t": "Cayos Descalzos · Pez loro",
@@ -789,7 +789,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Pez loro Stoplight Parrotfish Cayos Descalzos Mariana County",
-    "loc": "📍 Cayos Descalzos · Mariana County 🧪"
+    "loc": "📍 Cayos Descalzos · Mariana County"
    },
    {
     "t": "Cayo Lento · Barracuda gigante",
@@ -797,7 +797,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Barracuda gigante Great Barracuda Cayo Lento Mariana County",
-    "loc": "📍 Cayo Lento · Mariana County 🧪"
+    "loc": "📍 Cayo Lento · Mariana County"
    },
    {
     "t": "Cayo Lento · Carite atlántico",
@@ -805,7 +805,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Carite atlántico Atlantic Spanish Mackerel Cayo Lento Mariana County",
-    "loc": "📍 Cayo Lento · Mariana County 🧪"
+    "loc": "📍 Cayo Lento · Mariana County"
    },
    {
     "t": "Dorado",
@@ -813,7 +813,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Dorado Mahi-Mahi  Mariana County",
-    "loc": "📍 Mariana County 🧪"
+    "loc": "📍 Mariana County"
    },
    {
     "t": "Cayo Abismo · Rabirrubia",
@@ -821,7 +821,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Rabirrubia Yellowtail Snapper Cayo Abismo Mariana County",
-    "loc": "📍 Cayo Abismo · Mariana County 🧪"
+    "loc": "📍 Cayo Abismo · Mariana County"
    },
    {
     "t": "Cayo Abismo · Ronco amarillo",
@@ -829,7 +829,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Ronco amarillo Bluestriped Grunt Cayo Abismo Mariana County",
-    "loc": "📍 Cayo Abismo · Mariana County 🧪"
+    "loc": "📍 Cayo Abismo · Mariana County"
    },
    {
     "t": "Paguara",
@@ -837,7 +837,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County",
     "busca": "pesca pescar Paguara Atlantic Spadefish  Mariana County",
-    "loc": "📍 Mariana County 🧪"
+    "loc": "📍 Mariana County"
    },
    {
     "t": "Isla Draper · Tarpón atlántico",
@@ -845,7 +845,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County",
     "busca": "pesca pescar Tarpón atlántico Atlantic Tarpon Isla Draper Kelly County",
-    "loc": "📍 Isla Draper · Kelly County 🧪"
+    "loc": "📍 Isla Draper · Kelly County"
    },
    {
     "t": "Ambrosía · Pez salado",
@@ -853,7 +853,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County",
     "busca": "pesca pescar Pez salado Salt Fish Ambrosía Kelly County",
-    "loc": "📍 Ambrosía · Kelly County 🧪"
+    "loc": "📍 Ambrosía · Kelly County"
    },
    {
     "t": "Isla Draper · Mero tigre",
@@ -861,7 +861,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County",
     "busca": "pesca pescar Mero tigre Tiger Grouper Isla Draper Kelly County",
-    "loc": "📍 Isla Draper · Kelly County 🧪"
+    "loc": "📍 Isla Draper · Kelly County"
    },
    {
     "t": "Emerald Springs · Chopa de vientre colorado",
@@ -869,7 +869,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County",
     "busca": "pesca pescar Chopa de vientre colorado Redbreast Sunfish Emerald Springs Kelly County",
-    "loc": "📍 Emerald Springs · Kelly County 🧪"
+    "loc": "📍 Emerald Springs · Kelly County"
    },
    {
     "t": "Pantano de Buckskin · Bagre americano",
@@ -877,7 +877,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County",
     "busca": "pesca pescar Bagre americano Channel Catfish Pantano de Buckskin Kelly County",
-    "loc": "📍 Pantano de Buckskin · Kelly County 🧪"
+    "loc": "📍 Pantano de Buckskin · Kelly County"
    },
    {
     "t": "Bancos de arena · Pluma jorobada",
@@ -885,7 +885,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County",
     "busca": "pesca pescar Pluma jorobada Littlehead Porgy Bancos de arena Kelly County",
-    "loc": "📍 Bancos de arena · Kelly County 🧪"
+    "loc": "📍 Bancos de arena · Kelly County"
    },
    {
     "t": "Pantano de Buckskin · Lucio americano de aleta roja",
@@ -893,7 +893,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County",
     "busca": "pesca pescar Lucio americano de aleta roja Redfin Pickerel Pantano de Buckskin Kelly County",
-    "loc": "📍 Pantano de Buckskin · Kelly County 🧪"
+    "loc": "📍 Pantano de Buckskin · Kelly County"
    },
    {
     "t": "Morena manchada",
@@ -901,7 +901,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Leonard County",
     "busca": "pesca pescar Morena manchada Spotted Moray Eel  Leonard County",
-    "loc": "📍 Leonard County 🧪"
+    "loc": "📍 Leonard County"
    },
    {
     "t": "Belville · Pez golosina",
@@ -909,7 +909,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Leonard County",
     "busca": "pesca pescar Pez golosina Candy Fish Belville Leonard County",
-    "loc": "📍 Belville · Leonard County 🧪"
+    "loc": "📍 Belville · Leonard County"
    },
    {
     "t": "Isla Hyde · Lubina rayada atlántica",
@@ -917,7 +917,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Lummox County",
     "busca": "pesca pescar Lubina rayada atlántica Striped Bass Isla Hyde Lummox County",
-    "loc": "📍 Isla Hyde · Lummox County 🧪"
+    "loc": "📍 Isla Hyde · Lummox County"
    },
    {
     "t": "Islas Featherstone · Corvina negra",
@@ -925,7 +925,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Lummox County",
     "busca": "pesca pescar Corvina negra Black Drum Islas Featherstone Lummox County",
-    "loc": "📍 Islas Featherstone · Lummox County 🧪"
+    "loc": "📍 Islas Featherstone · Lummox County"
    },
    {
     "t": "Morena congrio",
@@ -933,7 +933,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Lummox County",
     "busca": "pesca pescar Morena congrio Green Moray Eel  Lummox County",
-    "loc": "📍 Lummox County 🧪"
+    "loc": "📍 Lummox County"
    },
    {
     "t": "Tallaloko · Erimyzon sucetta",
@@ -941,7 +941,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Lummox County",
     "busca": "pesca pescar Erimyzon sucetta Lake Chubsucker Tallaloko Lummox County",
-    "loc": "📍 Tallaloko · Lummox County 🧪"
+    "loc": "📍 Tallaloko · Lummox County"
    }
   ]
  },
@@ -957,7 +957,7 @@ window.ACTIVIDADES = [
     "d": "Hay dos clases de presa especial: 9 animales únicos (los legendarios, el trofeo gordo; la pantera única luce pelaje morado) y 16 raros, variantes poco comunes de especies normales que a menudo salen en varias zonas. Cazar los 8 únicos de la lista de caza del juego completa el desafío «Leyenda de la caza»; el noveno, el caimán de campo de golf único, queda fuera de esa lista. Cada animal se mueve por toda su zona, así que no siempre estará en el punto exacto: rastrea con calma y caza limpio, porque un cadáver en mal estado pierde valor y Bret no compra únicos en mal estado. En mi partida: venta a Bret probada (animal valorado en 885 $, almacenamiento 2/6) y lista de la cementera con ciervo macho de cola blanca hecho y hembra pendiente; ningún único ni raro confirmado aún.",
     "estado": "por-probar",
     "busca": "caza cazar como funciona leyenda de la caza bret cadaver mal estado unico legendario raro",
-    "loc": "📍 Zonas de aparición por Leonida · por ubicar en el mapa 🧪",
+    "loc": "📍 Cabaña de Bret · norte de Lummox, cerca del Monte Kalaga; presas por toda Leonida",
     "mapa": "killtelligence-bret"
    },
    {
@@ -966,7 +966,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Oso negro único Unique Black Bear unico legendario",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Sur de Hamlet · borde del arbolado"
    },
    {
     "t": "Ciervo macho único",
@@ -974,7 +974,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Ciervo macho único Unique Buck unico legendario",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Costa al noreste de Grayson · junto al puente de acero"
    },
    {
     "t": "Coyote único",
@@ -982,7 +982,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Coyote único Unique Coyote unico legendario",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Granjas al norte de Belville"
    },
    {
     "t": "Cocodrilo único",
@@ -990,7 +990,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Cocodrilo único Unique Crocodile unico legendario",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Isla entre Wetman Bay y Cottonmouth Lake · Grassrivers"
    },
    {
     "t": "Caimán de campo de golf único",
@@ -998,7 +998,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Caimán de campo de golf único Unique Golf Course Alligator unico legendario",
-    "loc": "📍 Campo de golf · zona por ubicar en el mapa 🧪"
+    "loc": "📍 Estanque del hoyo 4 · Leaf Links"
    },
    {
     "t": "Pantera única",
@@ -1006,7 +1006,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Pantera única Unique Panther unico legendario",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Isla Belpoint, al oeste de Capri · en barco"
    },
    {
     "t": "Caimán del pantano único",
@@ -1014,7 +1014,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Caimán del pantano único Unique Swamp Alligator unico legendario",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Interior del pantano de Buckskin, al oeste de Vice City"
    },
    {
     "t": "Zorro blanco único",
@@ -1022,7 +1022,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Zorro blanco único Unique White Fox unico legendario",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Colinas de Howe Dairy · norte de Emerald Springs"
    },
    {
     "t": "Jabalí único",
@@ -1030,7 +1030,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Jabalí único Unique Wild Boar unico legendario",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Wild Hog Point · antigua estación de radar, al oeste de Port Gellhorn"
    },
    {
     "t": "Caimán americano albino",
@@ -1038,7 +1038,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Caimán americano albino Albino American Alligator raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Pantanos de los alrededores de Hamlet"
    },
    {
     "t": "Caimán de anteojos albino",
@@ -1046,7 +1046,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Caimán de anteojos albino Albino Spectacled Caiman raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Pantanos de Mariana y Kelly"
    },
    {
     "t": "Zorro negro",
@@ -1054,7 +1054,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Zorro negro Black Fox raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Isla al norte de Watson Bay o este de la comisaría de Port Gellhorn"
    },
    {
     "t": "Iguana azul axántica",
@@ -1062,7 +1062,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Iguana azul axántica Blue Axanthic Iguana raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Costa y zonas urbanas cálidas del sur"
    },
    {
     "t": "Zorro dorado",
@@ -1070,7 +1070,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Zorro dorado Golden Fox raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Sur de Kelly · junto a Hog House Bar"
    },
    {
     "t": "Tortuga de caja de la costa del golfo",
@@ -1078,7 +1078,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Tortuga de caja de la costa del golfo Gulf Coast Box Turtle raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Cayo Lince (Bobcat Key) · cerca del aeropuerto"
    },
    {
     "t": "Lince negro de Leonida",
@@ -1086,7 +1086,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Lince negro de Leonida Leonida Black Bobcat raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Centro de Cayo Lince (Bobcat Key)"
    },
    {
     "t": "Pantera negra de Leonida",
@@ -1094,7 +1094,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Pantera negra de Leonida Leonida Black Panther raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Bosque del norte de Kelly County"
    },
    {
     "t": "Pavo macho silvestre de Leonida albino",
@@ -1102,7 +1102,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Pavo macho silvestre de Leonida albino Leonida Wild White Tom raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Monte Kalaga"
    },
    {
     "t": "Mapache boreal albino",
@@ -1110,7 +1110,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Mapache boreal albino Northern Albino Raccoon raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Río Saputka · noroeste de Walker Farm, de noche"
    },
    {
     "t": "Coyote boreal negro",
@@ -1118,7 +1118,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Coyote boreal negro Northern Black Coyote raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Grassrivers, al norte de Watson Bay"
    },
    {
     "t": "Coyote boreal plateado",
@@ -1126,7 +1126,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Coyote boreal plateado Northern Silver Coyote raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Zona pantanosa entre Watson Bay y Hamlet"
    },
    {
     "t": "Ciervo macho de cola blanca picazo",
@@ -1134,7 +1134,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Ciervo macho de cola blanca picazo Piebald Whitetail Buck raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Alrededores de Hamlet"
    },
    {
     "t": "Conejo de cola de algodón moteado",
@@ -1142,7 +1142,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Conejo de cola de algodón moteado Soot-Spotted Cottontail Rabbit raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Bosques del norte de Leonida"
    },
    {
     "t": "Jabalí moteado",
@@ -1150,7 +1150,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Jabalí moteado Spotted Wild Boar raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Mariana, Leonard y Vice-Dale"
    },
    {
     "t": "Nutria de río albina",
@@ -1158,7 +1158,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales raros",
     "busca": "caza cazar Nutria de río albina White River Otter raro",
-    "loc": "📍 Zona de aparición por ubicar en el mapa 🧪"
+    "loc": "📍 Humedales y orillas de ríos de Leonida"
    }
   ]
  },
@@ -1183,7 +1183,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Pantano de Buckskin",
     "busca": "meditacion meditar Meditación en el pantano Swamp Meditation Pantano de Buckskin",
-    "loc": "📍 Pantano de Buckskin 🧪"
+    "loc": "📍 Pantano de Buckskin"
    },
    {
     "t": "⚠️ Meditación en casa de Jason (perdible)",
@@ -1191,7 +1191,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Cayo Lento",
     "busca": "meditacion meditar ⚠️ Meditación en casa de Jason (perdible) Jason's House Meditation Cayo Lento",
-    "loc": "📍 Cayo Lento 🧪"
+    "loc": "📍 Cayo Lento"
    },
    {
     "t": "Meditación en la arena suave",
@@ -1199,7 +1199,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Belpoint",
     "busca": "meditacion meditar Meditación en la arena suave Smooth Sand Meditation Belpoint",
-    "loc": "📍 Belpoint 🧪"
+    "loc": "📍 Belpoint"
    },
    {
     "t": "Meditación en las piedras erosionadas",
@@ -1207,7 +1207,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Emerald Springs",
     "busca": "meditacion meditar Meditación en las piedras erosionadas Worn Stone Meditation Emerald Springs",
-    "loc": "📍 Emerald Springs 🧪"
+    "loc": "📍 Emerald Springs"
    },
    {
     "t": "Meditación en las rocas",
@@ -1215,7 +1215,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Cañón de Manifest",
     "busca": "meditacion meditar Meditación en las rocas Red Rocks Meditation Cañón de Manifest",
-    "loc": "📍 Cañón de Manifest 🧪"
+    "loc": "📍 Cañón de Manifest"
    },
    {
     "t": "Meditación en la noria",
@@ -1232,7 +1232,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Presa Dawson",
     "busca": "meditacion meditar Meditación en el risco pronunciado Jutting Cliff Meditation Presa Dawson",
-    "loc": "📍 Presa Dawson 🧪"
+    "loc": "📍 Presa Dawson"
    },
    {
     "t": "Meditación en la cascada",
@@ -1240,7 +1240,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Parque nacional del monte Kalaga",
     "busca": "meditacion meditar Meditación en la cascada Waterfall Meditation Parque nacional del monte Kalaga",
-    "loc": "📍 Parque nacional del monte Kalaga 🧪"
+    "loc": "📍 Parque nacional del monte Kalaga"
    },
    {
     "t": "Meditación en la costa",
@@ -1248,7 +1248,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vinewood Beach",
     "busca": "meditacion meditar Meditación en la costa Seaside Meditation Vinewood Beach",
-    "loc": "📍 Vinewood Beach 🧪"
+    "loc": "📍 Vinewood Beach"
    },
    {
     "t": "Meditación en el ascenso (Ascent)",
@@ -1256,7 +1256,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Parque nacional del monte Kalaga",
     "busca": "meditacion meditar Meditación en el ascenso (Ascent) Ascent Meditation Parque nacional del monte Kalaga",
-    "loc": "📍 Parque nacional del monte Kalaga 🧪"
+    "loc": "📍 Parque nacional del monte Kalaga"
    },
    {
     "t": "Aprende a meditar en compañía",
@@ -1264,7 +1264,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Gellhorn",
     "busca": "meditacion meditar Aprende a meditar en compañía Learn to Meditate Together Gellhorn",
-    "loc": "📍 Gellhorn 🧪"
+    "loc": "📍 Gellhorn"
    }
   ]
  },
@@ -1280,7 +1280,7 @@ window.ACTIVIDADES = [
     "d": "Leonida tiene 2 campos de golf de verdad y 3 minigolfs de 18 hoyos. Los desafíos van con los minigolfs King Gator y Frontier Adventure Golf: completar sus 18 hoyos en menos de 30 minutos acabando 3 bajo par o mejor («Principiante en golf»), jugar ambos campos en un mismo día a par o menos («Profesional del golf») y encadenar dos hoyos en uno seguidos en un partido en cualquiera de los dos («Doble hoyo en uno»).",
     "estado": "por-probar",
     "busca": "golf minigolf como funciona desafios hoyo en uno par king gator frontier",
-    "loc": "📍 Leaf Links, Waning Sands, Frogswater y Pantano de Buckskin 🧪",
+    "loc": "📍 Leaf Links, Waning Sands, Frogswater y Pantano de Buckskin",
     "mapa": "minigolf-dinosaurios"
    },
    {
@@ -1289,7 +1289,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Leaf Links, Condado de Vice-Dale",
     "busca": "golf minigolf Club de golf Leaf Links Leaf Links, Condado de Vice-Dale hoyos par",
-    "loc": "📍 Leaf Links, Condado de Vice-Dale 🧪"
+    "loc": "📍 Leaf Links, Condado de Vice-Dale"
    },
    {
     "t": "Club de campo Mount Hailes",
@@ -1297,7 +1297,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Waning Sands, Condado de Leonard",
     "busca": "golf minigolf Club de campo Mount Hailes Waning Sands, Condado de Leonard hoyos par",
-    "loc": "📍 Waning Sands, Condado de Leonard 🧪"
+    "loc": "📍 Waning Sands, Condado de Leonard"
    },
    {
     "t": "Desafío de Dino Golf (minigolf)",
@@ -1314,7 +1314,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Waning Sands, Condado de Leonard",
     "busca": "golf minigolf Frontier Adventure Golf (minigolf) Waning Sands, Condado de Leonard hoyos par",
-    "loc": "📍 Waning Sands, Condado de Leonard 🧪"
+    "loc": "📍 Waning Sands, Condado de Leonard"
    },
    {
     "t": "King Gator Adventure Golf (minigolf)",
@@ -1322,7 +1322,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Pantano de Buckskin, Condado de Kelly",
     "busca": "golf minigolf King Gator Adventure Golf (minigolf) Pantano de Buckskin, Condado de Kelly hoyos par",
-    "loc": "📍 Pantano de Buckskin, Condado de Kelly 🧪"
+    "loc": "📍 Pantano de Buckskin, Condado de Kelly"
    }
   ]
  },
@@ -1347,7 +1347,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
     "busca": "drones dron top fun Navitrak Balsero Vice City",
-    "loc": "📍 Vice City · Balsero · Navitrak 🧪"
+    "loc": "📍 Vice City · Balsero · Navitrak"
    },
    {
     "t": "Balsero 2/3 · Apollo Aggregates",
@@ -1355,7 +1355,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
     "busca": "drones dron top fun Apollo Aggregates Balsero Vice City",
-    "loc": "📍 Vice City · Balsero · Apollo Aggregates 🧪"
+    "loc": "📍 Vice City · Balsero · Apollo Aggregates"
    },
    {
     "t": "Balsero 3/3 · Mercadillo Tisha-Wocka",
@@ -1363,7 +1363,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
     "busca": "drones dron top fun Mercadillo Tisha-Wocka Balsero Vice City",
-    "loc": "📍 Vice City · Balsero · Mercadillo Tisha-Wocka 🧪"
+    "loc": "📍 Vice City · Balsero · Mercadillo Tisha-Wocka"
    },
    {
     "t": "Centro 1/3 · Museo de Arte del Futuro de Leonida",
@@ -1371,7 +1371,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice City · Centro",
     "busca": "drones dron top fun Museo de Arte del Futuro de Leonida Centro Vice City",
-    "loc": "📍 Vice City · Centro · Museo de Arte del Futuro de Leonida 🧪"
+    "loc": "📍 Vice City · Centro · Museo de Arte del Futuro de Leonida"
    },
    {
     "t": "Centro 2/3 · Mercado de Shoreline",
@@ -1379,7 +1379,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice City · Centro",
     "busca": "drones dron top fun Mercado de Shoreline Centro Vice City",
-    "loc": "📍 Vice City · Centro · Mercado de Shoreline 🧪"
+    "loc": "📍 Vice City · Centro · Mercado de Shoreline"
    },
    {
     "t": "Centro 3/3 · Wildland Zoo",
@@ -1387,7 +1387,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice City · Centro",
     "busca": "drones dron top fun Wildland Zoo Centro Vice City",
-    "loc": "📍 Vice City · Centro · Wildland Zoo 🧪"
+    "loc": "📍 Vice City · Centro · Wildland Zoo"
    },
    {
     "t": "Vice Beach · Isla Washington 1/3 · Leaf Links",
@@ -1395,7 +1395,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice Beach · Vice Beach · Isla Washington",
     "busca": "drones dron top fun Leaf Links Vice Beach · Isla Washington Vice Beach",
-    "loc": "📍 Vice Beach · Vice Beach · Isla Washington · Leaf Links 🧪"
+    "loc": "📍 Vice Beach · Vice Beach · Isla Washington · Leaf Links"
    },
    {
     "t": "Vice Beach · Isla Washington 2/3 · Hotel Vice Regal",
@@ -1403,7 +1403,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice Beach · Vice Beach · Isla Washington",
     "busca": "drones dron top fun Hotel Vice Regal Vice Beach · Isla Washington Vice Beach",
-    "loc": "📍 Vice Beach · Vice Beach · Isla Washington · Hotel Vice Regal 🧪"
+    "loc": "📍 Vice Beach · Vice Beach · Isla Washington · Hotel Vice Regal"
    },
    {
     "t": "Vice Beach · Isla Washington 3/3 · Centro médico St. Vitus",
@@ -1411,7 +1411,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice Beach · Vice Beach · Isla Washington",
     "busca": "drones dron top fun Centro médico St. Vitus Vice Beach · Isla Washington Vice Beach",
-    "loc": "📍 Vice Beach · Vice Beach · Isla Washington · Centro médico St. Vitus 🧪"
+    "loc": "📍 Vice Beach · Vice Beach · Isla Washington · Centro médico St. Vitus"
    },
    {
     "t": "Isla Dalton 1/3 · Avarice Petroleum",
@@ -1419,7 +1419,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice Beach · Isla Dalton",
     "busca": "drones dron top fun Avarice Petroleum Isla Dalton Vice Beach",
-    "loc": "📍 Vice Beach · Isla Dalton · Avarice Petroleum 🧪"
+    "loc": "📍 Vice Beach · Isla Dalton · Avarice Petroleum"
    },
    {
     "t": "Isla Dalton 2/3 · The Jamaica",
@@ -1427,7 +1427,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice Beach · Isla Dalton",
     "busca": "drones dron top fun The Jamaica Isla Dalton Vice Beach",
-    "loc": "📍 Vice Beach · Isla Dalton · The Jamaica 🧪"
+    "loc": "📍 Vice Beach · Isla Dalton · The Jamaica"
    },
    {
     "t": "Isla Dalton 3/3 · Torres Ivory",
@@ -1435,7 +1435,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Vice Beach · Isla Dalton",
     "busca": "drones dron top fun Torres Ivory Isla Dalton Vice Beach",
-    "loc": "📍 Vice Beach · Isla Dalton · Torres Ivory 🧪"
+    "loc": "📍 Vice Beach · Isla Dalton · Torres Ivory"
    },
    {
     "t": "Hamlet 1/3 · Deep Roots",
@@ -1443,7 +1443,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Resto de Vice-Dale County · Hamlet",
     "busca": "drones dron top fun Deep Roots Hamlet Resto de Vice-Dale County",
-    "loc": "📍 Resto de Vice-Dale County · Hamlet · Deep Roots 🧪"
+    "loc": "📍 Resto de Vice-Dale County · Hamlet · Deep Roots"
    },
    {
     "t": "Hamlet 2/3 · Central eléctrica sur",
@@ -1451,7 +1451,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Resto de Vice-Dale County · Hamlet",
     "busca": "drones dron top fun Central eléctrica sur Hamlet Resto de Vice-Dale County",
-    "loc": "📍 Resto de Vice-Dale County · Hamlet · Central eléctrica sur 🧪"
+    "loc": "📍 Resto de Vice-Dale County · Hamlet · Central eléctrica sur"
    },
    {
     "t": "Hamlet 3/3 · Central eléctrica norte",
@@ -1459,7 +1459,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Resto de Vice-Dale County · Hamlet",
     "busca": "drones dron top fun Central eléctrica norte Hamlet Resto de Vice-Dale County",
-    "loc": "📍 Resto de Vice-Dale County · Hamlet · Central eléctrica norte 🧪"
+    "loc": "📍 Resto de Vice-Dale County · Hamlet · Central eléctrica norte"
    },
    {
     "t": "Capri 1/3 · Estación de tren de Capri",
@@ -1467,7 +1467,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County · Capri",
     "busca": "drones dron top fun Estación de tren de Capri Capri Mariana County",
-    "loc": "📍 Mariana County · Capri · Estación de tren de Capri 🧪"
+    "loc": "📍 Mariana County · Capri · Estación de tren de Capri"
    },
    {
     "t": "Capri 2/3 · Ravella Drive",
@@ -1475,7 +1475,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County · Capri",
     "busca": "drones dron top fun Ravella Drive Capri Mariana County",
-    "loc": "📍 Mariana County · Capri · Ravella Drive 🧪"
+    "loc": "📍 Mariana County · Capri · Ravella Drive"
    },
    {
     "t": "Capri 3/3 · Lago Capri",
@@ -1483,7 +1483,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County · Capri",
     "busca": "drones dron top fun Lago Capri Capri Mariana County",
-    "loc": "📍 Mariana County · Capri · Lago Capri 🧪"
+    "loc": "📍 Mariana County · Capri · Lago Capri"
    },
    {
     "t": "Watson Bay 1/3 · Pista de carreras de Leonida RC",
@@ -1491,7 +1491,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County · Watson Bay",
     "busca": "drones dron top fun Pista de carreras de Leonida RC Watson Bay Mariana County",
-    "loc": "📍 Mariana County · Watson Bay · Pista de carreras de Leonida RC 🧪"
+    "loc": "📍 Mariana County · Watson Bay · Pista de carreras de Leonida RC"
    },
    {
     "t": "Watson Bay 2/3 · Watson Bay",
@@ -1499,7 +1499,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County · Watson Bay",
     "busca": "drones dron top fun Watson Bay Watson Bay Mariana County",
-    "loc": "📍 Mariana County · Watson Bay · Watson Bay 🧪"
+    "loc": "📍 Mariana County · Watson Bay · Watson Bay"
    },
    {
     "t": "Watson Bay 3/3 · Parque zoológico Marshland",
@@ -1507,7 +1507,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Mariana County · Watson Bay",
     "busca": "drones dron top fun Parque zoológico Marshland Watson Bay Mariana County",
-    "loc": "📍 Mariana County · Watson Bay · Parque zoológico Marshland 🧪"
+    "loc": "📍 Mariana County · Watson Bay · Parque zoológico Marshland"
    },
    {
     "t": "Isla Draper 1/3 · Terminal de la Isla Draper",
@@ -1515,7 +1515,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County · Isla Draper",
     "busca": "drones dron top fun Terminal de la Isla Draper Isla Draper Kelly County",
-    "loc": "📍 Kelly County · Isla Draper · Terminal de la Isla Draper 🧪",
+    "loc": "📍 Kelly County · Isla Draper · Terminal de la Isla Draper",
     "mapa": "drones-top-fun-isla-draper"
    },
    {
@@ -1524,7 +1524,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County · Isla Draper",
     "busca": "drones dron top fun Refinería Draper este Isla Draper Kelly County",
-    "loc": "📍 Kelly County · Isla Draper · Refinería Draper este 🧪",
+    "loc": "📍 Kelly County · Isla Draper · Refinería Draper este",
     "mapa": "drones-top-fun-isla-draper"
    },
    {
@@ -1533,7 +1533,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County · Isla Draper",
     "busca": "drones dron top fun Refinería Draper oeste Isla Draper Kelly County",
-    "loc": "📍 Kelly County · Isla Draper · Refinería Draper oeste 🧪",
+    "loc": "📍 Kelly County · Isla Draper · Refinería Draper oeste",
     "mapa": "drones-top-fun-isla-draper"
    },
    {
@@ -1551,7 +1551,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County · Port Gellhorn",
     "busca": "drones dron top fun Huerto Red Apple Port Gellhorn Kelly County",
-    "loc": "📍 Kelly County · Port Gellhorn · Huerto Red Apple 🧪"
+    "loc": "📍 Kelly County · Port Gellhorn · Huerto Red Apple"
    },
    {
     "t": "Port Gellhorn 3/3 · Port Gellhorn",
@@ -1559,7 +1559,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County · Port Gellhorn",
     "busca": "drones dron top fun Port Gellhorn Port Gellhorn Kelly County",
-    "loc": "📍 Kelly County · Port Gellhorn · Port Gellhorn 🧪"
+    "loc": "📍 Kelly County · Port Gellhorn · Port Gellhorn"
    },
    {
     "t": "Ambrosía 1/3 · Puerto deportivo Captain O'Malley",
@@ -1576,7 +1576,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County · Ambrosía",
     "busca": "drones dron top fun Allied Crystal Ambrosía Kelly County",
-    "loc": "📍 Kelly County · Ambrosía · Allied Crystal 🧪",
+    "loc": "📍 Kelly County · Ambrosía · Allied Crystal",
     "mapa": "drones-top-fun-ambrosia"
    },
    {
@@ -1585,7 +1585,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County · Ambrosía",
     "busca": "drones dron top fun Waste Transfer Services Ambrosía Kelly County",
-    "loc": "📍 Kelly County · Ambrosía · Waste Transfer Services 🧪",
+    "loc": "📍 Kelly County · Ambrosía · Waste Transfer Services",
     "mapa": "drones-top-fun-ambrosia"
    },
    {
@@ -1594,7 +1594,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County · Pantano de Buckskin",
     "busca": "drones dron top fun Kowaachobee Village Pantano de Buckskin Kelly County",
-    "loc": "📍 Kelly County · Pantano de Buckskin · Kowaachobee Village 🧪"
+    "loc": "📍 Kelly County · Pantano de Buckskin · Kowaachobee Village"
    },
    {
     "t": "Pantano de Buckskin 2/3 · Swampy Sal's Safari Park",
@@ -1602,7 +1602,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County · Pantano de Buckskin",
     "busca": "drones dron top fun Swampy Sal's Safari Park Pantano de Buckskin Kelly County",
-    "loc": "📍 Kelly County · Pantano de Buckskin · Swampy Sal's Safari Park 🧪"
+    "loc": "📍 Kelly County · Pantano de Buckskin · Swampy Sal's Safari Park"
    },
    {
     "t": "Pantano de Buckskin 3/3 · Camp Moonflower",
@@ -1610,7 +1610,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Kelly County · Pantano de Buckskin",
     "busca": "drones dron top fun Camp Moonflower Pantano de Buckskin Kelly County",
-    "loc": "📍 Kelly County · Pantano de Buckskin · Camp Moonflower 🧪"
+    "loc": "📍 Kelly County · Pantano de Buckskin · Camp Moonflower"
    },
    {
     "t": "Waning Sands 1/3 · Hot Skidz",
@@ -1618,7 +1618,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Leonard County · Waning Sands",
     "busca": "drones dron top fun Hot Skidz Waning Sands Leonard County",
-    "loc": "📍 Leonard County · Waning Sands · Hot Skidz 🧪"
+    "loc": "📍 Leonard County · Waning Sands · Hot Skidz"
    },
    {
     "t": "Waning Sands 2/3 · Thundergolf",
@@ -1626,7 +1626,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Leonard County · Waning Sands",
     "busca": "drones dron top fun Thundergolf Waning Sands Leonard County",
-    "loc": "📍 Leonard County · Waning Sands · Thundergolf 🧪"
+    "loc": "📍 Leonard County · Waning Sands · Thundergolf"
    },
    {
     "t": "Waning Sands 3/3 · Centro comercial Evergreen",
@@ -1634,7 +1634,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Leonard County · Waning Sands",
     "busca": "drones dron top fun Centro comercial Evergreen Waning Sands Leonard County",
-    "loc": "📍 Leonard County · Waning Sands · Centro comercial Evergreen 🧪"
+    "loc": "📍 Leonard County · Waning Sands · Centro comercial Evergreen"
    },
    {
     "t": "Moreau 1/3 · Pozo minero abandonado",
@@ -1642,7 +1642,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Lummox County · Moreau",
     "busca": "drones dron top fun Pozo minero abandonado Moreau Lummox County",
-    "loc": "📍 Lummox County · Moreau · Pozo minero abandonado 🧪"
+    "loc": "📍 Lummox County · Moreau · Pozo minero abandonado"
    },
    {
     "t": "Moreau 2/3 · Arroyo Adler",
@@ -1650,7 +1650,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Lummox County · Moreau",
     "busca": "drones dron top fun Arroyo Adler Moreau Lummox County",
-    "loc": "📍 Lummox County · Moreau · Arroyo Adler 🧪"
+    "loc": "📍 Lummox County · Moreau · Arroyo Adler"
    },
    {
     "t": "Moreau 3/3 · Mina de oro MacAlister",
@@ -1658,7 +1658,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Lummox County · Moreau",
     "busca": "drones dron top fun Mina de oro MacAlister Moreau Lummox County",
-    "loc": "📍 Lummox County · Moreau · Mina de oro MacAlister 🧪"
+    "loc": "📍 Lummox County · Moreau · Mina de oro MacAlister"
    },
    {
     "t": "Millport 1/3 · Millport",
@@ -1666,7 +1666,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Lummox County · Millport",
     "busca": "drones dron top fun Millport Millport Lummox County",
-    "loc": "📍 Lummox County · Millport · Millport 🧪"
+    "loc": "📍 Lummox County · Millport · Millport"
    },
    {
     "t": "Millport 2/3 · Explotación forestal Rushwood",
@@ -1674,7 +1674,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Lummox County · Millport",
     "busca": "drones dron top fun Explotación forestal Rushwood Millport Lummox County",
-    "loc": "📍 Lummox County · Millport · Explotación forestal Rushwood 🧪"
+    "loc": "📍 Lummox County · Millport · Explotación forestal Rushwood"
    },
    {
     "t": "Millport 3/3 · Resort Tallaloko Lakeside",
@@ -1682,7 +1682,7 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Lummox County · Millport",
     "busca": "drones dron top fun Resort Tallaloko Lakeside Millport Lummox County",
-    "loc": "📍 Lummox County · Millport · Resort Tallaloko Lakeside 🧪"
+    "loc": "📍 Lummox County · Millport · Resort Tallaloko Lakeside"
    }
   ]
  }

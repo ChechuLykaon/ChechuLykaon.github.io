@@ -85,7 +85,12 @@
   .ent-panel img.foto{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:0 0 10px;box-shadow:0 0 18px rgba(34,211,238,.25)}
   .ent-panel a.abrir{display:inline-block;margin-top:10px;font-family:var(--font-title);letter-spacing:.4px;color:#fff;text-decoration:none;background:linear-gradient(135deg,rgba(255,46,136,.85),rgba(168,85,247,.85));border:1px solid var(--pink);border-radius:999px;padding:8px 14px;font-size:15px;box-shadow:0 0 14px rgba(255,46,136,.45)}
   .ent-panel a.abrir:hover{box-shadow:0 0 20px rgba(255,46,136,.75)}
-  .ent-panel p.loc{margin-top:9px;color:#a5f3fc;font-size:13.5px;font-weight:700}
+  .ent-panel p.loc{margin-top:9px;font-size:13.5px;font-weight:700}
+  .ent-panel p.loc-probado{color:#6ee7b7}
+  .ent-panel p.loc-por-probar{color:#fcd34d}
+  .ent-panel p.loc-sin{color:#b6bdd6}
+  .leyenda-loc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:700;margin:10px 0 2px}
+  .leyenda-loc .verde{color:#6ee7b7}.leyenda-loc .cian{color:#67e8f9}.leyenda-loc .ambar{color:#fcd34d}.leyenda-loc .gris{color:#b6bdd6}
   .ent-panel a.ver-mapa{display:inline-block;margin:8px 8px 0 0;font-family:var(--font-title);letter-spacing:.4px;color:#06202b;text-decoration:none;background:linear-gradient(135deg,#22d3ee,#2effaa);border:1px solid #22d3ee;border-radius:999px;padding:7px 13px;font-size:15px;box-shadow:0 0 14px rgba(34,211,238,.45)}
   .ent-panel a.ver-mapa:hover{box-shadow:0 0 20px rgba(34,211,238,.8)}
   .grupo{font-family:var(--font-title);letter-spacing:.4px;color:var(--cyan);font-size:15px;text-transform:uppercase;margin:16px 4px 2px;text-shadow:0 0 12px rgba(34,211,238,.45)}
@@ -128,6 +133,12 @@
   <details class="aviso como">
     <summary>🧭 Cómo leer esta guía</summary>
     <p>Cada dato lleva su estado. <strong>✅ Probado en mi partida</strong> es lo que ya verifiqué jugando en directo; <strong>🧪 Por probar</strong> está reescrito con mis palabras, aún no está confirmado y lo iré verificando en mis directos. Si un parche cambia algo, lo corrijo aquí.</p>
+  </details>
+
+  <details class="aviso como">
+    <summary>🎨 Leyenda de localizaciones — toca para leerla</summary>
+    <p class="leyenda-loc"><span class="verde">✅ Verde · ya lo encontré en mi partida</span><span class="cian">✋ Cian · marcado por ChechuLykaon YT sin VOD</span><span class="ambar">🧪 Ámbar · localizado en el mapa, aún me falta / por probar</span><span class="gris">⚪ Gris · sin punto fijo en el mapa</span></p>
+    <p>Cada entrada lleva su línea 📍 con la zona. En el mapa interactivo es lo mismo: pin rosa = probado con zona verificada, ámbar = por probar, verde = ya lo marcaste tú y cian = marcado por ChechuLykaon YT.</p>
   </details>
 
   <div class="toolbar">
@@ -208,7 +219,7 @@
           + '<button class="ent-btn" type="button" aria-expanded="false" aria-controls="'+pid+'">'
           + '<span class="nom">'+esc(it.t)+"</span>"+badge+'<span class="chev" aria-hidden="true">▸</span></button>'
           + '<div class="ent-panel" id="'+pid+'" role="region" hidden>'+foto+"<p>"+esc(it.d)+"</p>"
-          + (it.loc ? '<p class="loc">'+esc(it.loc)+"</p>" : "")
+          + (it.loc ? (function(){var sin=/sin punto fijo|por ubicar/i.test(it.loc);var cls=it.estado==="probado"?"loc-probado":(sin?"loc-sin":"loc-por-probar");var ico=it.estado==="probado"?"✅ ":(sin?"⚪ ":"🧪 ");return '<p class="loc '+cls+'">'+ico+esc(it.loc)+"</p>";})() : "")
           + (it.mapa ? '<a class="ver-mapa" href="codigos.html#'+esc(it.mapa)+'">🗺️ Ver en el mapa</a>' : "")
           + (it.enlace ? '<a class="abrir" href="'+esc(it.enlace)+'">Abrir apartado →</a>' : "")
           + "</div></article>";
