@@ -124,6 +124,7 @@
     <h1>📖 Guía GTA VI</h1>
   </div>
   <p class="tag">Repositorio útil para consultar desde el móvil mientras juegas: abre solo la categoría que necesitas.</p>
+  <p class="leyenda-loc" id="progreso" aria-live="polite"></p>
   <nav class="webs-nav" aria-label="Webs de ChechuLykaon YT"><a href="index.html">🏠 Inicio</a><a href="codigos.html">🗺️ Mapa interactivo</a><a href="guia.html" aria-current="page">📖 Guía</a><a href="radio-tv.html">📻📺 Radio y TV</a></nav><div class="perfil-chechu"><img src="avatar.png" alt="ChechuLykaon YT"><strong>ChechuLykaon YT</strong><span>GTA VI en español desde Vallekas</span><a class="seguir" href="https://www.instagram.com/chechulykaonyt/">📸 Seguirme en Instagram</a><a class="seguir" href="https://www.youtube.com/@ChechuLykaonYT?sub_confirmation=1">▶️ Suscribirse · plataforma roja</a><a class="seguir" href="https://www.tiktok.com/@chechulykaonyt">🎵 Seguirme en TikTok</a><a class="seguir" href="https://www.twitch.tv/chechulykaonyt">🟣 Seguirme · plataforma morada</a><a class="seguir" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a Discord</a><a href="index.html">Perfil y enlaces</a></div>
 
   <details class="aviso spoiler">
@@ -147,6 +148,7 @@
       <button class="chip" type="button" data-filtro="todo" aria-pressed="true">Todo</button>
       <button class="chip" type="button" data-filtro="probado" aria-pressed="false">✅ Probado</button>
       <button class="chip" type="button" data-filtro="por-probar" aria-pressed="false">🧪 Por probar</button>
+      <button class="chip" type="button" data-filtro="me-falta" aria-pressed="false">🧪 Me falta</button>
       <span class="conteo" id="conteo" aria-live="polite"></span>
     </div>
     <div class="fila">
@@ -159,6 +161,13 @@
 
   <div id="guia"></div>
   <p class="vacio" id="vacio" hidden>Nada por aquí con esa búsqueda. Prueba con otra palabra 🌴</p>
+
+  <details class="aviso como" open>
+    <summary>💬 La cueva de ChechuLykaon — aporta tu descubrimiento</summary>
+    <p>¿Has encontrado algo que no está en la guía? Tráelo a la comunidad con su ubicación (zona y referencia) y lo sumamos con su 📍 para todos. Los miembros además tienen el verificador del mapa para marcar su progreso.</p>
+    <p style="margin-top:10px"><a class="abrir" style="display:inline-block;font-family:var(--font-title);letter-spacing:.4px;color:#fff;text-decoration:none;background:linear-gradient(135deg,rgba(255,46,136,.85),rgba(168,85,247,.85));border:1px solid var(--pink);border-radius:999px;padding:8px 14px;font-size:15px" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a La cueva</a>
+    <a class="abrir" style="display:inline-block;margin-left:8px;font-family:var(--font-title);letter-spacing:.4px;color:#06202b;text-decoration:none;background:linear-gradient(135deg,#22d3ee,#2effaa);border:1px solid #22d3ee;border-radius:999px;padding:8px 14px;font-size:15px" href="codigos.html#verificador">✔️ Verificador de miembros</a></p>
+  </details>
 
   <footer>
     Cultura urbana: <a href="https://www.instagram.com/funkmamma/">@funkmamma</a><br>
@@ -192,8 +201,8 @@
   }]);
   var BLOQUES = [
     {titulo:"🚀 Empezar sin perder nada", sub:"Lo que conviene saber antes de avanzar la historia.", ids:["dinero-cap1","perdibles"]},
-    {titulo:"📈 Progresar y coleccionar", sub:"Dinero, coleccionables, vehículos y armas para ir a más.", ids:["coleccionables","dinero","vehiculos-armas"]},
-    {titulo:"🎯 Actividades que hacer en Leonida", sub:"Carreras, gimnasios, campos de tiro, pesca, caza, meditación, golf y drones para salir de la rutina.", ids:["carreras","gimnasios","campos-de-tiro","pesca","caza","meditacion","golf","drones"], id:"actividades"},
+    {titulo:"📈 Progresar y coleccionar", sub:"Dinero, coleccionables, vehículos y armas para ir a más.", ids:["coleccionables","dinero","vehiculos-armas","tiendas-servicios","secretos-botin"]},
+    {titulo:"🎯 Actividades que hacer en Leonida", sub:"Carreras, gimnasios, campos de tiro, pesca, caza, meditación, golf y drones para salir de la rutina.", ids:["carreras","gimnasios","campos-de-tiro","pesca","caza","meditacion","golf","drones","acrobacias-eventos"], id:"actividades"},
     {titulo:"⚡ Consultar rápido", sub:"Códigos, el 100% y curiosidades, a un toque.", ids:["codigos","cien","curiosidades"]},
     {titulo:"📻📺 Radio y TV de Leonida", sub:"Canales, emisoras y canciones de Leonida, en su apartado completo.", ids:["radio-tv"]}
   ];
@@ -205,7 +214,7 @@
   var html = BLOQUES.map(function(b){
     var cats = b.ids.map(porId).filter(Boolean).map(function(s){
       var probados = s.items.filter(function(it){return it.estado==="probado";}).length;
-      var resumen = s.resumen || (s.items.length+" entradas · ✅ "+probados+" probadas · 🧪 "+(s.items.length-probados)+" por probar");
+      var resumen = (s.resumen ? s.resumen+" · " : "")+s.items.length+" entradas · ✅ "+probados+" · 🧪 "+(s.items.length-probados);
       var grupoActual = null;
       var entradas = s.items.map(function(it,idx){
         var cabGrupo = "";
@@ -215,7 +224,7 @@
           : '<span class="badge por-probar">🧪 Por probar</span>';
         var foto = it.imagen ? '<img class="foto" src="'+esc(it.imagen)+'" alt="'+esc(it.t)+'" loading="lazy">' : "";
         var pid = "ent-"+s.id+"-"+idx;
-        return cabGrupo + '<article class="entrada" data-estado="'+esc(it.estado)+'" data-busca="'+esc(norm(s.titulo+" "+(it.grupo||"")+" "+it.t+" "+it.d+" "+(it.loc||"")+" "+(it.busca||"")))+'">'
+        return cabGrupo + '<article class="entrada" data-estado="'+esc(it.estado)+'" data-ambar="'+(it.estado!=="probado"&&!/sin punto fijo|por ubicar/i.test(it.loc||"")?"1":"0")+'" data-busca="'+esc(norm(s.titulo+" "+(it.grupo||"")+" "+it.t+" "+it.d+" "+(it.loc||"")+" "+(it.busca||"")))+'">'
           + '<button class="ent-btn" type="button" aria-expanded="false" aria-controls="'+pid+'">'
           + '<span class="nom">'+esc(it.t)+"</span>"+badge+'<span class="chev" aria-hidden="true">▸</span></button>'
           + '<div class="ent-panel" id="'+pid+'" role="region" hidden>'+foto+"<p>"+esc(it.d)+"</p>"
@@ -241,6 +250,19 @@
   var vacio = document.getElementById("vacio");
   var filtro = "todo";
   var totalEntradas = secciones.reduce(function(a,s){return a+s.items.length;},0);
+  (function(){
+    var verde=0,ambar=0,gris=0;
+    secciones.forEach(function(s){s.items.forEach(function(it){
+      if(it.estado==="probado") verde++;
+      else if(/sin punto fijo|por ubicar/i.test(it.loc||"")) gris++;
+      else ambar++;
+    });});
+    document.getElementById("progreso").innerHTML =
+      '<span class="verde">✅ '+verde+" encontradas en mi partida</span>"
+      +'<span class="ambar">🧪 '+ambar+" localizadas, me faltan</span>"
+      +'<span class="gris">⚪ '+gris+" sin punto fijo</span>"
+      +"<span>"+totalEntradas+" entradas en total</span>";
+  })();
 
   function fijar(btn, abrir){
     btn.setAttribute("aria-expanded", abrir ? "true" : "false");
@@ -263,7 +285,7 @@
         var catVisible = 0;
         cat.querySelectorAll(".entrada").forEach(function(ent){
           var ok = (!q || ent.dataset.busca.indexOf(q)!==-1)
-                && (filtro==="todo" || ent.dataset.estado===filtro);
+                && (filtro==="todo" || ent.dataset.estado===filtro || (filtro==="me-falta" && ent.dataset.ambar==="1"));
           ent.hidden = !ok;
           if(ok){
             catVisible++; visibles++;

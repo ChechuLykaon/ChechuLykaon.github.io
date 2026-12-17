@@ -666,5 +666,176 @@ window.GUIA = [
     "loc": "📍 Sin punto fijo en el mapa · toda Leonida"
    }
   ]
+ },
+ {
+  "id": "tiendas-servicios",
+  "icono": "🛠️",
+  "titulo": "Tiendas y servicios de Leonida",
+  "intro": "Dónde comprar, curarte, cambiar el look y arreglar el coche. El detalle punto a punto vive en el verificador del mapa; aquí, el resumen útil para jugar.",
+  "items": [
+   {
+    "t": "Armerías Ammu-Nation · 24 tiendas",
+    "d": "Armas, munición y accesorios repartidos por Vice City y los pueblos. En mi partida ya entré en armerías como Zenon's y la del pueblo de la torre de Kelly.",
+    "estado": "por-probar",
+    "loc": "📍 Vice City y pueblos de Leonida · sin punto fijo",
+    "mapa": "armeria-zenons"
+   },
+   {
+    "t": "Ropa y calzado · 67 tiendas",
+    "d": "Tiendas de ropa por toda Leonida; parte de los estilos del 100% se desbloquea comprando y probando conjuntos.",
+    "estado": "por-probar",
+    "loc": "📍 Vice City, Vice Beach y centros comerciales · sin punto fijo",
+    "mapa": "ropa-little-cuba"
+   },
+   {
+    "t": "Peluquerías, belleza y tatuajes",
+    "d": "Cortes, barba, piercings y tatuajes; algunos estilos cuentan para el 100%. En mi partida: Pearl House en Port Gellhorn y Sara's Unisex en Grassrivers/Watson Bay.",
+    "estado": "por-probar",
+    "loc": "📍 Port Gellhorn y Grassrivers/Watson Bay en mi partida",
+    "mapa": "pearl-house-port-gellhorn"
+   },
+   {
+    "t": "Talleres de modificación y Pay 'n' Spray",
+    "d": "Tuning completo en talleres especializados y repintado/reparación rápida en Pay 'n' Spray: en mi partida, el de Hamlet. Ojo con mejorar coches que la historia te quita.",
+    "estado": "por-probar",
+    "loc": "📍 Hamlet en mi partida · resto por Leonida",
+    "mapa": "pay-n-spray-hamlet"
+   },
+   {
+    "t": "Gasolineras y cargadores",
+    "d": "Repostar y reparar en el surtidor: en mi partida, 45 $ / 50 $ según el servicio. Hay decenas de gasolineras y cargadores eléctricos por las carreteras.",
+    "estado": "por-probar",
+    "loc": "📍 Carreteras de Leonida · sin punto fijo",
+    "mapa": "gasolinera-xero"
+   },
+   {
+    "t": "Garajes y pisos francos",
+    "d": "Garajes para guardar vehículos y refugios para dormir y guardar partida repartidos por los condados; el detalle está en el verificador del mapa.",
+    "estado": "por-probar",
+    "loc": "📍 Por los condados de Leonida · sin punto fijo",
+    "enlace": "codigos.html#verificador"
+   },
+   {
+    "t": "Bancos, préstamos y cajeros",
+    "d": "Bancos para ingresar y bóvedas de endgame, préstamos rápidos y cajeros remolcables que pagan en billetes marcados.",
+    "estado": "por-probar",
+    "loc": "📍 Vice City y pueblos · sin punto fijo",
+    "mapa": "cajero-banco-tienda-rural"
+   },
+   {
+    "t": "Hospitales, policía y servicios públicos",
+    "d": "Hospitales para curarte, comisarías y edificios públicos repartidos por la ciudad y los condados.",
+    "estado": "por-probar",
+    "loc": "📍 Vice City y capitales de condado · sin punto fijo",
+    "mapa": "parque-bomberos"
+   }
+  ]
+ },
+ {
+  "id": "acrobacias-eventos",
+  "icono": "🤸",
+  "titulo": "Acrobacias, eventos y deportes",
+  "intro": "Saltos, puentes, eventos que salen solos y deportes para completar desafíos. El conteo fino está en el verificador del mapa.",
+  "items": [
+   {
+    "t": "Saltos acrobáticos · 130",
+    "d": "Rampas y saltos con vehículo por toda Leonida; parte de las 397 acrobacias totales.",
+    "estado": "por-probar",
+    "loc": "📍 Por toda Leonida · sin punto fijo",
+    "enlace": "codigos.html#verificador"
+   },
+   {
+    "t": "Bajo los puentes · 202",
+    "d": "Pasar volando o navegando bajo los puentes señalados; la categoría de acrobacias más grande.",
+    "estado": "por-probar",
+    "loc": "📍 Puentes de Vice City y los condados · sin punto fijo",
+    "enlace": "codigos.html#verificador"
+   },
+   {
+    "t": "Vuelos a filo de cuchillo y saltos BASE",
+    "d": "Acrobacias aéreas entre edificios y saltos BASE desde puntos altos como torres y azoteas.",
+    "estado": "por-probar",
+    "loc": "📍 Vice City y puntos altos de Leonida · sin punto fijo",
+    "mapa": "torre-agua-kelly"
+   },
+   {
+    "t": "Eventos aleatorios",
+    "d": "Encuentros que aparecen solos por carretera y ciudad: ayuda, robos, persecuciones y escenas con recompensa si te paras.",
+    "estado": "por-probar",
+    "loc": "📍 Carreteras y calles de Leonida · sin punto fijo"
+   },
+   {
+    "t": "Baloncesto · 100 canastas",
+    "d": "Canastas repartidas por barrios y azoteas para encestar y sumar desafío.",
+    "estado": "por-probar",
+    "loc": "📍 Barrios de Vice City y pueblos · sin punto fijo"
+   },
+   {
+    "t": "Arcade, billar y bolera",
+    "d": "Recreativas, billar y bolera para minijuegos: en mi partida vi la bolera Kingpin de Port Gellhorn (solo aviso, por visitar) y el arcade de caza Bang! For Your Buck.",
+    "estado": "por-probar",
+    "loc": "📍 Port Gellhorn en mi partida · resto por Leonida",
+    "mapa": "bolera-kingpin"
+   },
+   {
+    "t": "Deportes y clubs",
+    "d": "Golf, tenis, clubs y actividades sociales que cuentan para desafíos y minijuegos del 100%.",
+    "estado": "por-probar",
+    "loc": "📍 Vice City, Vice Beach y resorts · sin punto fijo"
+   }
+  ]
+ },
+ {
+  "id": "secretos-botin",
+  "icono": "☄️",
+  "titulo": "Secretos y botín escondido",
+  "intro": "Meteoritos, botellas, cajas y guiños que no salen en el mapa del juego. Todo por probar hasta verlo en mi partida.",
+  "items": [
+   {
+    "t": "Fragmentos de meteorito",
+    "d": "Restos brillantes repartidos por Leonida, muchos en zonas remotas; colección larga para quien quiera el 100% de secretos.",
+    "estado": "por-probar",
+    "loc": "📍 Zonas remotas de Leonida · sin punto fijo",
+    "enlace": "codigos.html#verificador"
+   },
+   {
+    "t": "Mensajes en botella · 6",
+    "d": "Botellas en las playas y cayos del sur, alrededor de Key Lento y los Leonida Keys.",
+    "estado": "por-probar",
+    "loc": "📍 Playas de Key Lento y los Keys"
+   },
+   {
+    "t": "Cajas amarillas de botín",
+    "d": "Cajas de botín escondidas en tejados, callejones y enclaves; dinero y objetos si exploras fuera de ruta.",
+    "estado": "por-probar",
+    "loc": "📍 Tejados y enclaves de Leonida · sin punto fijo"
+   },
+   {
+    "t": "Contenedores Scoop",
+    "d": "Contenedores para rebuscar botín por la ciudad y los pueblos.",
+    "estado": "por-probar",
+    "loc": "📍 Vice City y pueblos · sin punto fijo"
+   },
+   {
+    "t": "Doblones de oro de Kenton",
+    "d": "Doblones en los pecios y fondos de los Keys; se venden a Kenton mejor que en empeños. En mi partida: Urca de Santa Sierra completada.",
+    "estado": "por-probar",
+    "loc": "📍 Fondos de Key Lento y los Keys",
+    "mapa": "urca-santa-sierra"
+   },
+   {
+    "t": "Easter eggs y misterios",
+    "d": "Guiños escondidos: búnkeres, símbolos secretos y escenas raras. En mi partida ya vi el símbolo de la estatua del caballo.",
+    "estado": "por-probar",
+    "loc": "📍 Por toda Leonida · sin punto fijo",
+    "mapa": "simbolo-estatua-caballo"
+   },
+   {
+    "t": "Escondites de bandas y laboratorios",
+    "d": "Guaridas y laboratorios que se pueden saquear; muchos guardan cajas fuertes con código (ver Códigos por regiones).",
+    "estado": "por-probar",
+    "loc": "📍 Extrarradio y zonas industriales · sin punto fijo"
+   }
+  ]
  }
 ];
