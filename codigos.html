@@ -30,7 +30,15 @@
   .brand img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:2px solid var(--pink);box-shadow:0 0 0 2px rgba(34,211,238,.7),0 0 20px rgba(255,46,136,.65)}
   .brand h1{font-family:var(--font-title);font-size:19px;letter-spacing:1px;text-transform:uppercase;line-height:1.25;text-shadow:0 0 6px rgba(255,46,136,.9),2px 2px 0 rgba(34,211,238,.8)}
   .brand p{color:var(--muted);font-size:12px;margin-top:2px}
-  .buscador{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(7,3,26,.9);color:#fff;font-size:15px;margin:12px 0 8px}
+  .buscador{width:100%;padding:13px 15px;border-radius:14px;border:2px solid var(--pink);background:rgba(7,3,26,.96);color:#fff;font-size:16px;font-weight:600;margin:12px 0 8px;box-shadow:0 0 0 2px rgba(34,211,238,.35),0 0 18px rgba(255,46,136,.35)}
+  .buscador::placeholder{color:#dbeafe;opacity:.9}
+  .buscador:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.45),0 0 22px rgba(34,211,238,.45);outline:none}
+  #buscador{position:sticky;top:0;z-index:6}
+  #buscador-verificador{position:sticky;top:8px;z-index:6}
+  .grupo-progreso{flex:0 1 76px;height:7px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+  .grupo-progreso i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--cyan))}
+  .volver-mapa{display:inline-block;margin-top:12px;background:rgba(34,211,238,.16);border:1px solid var(--cyan);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer}
+  .volver-mapa:hover{border-color:var(--pink);box-shadow:0 0 12px rgba(255,46,136,.45)}
   #resultados{margin-bottom:6px}
   #resultados button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;background:rgba(34,211,238,.08);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer;margin-bottom:6px}
   #resultados button:hover{border-color:var(--pink)}
@@ -147,7 +155,7 @@
   .item .jesus{color:#a7f3d0;font-size:13px;font-weight:700;margin:3px 0 0 32px}
   h2.seccion{margin:26px 4px 2px;font-size:20px;text-shadow:0 0 14px rgba(255,46,136,.6)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-  .card{background:linear-gradient(150deg,rgba(255,46,136,.08),rgba(16,8,42,.82) 40%,rgba(34,211,238,.08));border:1px solid var(--line);border-radius:16px;padding:18px;scroll-margin-top:16px}
+  .card{background:linear-gradient(150deg,rgba(255,46,136,.08),rgba(16,8,42,.82) 40%,rgba(34,211,238,.08));border:1px solid var(--line);border-radius:16px;padding:18px;scroll-margin-top:16px;content-visibility:auto;contain-intrinsic-size:auto 560px}
   .card h3{font-size:17px;margin:6px 0 4px}
   .card p{color:#e8edff;font-size:14px;line-height:1.6;margin:6px 0}
   .card img.foto,.card video.clip{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:10px 0;background:#000}
@@ -174,6 +182,7 @@
   .tag{color:var(--muted);line-height:1.55;font-size:15px;text-align:center;margin:18px 0}
   .back{display:block;text-align:center;margin:14px 0 4px}
   footer{margin-top:26px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   @media (max-width:860px){
     .app{grid-template-columns:1fr}
     aside.panel{position:fixed;inset:0 auto 0 0;width:min(330px,88vw);z-index:40;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 60px rgba(0,0,0,.7)}
@@ -189,7 +198,7 @@
 <div class="app">
   <aside class="panel" id="panel">
     <div class="brand">
-      <img src="avatar.png" alt="@ChechuLykaonYT">
+      <img src="avatar.png" alt="@ChechuLykaonYT" decoding="async">
       <div><h1>Mapa de Leonida</h1><p>@ChechuLykaonYT · probado en mi partida</p></div>
     </div>
     <input class="buscador" id="buscador" type="search" placeholder="🔎 Busca un lugar, código o categoría…" aria-label="Buscar en el mapa">
@@ -207,7 +216,7 @@
     <div class="acciones">
       <button type="button" id="mostrar-todo">Mostrar todo</button>
       <button type="button" id="ocultar-todo">Ocultar todo</button>
-      <button type="button" id="ocultar-encontrados">Ocultar encontrados</button>
+      <button type="button" id="solo-pendientes" aria-pressed="false">⏳ Solo pendientes</button>
     </div>
     <div id="menu-categorias" style="margin-top:8px"></div>
     <details class="porubicar-acordeon" id="por-ubicar-acordeon">
@@ -232,7 +241,7 @@
     <div class="mapa-viewport" id="viewport">
       <button class="menu-movil" id="menu-movil" type="button">☰ Categorías</button>
       <div class="mapa-stage" id="stage">
-        <img class="mapa" src="media/mapa-leonida.jpg" alt="Mapa oficial de Leonida con los descubrimientos de ChechuLykaonYT marcados" draggable="false">
+        <img class="mapa" src="media/mapa-leonida.jpg" alt="Mapa oficial de Leonida con los descubrimientos de ChechuLykaonYT marcados" draggable="false" decoding="async" fetchpriority="high">
         <div id="pines"></div>
       </div>
       <div class="zoom">
@@ -306,6 +315,7 @@
       <button class="reiniciar" id="reiniciar" type="button">↺ Reiniciar mis marcas</button>
     </div>
     <input class="buscador" id="buscador-verificador" type="search" placeholder="🔎 Busca una categoría o ítem…" aria-label="Buscar en el verificador">
+    <div class="acciones" style="margin-bottom:10px"><button type="button" id="solo-pendientes-verificador" aria-pressed="false">⏳ Solo pendientes</button></div>
     <div class="filters" id="filtros-verificador"></div>
     <div id="categorias"></div>
   </section>
@@ -435,7 +445,7 @@
   });
 
   /* ===== Verificador por categorías ===== */
-  var filtroCat="todo", busqCat="";
+  var filtroCat="todo", busqCat="", soloPendientes=false;
   var gruposVerifAbiertos={}, catsAbiertas={};
   function cuentaCat(cat){return {
     hechos:cat.items.filter(function(it){return marcas[it.id]||marcasJesus[it.id];}).length,
@@ -458,6 +468,7 @@
     }).join("");
     var catsFiltradas=categorias.filter(function(cat){
       if(filtroCat!=="todo"&&cat.grupo!==filtroCat) return false;
+      if(soloPendientes&&!cat.items.some(function(it){return !marcas[it.id]&&!marcasJesus[it.id];})) return false;
       if(!busqCat) return true;
       return (cat.titulo+" "+cat.items.map(function(i){return i.nombre;}).join(" ")).toLowerCase().indexOf(busqCat)>-1;
     });
@@ -467,8 +478,9 @@
     }).map(function(gid){
       var g=(window.TAXONOMIA||[]).filter(function(x){return x.id===gid;})[0];
       var catsGrupo=catsFiltradas.filter(function(c){return c.grupo===gid;});
-      var totG=catsGrupo.reduce(function(a,c){return a+c.items.length;},0);
-      var hecG=catsGrupo.reduce(function(a,c){return a+cuentaCat(c).hechos;},0);
+      var catsGrupoTodas=categorias.filter(function(c){return c.grupo===gid;});
+      var totG=catsGrupoTodas.reduce(function(a,c){return a+c.items.length;},0);
+      var hecG=catsGrupoTodas.reduce(function(a,c){return a+cuentaCat(c).hechos;},0);
       var grupoAbierto=(filtroCat===gid||busqCat||gruposVerifAbiertos[gid])?" open":"";
       var cuerpo=catsGrupo.map(function(cat){
         var c=cuentaCat(cat);
@@ -476,7 +488,10 @@
         var cab='<summary>'+cat.icono+" "+esc(cat.titulo)+' · <span class="cat-contador">'+c.hechos+"/"+c.total+"</span></summary>"+
           '<div class="cat-cab"><p class="nota">'+(cat.totalJuego!=null?"<strong>"+cat.totalJuego+"</strong> en el juego · ":"")+
           esc(cat.requisito)+". "+esc(cat.nota)+'</p><div class="barra"><i style="width:'+(c.total?Math.round(c.hechos/c.total*100):0)+'%"></i></div></div>';
-        var items=cat.items.filter(function(it){return !busqCat||(cat.titulo+" "+it.nombre).toLowerCase().indexOf(busqCat)>-1;}).map(function(it){
+        var items=cat.items.filter(function(it){
+          if(soloPendientes&&(marcas[it.id]||marcasJesus[it.id])) return false;
+          return !busqCat||(cat.titulo+" "+it.nombre).toLowerCase().indexOf(busqCat)>-1;
+        }).map(function(it){
           var hecho=!!marcas[it.id], hechoJ=hechoJesus(it.id);
           return '<div class="item'+((hecho||hechoJ)?" hecho":"")+(hechoJ?" jesus-marcado":"")+'"><label>'+
             '<input type="checkbox" data-verifica="'+esc(it.id)+'"'+(hecho?" checked":"")+(desbloqueado?"":" disabled")+' aria-label="Marcar encontrado: '+esc(it.nombre)+'">'+
@@ -492,8 +507,8 @@
         return '<details class="categoria" id="cat-'+esc(cat.id)+'" data-cat-id="'+esc(cat.id)+'"'+abierto+">"+cab+'<div class="items">'+items+"</div></details>";
       }).join("");
       return '<details class="grupo-verif-acordeon" data-grupo-verif="'+esc(gid)+'"'+grupoAbierto+"><summary>"+g.icono+" "+g.numero+". "+esc(g.titulo)+
-        ' <span class="cat-contador">'+hecG+"/"+totG+'</span></summary><div class="grupo-cuerpo">'+cuerpo+"</div></details>";
-    }).join("")||'<p class="tag">Sin resultados para esa búsqueda.</p>';
+        ' <span class="cat-contador">'+hecG+"/"+totG+' · '+(totG?Math.round(hecG/totG*100):0)+'%</span><span class="grupo-progreso" aria-hidden="true"><i style="width:'+(totG?Math.round(hecG/totG*100):0)+'%"></i></span></summary><div class="grupo-cuerpo">'+cuerpo+"</div></details>";
+    }).join("")||'<p class="tag">'+(soloPendientes?"🎉 Nada pendiente con estos filtros.":"Sin resultados para esa búsqueda.")+"</p>";
     var mios=[];
     categorias.forEach(function(cat){cat.items.forEach(function(it){if(it.jesus)mios.push(it.jesus);});});
     var nJesus=Object.keys(marcasJesus).length;
@@ -535,13 +550,13 @@
   secciones.forEach(function(x){iconos[x[0]]=x[1];nombres[x[0]]=x[2];grupoDe[x[0]]=x[3];
     var sub=x[3].subs.filter(function(y){return y.id===x[0];})[0]; totalJuegoDe[x[0]]=sub?sub.totalJuego:null;});
   var activas={}; secciones.forEach(function(x){activas[x[0]]=true;});
-  var ocultarEncontrados=false, busqueda="";
+  var busqueda="";
   var gruposMenuAbiertos={};
   function encontrado(d){return !!marcas["desc-"+d.id]||!!marcasJesus["desc-"+d.id];}
   function jesusDesc(d){return !!marcasJesus["desc-"+d.id];}
   function visibles(){return datos.filter(function(d){
     if(!activas[d.sub]) return false;
-    if(ocultarEncontrados&&encontrado(d)) return false;
+    if(soloPendientes&&encontrado(d)) return false;
     if(!busqueda) return true;
     return (d.titulo+" "+(d.zona||"")+" "+(d.subcategoria||"")+" "+(d.donde||"")+" "+(nombres[d.sub]||"")+" "+(grupoDe[d.sub]?grupoDe[d.sub].titulo:"")).toLowerCase().indexOf(busqueda)>-1;
   });}
@@ -556,8 +571,9 @@
     $("menu-categorias").innerHTML=taxonomia.map(function(g){
       var enGrupo=datos.filter(function(d){return d.grupo===g.id;});
       var abierto=(gruposMenuAbiertos[g.id]||conResultados[g.id])?" open":"";
+      var hecMenu=enGrupo.filter(encontrado).length;
       var cab='<summary>'+g.icono+" "+g.numero+". "+esc(g.titulo)+
-        ' <span class="cnt">'+enGrupo.filter(encontrado).length+"/"+enGrupo.length+"</span></summary>";
+        ' <span class="cnt">'+hecMenu+"/"+enGrupo.length+" · "+(enGrupo.length?Math.round(hecMenu/enGrupo.length*100):0)+'%</span><span class="grupo-progreso" aria-hidden="true"><i style="width:'+(enGrupo.length?Math.round(hecMenu/enGrupo.length*100):0)+'%"></i></span></summary>';
       var subs=g.subs.map(function(sub){
         var lista=datos.filter(function(d){return d.sub===sub.id;});
         var hechos=lista.filter(encontrado).length;
@@ -569,7 +585,7 @@
       }).join("");
       return '<details class="grupo-menu" data-grupo-menu="'+esc(g.id)+'"'+abierto+">"+cab+'<div class="subs">'+subs+"</div></details>";
     }).join("");
-    $("ocultar-encontrados").classList.toggle("active",ocultarEncontrados);
+    ["solo-pendientes","solo-pendientes-verificador"].forEach(function(id){var b=$(id);if(b){b.classList.toggle("active",soloPendientes);b.setAttribute("aria-pressed",String(soloPendientes));}});
   }
   function fichaHTML(d,conCerrar){
     var h=(conCerrar?'<button class="cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">✕</button>':"")+
@@ -578,8 +594,12 @@
       (d.zonaPorProbar?'<span class="badge">🧪 Zona por probar</span>':"")+
       (d.subcategoria?'<span class="badge">'+esc(d.subcategoria)+"</span>":"")+
       "<h3>"+esc(d.titulo)+"</h3>";
-    if(d.imagen) h+='<img class="foto" src="'+esc(d.imagen)+'" alt="'+esc(d.titulo)+'" loading="lazy">';
-    if(d.clip) h+='<video class="clip" controls preload="none" playsinline'+(d.imagen?' poster="'+esc(d.imagen)+'"':"")+' src="'+esc(d.clip)+'"></video>';
+    if(d.imagen) h+=conCerrar
+      ? '<img class="foto" src="'+esc(d.imagen)+'" alt="'+esc(d.titulo)+'" decoding="async">'
+      : '<img class="foto" data-src="'+esc(d.imagen)+'" alt="'+esc(d.titulo)+'" loading="lazy" decoding="async" fetchpriority="low">';
+    if(d.clip) h+=conCerrar
+      ? '<video class="clip" controls preload="none" playsinline'+(d.imagen?' poster="'+esc(d.imagen)+'"':"")+' src="'+esc(d.clip)+'"></video>'
+      : '<video class="clip" controls preload="none" playsinline data-src="'+esc(d.clip)+'"'+(d.imagen?' data-poster="'+esc(d.imagen)+'"':"")+'></video>';
     if(d.zona) h+="<p><strong>Zona:</strong> "+esc(d.zona)+"</p>";
     if(d.donde) h+="<p><strong>Dónde:</strong> "+esc(d.donde)+"</p>";
     if(d.codigo) h+='<div class="code">'+esc(d.codigo)+"</div>";
@@ -594,6 +614,7 @@
       (desbloqueado?"✔️ Lo he encontrado":"🔒 Verificador solo para miembros de La cueva")+"</label>";
     h+='<label class="verifica jesus"><input type="checkbox" data-jesus-desc="'+esc(d.id)+'"'+(jesusDesc(d)?" checked":"")+(desbloqueado?"":" disabled")+"> "+
       (desbloqueado?"✋ Ya lo tengo hecho":"🔒 Solo para miembros de La cueva")+"</label>";
+    h+='<button type="button" class="volver-mapa" data-volver-mapa>🗺️ Volver al mapa</button>';
     return h;
   }
   var fichaId=null;
@@ -637,9 +658,32 @@
       html+='<article class="card'+(jesusDesc(d)?" jesus-marcado":"")+'" id="'+esc(d.id)+'">'+fichaHTML(d,false)+"</article>";
     });
     if(secActual) html+="</div>";
-    $("tarjetas").innerHTML=html||'<p class="tag">Sin resultados con estos filtros.</p>';
+    $("tarjetas").innerHTML=html||'<p class="tag">'+(soloPendientes?"🎉 Nada pendiente con estos filtros.":"Sin resultados con estos filtros.")+"</p>";
+    activarMediaPerezosa();
     if(fichaId && datos.some(function(d){return d.id===fichaId;})) abrirFicha(fichaId);
   }
+  var observadorMedia=("IntersectionObserver" in window)?new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el=en.target;
+      if(el.getAttribute("data-poster")) el.poster=el.getAttribute("data-poster");
+      if(el.getAttribute("data-src")) el.src=el.getAttribute("data-src");
+      el.removeAttribute("data-src"); el.removeAttribute("data-poster");
+      observadorMedia.unobserve(el);
+    });
+  },{rootMargin:"320px 0px"}):null;
+  function activarMediaPerezosa(){
+    document.querySelectorAll("#tarjetas img[data-src],#tarjetas video[data-src]").forEach(function(el){
+      if(observadorMedia) observadorMedia.observe(el);
+      else { if(el.getAttribute("data-poster")) el.poster=el.getAttribute("data-poster"); el.src=el.getAttribute("data-src"); }
+    });
+  }
+  document.addEventListener("click",function(e){
+    if(!e.target.closest||!e.target.closest("[data-volver-mapa]")) return;
+    cerrarFicha();
+    if(history.replaceState) history.replaceState(null,"","#mapa");
+    $("mapa").scrollIntoView({behavior:"smooth"});
+  });
   document.addEventListener("change",function(e){
     if(!desbloqueado||!e.target.getAttribute) return;
     var idJ=e.target.getAttribute("data-jesus-desc");
@@ -663,7 +707,9 @@
   });
   $("mostrar-todo").addEventListener("click",function(){secciones.forEach(function(x){activas[x[0]]=true;});renderMapa();});
   $("ocultar-todo").addEventListener("click",function(){secciones.forEach(function(x){activas[x[0]]=false;});renderMapa();});
-  $("ocultar-encontrados").addEventListener("click",function(){ocultarEncontrados=!ocultarEncontrados;renderMapa();});
+  function alternarPendientes(){soloPendientes=!soloPendientes;renderMapa();renderVerificador();}
+  $("solo-pendientes").addEventListener("click",alternarPendientes);
+  $("solo-pendientes-verificador").addEventListener("click",alternarPendientes);
   $("pines").addEventListener("click",function(e){
     var b=e.target.closest("[data-pin]"); if(b) abrirFicha(b.getAttribute("data-pin"));
   });
