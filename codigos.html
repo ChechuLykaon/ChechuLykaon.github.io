@@ -210,7 +210,7 @@
     <div class="progreso">
       <span class="cuenta" id="panel-cuenta"></span>
       <div class="barra"><i id="panel-barra" style="width:0%"></i></div>
-      <small>Marcas guardadas en tu navegador. El verificador es solo para miembros de La cueva; mi progreso verificado en VOD va en verde ✅ y lo marcado por Jesus en cian ✋.</small>
+      <small>Marcas guardadas en tu navegador. El verificador es solo para miembros de La cueva; mi progreso verificado en VOD va en verde ✅ y lo marcado por ChechuLykaon YT en cian ✋.</small>
     </div>
     <h2>Categorías</h2>
     <div class="acciones">
@@ -249,7 +249,7 @@
         <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
         <button type="button" id="zoom-reset" aria-label="Restablecer vista">⌂</button>
       </div>
-      <div class="leyenda">📍 Pin rosa: probado en mi partida<br>🧪 Pin ámbar: zona de guías, por probar<br>✅ Pin verde: ya lo marcaste<br>✋ Pin cian: marcado por Jesus sin VOD<br>👁️ Activa u oculta categorías en el panel</div>
+      <div class="leyenda">📍 Pin rosa: probado en mi partida<br>🧪 Pin ámbar: zona de guías, por probar<br>✅ Pin verde: ya lo marcaste<br>✋ Pin cian: marcado por ChechuLykaon YT sin VOD<br>👁️ Activa u oculta categorías en el panel</div>
       <article class="ficha" id="ficha" hidden></article>
     </div>
   </section>
@@ -456,7 +456,7 @@
     var totalItems=0,totalHechos=0;
     categorias.forEach(function(c){totalItems+=c.items.length;totalHechos+=cuentaCat(c).hechos;});
     var totalJesus=categorias.reduce(function(a,c){return a+cuentaCat(c).jesus;},0);
-    $("global-cuenta").textContent="Tu progreso: "+totalHechos+" / "+totalItems+" apartados · ✋ "+totalJesus+" marcados por Jesus";
+    $("global-cuenta").textContent="Tu progreso: "+totalHechos+" / "+totalItems+" apartados · ✋ "+totalJesus+" marcados por ChechuLykaon YT";
     $("global-barra").style.width=(totalItems?Math.round(totalHechos/totalItems*100):0)+"%";
     var gruposV=(window.TAXONOMIA||[]).map(function(g){return {id:g.id,icono:g.icono,titulo:g.numero+". "+g.titulo};});
     var chips=[{id:"todo",icono:"✔️",titulo:"Todas"}].concat(gruposV);
@@ -500,7 +500,7 @@
             '<label style="margin:4px 0 0 32px;color:#a5f3fc;font-weight:700">'+
             '<input type="checkbox" data-jesus="'+esc(it.id)+'"'+(hechoJ?" checked":"")+(desbloqueado?"":" disabled")+' style="accent-color:var(--cyan)" aria-label="Ya lo tengo hecho: '+esc(it.nombre)+'">'+
             '<span>✋ Ya lo tengo hecho</span></label>'+
-            (hechoJ?'<div class="jesus-marca">✋ Marcado por Jesus (sin VOD)</div>':"")+
+            (hechoJ?'<div class="jesus-marca">✋ Marcado por ChechuLykaon YT (sin VOD)</div>':"")+
             (it.nota?'<div class="detalle">'+esc(it.nota)+"</div>":"")+
             (it.jesus?'<div class="jesus">✅ Verificado en VOD · Chechu: '+esc(it.jesus)+"</div>":"")+"</div>";
         }).join("");
@@ -513,7 +513,7 @@
     categorias.forEach(function(cat){cat.items.forEach(function(it){if(it.jesus)mios.push(it.jesus);});});
     var nJesus=Object.keys(marcasJesus).length;
     $("mi-progreso").innerHTML="<span>✅ Mi progreso verificado en VOD</span>"+
-      (nJesus?'<span style="background:rgba(34,211,238,.14);border-color:rgba(34,211,238,.65);color:#a5f3fc">✋ '+nJesus+" marcados por Jesus</span>":"")+
+      (nJesus?'<span style="background:rgba(34,211,238,.14);border-color:rgba(34,211,238,.65);color:#a5f3fc">✋ '+nJesus+" marcados por ChechuLykaon YT</span>":"")+
       mios.slice(0,8).map(function(m){return "<span>"+esc(m)+"</span>";}).join("");
   }
   $("categorias").addEventListener("change",function(e){
@@ -590,7 +590,7 @@
   function fichaHTML(d,conCerrar){
     var h=(conCerrar?'<button class="cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">✕</button>':"")+
       (d.estado==="por-probar"?'<span class="badge">🧪 Por probar en mi partida</span>':'<span class="badge vod">✅ Verificado en VOD</span>')+
-      (jesusDesc(d)?'<span class="badge jesus">✋ Marcado por Jesus</span>':"")+
+      (jesusDesc(d)?'<span class="badge jesus">✋ Marcado por ChechuLykaon YT</span>':"")+
       (d.zonaPorProbar?'<span class="badge">🧪 Zona por probar</span>':"")+
       (d.subcategoria?'<span class="badge">'+esc(d.subcategoria)+"</span>":"")+
       "<h3>"+esc(d.titulo)+"</h3>";
