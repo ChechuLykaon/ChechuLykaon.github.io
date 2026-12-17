@@ -104,7 +104,10 @@
   .mapa-viewport:active{cursor:grabbing}
   .mapa-stage{position:absolute;left:50%;top:0;width:min(760px,100%);transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-select:none}
   .mapa-stage img.mapa{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+  #objetivos-capa{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
   #pines{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .zoom button[aria-pressed="true"]{background:rgba(245,158,11,.42);border-color:#F59E0B}
+  .objetivos-cuenta-mapa{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:6;background:var(--panel);border:1px solid rgba(245,158,11,.75);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;color:#FDE68A;pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
   #pines .pin,#pines .cluster{pointer-events:auto}
   .pin{position:absolute;z-index:3;transform:translate(-50%,-100%);width:var(--pin-tam,34px);height:var(--pin-tam,34px);border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.94);border:calc(var(--pin-tam,34px)*.06) solid #fff;box-shadow:0 0 14px rgba(255,46,136,.9);cursor:pointer;padding:0;touch-action:none}
   .pin span{display:block;rotate:45deg;font-size:calc(var(--pin-tam,34px)*.44);line-height:calc(var(--pin-tam,34px)*.88);text-align:center}
@@ -277,12 +280,13 @@
   <section class="mapa-zona" id="mapa">
     <div class="mapa-cab">
       <h2>🗺️ MAPA INTERACTIVO GTA VI</h2>
-      <p><strong>Guía útil para todo el público y repositorio de mi partida:</strong> en «🎯 Por visitar» tienes a la vista todos los marcadores/objetivos por categoría con su total; aquí solo llevan pin los probados en mi gameplay, sin posiciones inventadas. Mapa adaptativo como un mapa de verdad: se ajusta solo a tu pantalla, agrupa los pines al alejar y muestra sus nombres al acercar. Arrastra para recorrerlo, pellizca con dos dedos o usa +/− · doble toque para acercar, ⛶ pantalla completa, ⌂ vista general, y toca un pin o un grupo para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
+      <p><strong>Guía útil para todo el público y repositorio de mi partida:</strong> en el mapa ves la capa 🎯 con los <strong>7.008 objetivos</strong> como puntos pequeños agrupados por zona y coloreados por familia; son <strong>esquemáticos, no coordenadas exactas</strong> (no copiamos posiciones ajenas). Los pines grandes son los probados en mi gameplay o marcados por probar. En «🎯 Por visitar» tienes el detalle por categoría. Mapa adaptativo como un mapa de verdad: se ajusta solo a tu pantalla, agrupa los pines al alejar y muestra sus nombres al acercar. Arrastra para recorrerlo, pellizca con dos dedos o usa +/− · doble toque para acercar, ⛶ pantalla completa, ⌂ vista general, y toca un pin o un grupo para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
     </div>
     <div class="mapa-viewport" id="viewport" tabindex="0" role="application" aria-label="Mapa navegable de Leonida: arrastra, pellizca o usa las flechas y las teclas más y menos">
       <button class="menu-movil" id="menu-movil" type="button">☰ Categorías</button>
       <div class="mapa-stage" id="stage">
         <img class="mapa" src="media/mapa-leonida.jpg" width="1400" height="1916" alt="Mapa oficial de Leonida con los descubrimientos de ChechuLykaonYT marcados" draggable="false" decoding="async" fetchpriority="high">
+        <canvas id="objetivos-capa" width="1400" height="1916" aria-hidden="true"></canvas>
         <div id="pines"></div>
       </div>
       <div class="zoom">
@@ -290,11 +294,13 @@
         <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
         <button type="button" id="zoom-reset" aria-label="Restablecer vista">⌂</button>
         <button type="button" id="zoom-full" aria-label="Pantalla completa">⛶</button>
+        <button type="button" id="toggle-objetivos" aria-label="Mostrar u ocultar los 7.008 objetivos" aria-pressed="true" title="🎯 Objetivos 7.008: puntos esquemáticos por zona/categoría">🎯</button>
       </div>
       <div class="minimapa" aria-hidden="true"><img src="media/mapa-leonida.jpg" alt="" draggable="false"><div class="marco" id="minimapa-marco"></div></div>
       <div class="nivel-zoom" id="nivel-zoom">100%</div>
+      <div class="objetivos-cuenta-mapa" id="objetivos-cuenta-mapa">🎯 7.008 objetivos por zona</div>
       <div class="ayuda-mapa">🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar</div>
-      <div class="leyenda"><strong>Leyenda</strong><br>🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar · ⌂ vista general<br>📍 Rosa: probado en mi partida, zona verificada<br>🧪 Ámbar: localización por probar<br>✅ Verde: ya lo marcaste<br>✋ Cian: marcado por ChechuLykaon YT sin VOD<br>🎯 Objetivo sin pin: en «Por visitar», aún por cazar<br>👁️ Activa u oculta categorías en el panel</div>
+      <div class="leyenda"><strong>Leyenda</strong><br>🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar · ⌂ vista general<br>📍 Rosa: probado en mi partida, zona verificada<br>🧪 Ámbar: localización por probar<br>✅ Verde: ya lo marcaste<br>✋ Cian: marcado por ChechuLykaon YT sin VOD<br>🎯 Puntos pequeños: 7.008 objetivos esquemáticos agrupados por zona/categoría, no coordenadas exactas<br>🔴 Robos · 🟠 Coleccionables · 🔵 Vehículos · 🟢 Otros · 🟣 Progreso<br>👁️ Activa u oculta categorías en el panel</div>
       <article class="ficha" id="ficha" hidden></article>
     </div>
   </section>
@@ -691,6 +697,111 @@
   function pinHTML(d){
     return '<button type="button" class="pin'+(jesusDesc(d)&&!marcas["desc-"+d.id]?" jesus":(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaPorProbar?" por-probar":"")))+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.sub]||"📍")+'</span><span class="etiqueta">'+esc(d.titulo.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/,""))+"</span></button>";
   }
+
+  /* Capa de objetivos: los 7.008 totales por categoría se dibujan en un
+     solo canvas (sin 7.008 nodos DOM: rendimiento móvil). Son puntos
+     ESQUEMÁTICOS agrupados por zona amplia y coloreados por familia;
+     no son coordenadas exactas ni copiadas. El pin grande sigue siendo
+     lo probado en gameplay o lo marcado por probar. */
+  var mostrarObjetivos=true;
+  var zonasObjetivos=[
+    {id:"vice",nombre:"Vice City",x:66,y:51},
+    {id:"port",nombre:"Port Gellhorn",x:30,y:39},
+    {id:"ambrosia",nombre:"Ambrosía/Belville",x:52,y:34},
+    {id:"lummox",nombre:"Lummox",x:42,y:20},
+    {id:"kelly",nombre:"Kelly/Emerald",x:40,y:45},
+    {id:"capri",nombre:"Capri/Mariana",x:28,y:58},
+    {id:"hamlet",nombre:"Hamlet/Grassrivers",x:48,y:68},
+    {id:"cayos",nombre:"Cayos",x:58,y:84},
+    {id:"este",nombre:"Costa este",x:78,y:42},
+    {id:"oeste",nombre:"Costa oeste",x:21,y:48}
+  ];
+  var coloresObjetivos={robos:"#FF4D6D",coleccionables:"#F59E0B",propiedades:"#22D3EE",vehiculos:"#60A5FA",otros:"#34D399",progreso:"#C084FC"};
+  function pesosZonaObjetivo(sub){
+    var id=sub.id;
+    if(/submarinos|doblones|puertos|playlists/.test(id)) return {cayos:34,hamlet:18,vice:16,capri:14,oeste:10,este:8};
+    if(/animales|caza|pesca|meditacion|meteoritos|flamencos|easter/.test(id)) return {lummox:18,kelly:18,ambrosia:16,hamlet:16,capri:12,cayos:10,port:5,vice:5};
+    if(/cajeros|paradas-bus|cargadores|comida|cafeterias|bares|ropa|calzado|peluquerias|tatuajes|electronica|armerias|bancos|prestamos|robos-relampago|canastas|billar|recreativas|discotecas|hospitales|comisarias|minisupers|licorerias/.test(id)) return {vice:46,port:14,hamlet:11,ambrosia:10,capri:7,kelly:5,cayos:4,este:3};
+    if(/gasolineras|lavaderos|transporte|helipuertos|carreras|drones|saltos|acrobacias|veh-/.test(id)) return {vice:24,port:16,ambrosia:14,kelly:12,hamlet:12,capri:8,lummox:7,cayos:4,este:3};
+    if(/ciudades/.test(id)) return {vice:20,port:16,ambrosia:14,capri:14,hamlet:12,kelly:10,lummox:8,cayos:6};
+    return {vice:22,port:13,ambrosia:13,kelly:11,hamlet:12,capri:9,lummox:8,cayos:7,este:3,oeste:2};
+  }
+  function rngObjetivos(semilla){
+    var a=semilla>>>0;
+    return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  }
+  var puntosObjetivos=[];
+  (window.TAXONOMIA||[]).forEach(function(g,gi){
+    g.subs.forEach(function(sub,si){
+      var total=sub.totalJuego||0; if(!total) return;
+      var pesos=pesosZonaObjetivo(sub), acumulado=[],suma=0;
+      zonasObjetivos.forEach(function(z){suma+=pesos[z.id]||0;acumulado.push(suma);});
+      var semilla=2166136261;
+      (g.id+"/"+sub.id).split("").forEach(function(c){semilla^=c.charCodeAt(0);semilla=Math.imul(semilla,16777619);});
+      var rnd=rngObjetivos(semilla+gi*1009+si*9176);
+      for(var i=0;i<total;i++){
+        var r=rnd()*suma, zi=0;
+        while(zi<acumulado.length-1&&r>acumulado[zi]) zi++;
+        var z=zonasObjetivos[zi];
+        var ang=rnd()*Math.PI*2, rad=Math.sqrt(rnd());
+        var rx=(z.id==="vice"?7.5:9.5)*rad, ry=(z.id==="vice"?4.6:5.8)*rad;
+        puntosObjetivos.push({
+          x:Math.max(7,Math.min(93,z.x+Math.cos(ang)*rx+(rnd()-0.5)*1.6)),
+          y:Math.max(6,Math.min(94,z.y+Math.sin(ang)*ry+(rnd()-0.5)*1.2)),
+          grupo:g.id,sub:sub.id,zona:z.id
+        });
+      }
+    });
+  });
+  function dibujarObjetivos(){
+    var canvas=$("objetivos-capa"); if(!canvas||!canvas.getContext) return;
+    var ctx=canvas.getContext("2d");
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    var cuenta=$("objetivos-cuenta-mapa");
+    var boton=$("toggle-objetivos");
+    if(boton) boton.setAttribute("aria-pressed",String(mostrarObjetivos));
+    if(!mostrarObjetivos){ if(cuenta) cuenta.textContent="🎯 Objetivos ocultos"; return; }
+    var visiblesObj=puntosObjetivos.filter(function(p){return activas[p.sub]!==false;});
+    var porZona={};
+    visiblesObj.forEach(function(p){porZona[p.zona]=(porZona[p.zona]||0)+1;});
+    /* Halos de cluster por zona amplia. */
+    zonasObjetivos.forEach(function(z){
+      var n=porZona[z.id]||0; if(!n) return;
+      var cx=z.x/100*canvas.width, cy=z.y/100*canvas.height;
+      var radio=Math.min(210,54+Math.sqrt(n)*5.2);
+      var grad=ctx.createRadialGradient(cx,cy,0,cx,cy,radio);
+      grad.addColorStop(0,"rgba(245,158,11,.20)");
+      grad.addColorStop(0.72,"rgba(245,158,11,.08)");
+      grad.addColorStop(1,"rgba(245,158,11,0)");
+      ctx.fillStyle=grad;ctx.beginPath();ctx.arc(cx,cy,radio,0,Math.PI*2);ctx.fill();
+    });
+    var escalaObj=(typeof escala!=="undefined"?escala:1);
+    var radioPunto=Math.max(2.1,4.3/Math.pow(escalaObj,0.55));
+    ctx.lineWidth=1;ctx.strokeStyle="rgba(255,255,255,.38)";
+    var grupoActual="";
+    visiblesObj.slice().sort(function(a,b){return a.grupo<b.grupo?-1:(a.grupo>b.grupo?1:0);}).forEach(function(p){
+      if(p.grupo!==grupoActual){grupoActual=p.grupo;ctx.fillStyle=coloresObjetivos[p.grupo]||"#F59E0B";}
+      ctx.beginPath();
+      ctx.arc(p.x/100*canvas.width,p.y/100*canvas.height,radioPunto,0,Math.PI*2);
+      ctx.fill();ctx.stroke();
+    });
+    /* Etiquetas de cluster por zona con su total activo. */
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="800 "+Math.max(24,36/Math.pow(escalaObj,0.45))+"px system-ui,sans-serif";
+    zonasObjetivos.forEach(function(z){
+      var n=porZona[z.id]||0; if(!n) return;
+      var txt="🎯 "+n.toLocaleString("es-ES");
+      var cx=z.x/100*canvas.width, cy=z.y/100*canvas.height;
+      var ancho=ctx.measureText(txt).width+28, alto=Math.max(34,50/Math.pow(escalaObj,0.45));
+      ctx.fillStyle="rgba(31,21,26,.88)";
+      ctx.strokeStyle="rgba(245,158,11,.95)";ctx.lineWidth=2;
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(cx-ancho/2,cy-alto/2,ancho,alto,alto/2); else ctx.rect(cx-ancho/2,cy-alto/2,ancho,alto);
+      ctx.fill();ctx.stroke();
+      ctx.fillStyle="#FDE68A";ctx.fillText(txt,cx,cy+1);
+    });
+    if(cuenta) cuenta.textContent="🎯 "+visiblesObj.length.toLocaleString("es-ES")+" objetivos por zona · esquemáticos";
+  }
   function renderMapa(){
     renderMenu(); renderPanelProgreso();
     var lista=visibles();
@@ -717,6 +828,7 @@
       htmlPines=conPin.map(pinHTML).join("");
     }
     $("pines").innerHTML=htmlPines;
+    dibujarObjetivos();
     var sinZona=lista.filter(function(d){return d.x==null||d.y==null;});
     $("por-ubicar-cuenta").textContent="("+sinZona.length+")";
     if(busqueda&&sinZona.length) $("por-ubicar-acordeon").open=true;
@@ -820,6 +932,7 @@
     $("panel").classList.remove("abierto");
   });
   $("menu-movil").addEventListener("click",function(){$("panel").classList.toggle("abierto");});
+  $("toggle-objetivos").addEventListener("click",function(){mostrarObjetivos=!mostrarObjetivos;dibujarObjetivos();});
 
   /* Navegación del mapa, tipo mapa de verdad: arrastre con inercia,
      pinch con dos dedos, doble toque, rueda y botones con zoom anclado
