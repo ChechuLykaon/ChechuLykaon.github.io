@@ -118,7 +118,12 @@
 
     <div class="puerta" id="puerta-miembros">
       <h3>🔒 Verificador solo para miembros de La cueva de ChechuLykaon</h3>
-      <p>El mapa y mi progreso se ven sin código, pero marcar lo encontrado es solo para miembros del Discord. Si ya eres miembro, mete el código que está publicado en <strong>#webs-y-guías</strong> y se queda guardado en tu navegador.</p>
+      <p>El mapa y mi progreso se ven sin iniciar sesión, pero marcar lo encontrado es solo para miembros del Discord. Entra con tu cuenta de Discord y comprobamos tu membresía en La cueva al momento.</p>
+      <div class="fila"><a class="boton" id="login-discord" href="#">💬 Entrar con Discord</a>
+      <a class="boton" href="https://discord.com/invite/fPKGUQjU2H">Unirme a La cueva</a></div>
+      <p class="error" id="discord-error" hidden></p>
+      <details>
+        <summary>¿Problemas con el login? Código de miembros (respaldo)</summary>
       <form id="form-codigo">
         <label for="codigo-miembro">Código de miembros</label>
         <input id="codigo-miembro" type="text" autocomplete="off" placeholder="Pégalo aquí">
@@ -126,6 +131,7 @@
         <a class="boton" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a La cueva</a></div>
         <p class="error" id="codigo-error" hidden>Ese código no es. Revísalo en #webs-y-guías del Discord.</p>
       </form>
+      </details>
       <form id="form-registro">
         <h3 style="margin-top:16px">📝 ¿Aún no eres miembro? Regístrate y entra</h3>
         <p>Formulario breve para presentarte: al enviarlo te llevamos a unirte al Discord. <strong>No se guarda en ningún servidor</strong> (esta web no tiene backend); solo queda en tu navegador. Nunca te pediremos contraseñas.</p>
@@ -142,7 +148,8 @@
     </div>
     <div class="puerta" id="puerta-abierta" hidden>
       <h3>✅ Verificador desbloqueado, miembro de La cueva</h3>
-      <p>Marca lo que vayas encontrando; tus marcas se guardan en tu navegador.</p>
+      <p><span id="sesion-usuario"></span>Marca lo que vayas encontrando; tus marcas se guardan en tu navegador.</p>
+      <div class="fila"><button type="button" id="cerrar-sesion">Cerrar sesión</button></div>
     </div>
     <div class="resumen" id="mi-progreso"></div>
     <div class="global">
@@ -192,6 +199,77 @@
     document.getElementById("puerta-abierta").hidden = !desbloqueado;
     document.getElementById("reiniciar").disabled = !desbloqueado;
   }
+  /* Login Discord OAuth2 (implicit, cliente estático): comprueba membresía en La cueva */
+  var DISCORD_CLIENT_ID = "1582086588555599915";
+  var DISCORD_GUILD_ID = "1140453529258033253";
+  var CLAVE_SESION = "chechulykaon-discord-sesion-v1";
+  function errorDiscord(msg){
+    var el = document.getElementById("discord-error");
+    el.textContent = msg; el.hidden = false;
+  }
+  (function prepararLogin(){
+    var estado = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    try { sessionStorage.setItem("chechulykaon-oauth-state", estado); } catch(e){}
+    var url = "https://discord.com/oauth2/authorize?client_id=" + DISCORD_CLIENT_ID
+      + "&response_type=token&redirect_uri=" + encodeURIComponent("https://chechulykaon.github.io/codigos.html")
+      + "&scope=" + encodeURIComponent("identify guilds") + "&state=" + estado;
+    document.getElementById("login-discord").href = url;
+  })();
+  function sesionGuardada(){
+    try {
+      var s = JSON.parse(localStorage.getItem(CLAVE_SESION) || "null");
+      if(s && s.miembro && s.expira > Date.now()) return s;
+    } catch(e){}
+    return null;
+  }
+  function aplicarSesion(){
+    var s = sesionGuardada();
+    if(s){
+      desbloqueado = true;
+      document.getElementById("sesion-usuario").textContent = "Hola, " + s.nombre + ". ";
+    }
+  }
+  function procesarRetornoDiscord(){
+    if(!location.hash || location.hash.indexOf("access_token=") === -1) return;
+    var params = new URLSearchParams(location.hash.slice(1));
+    var token = params.get("access_token");
+    var estado = params.get("state");
+    var esperado = null;
+    try { esperado = sessionStorage.getItem("chechulykaon-oauth-state"); } catch(e){}
+    history.replaceState(null, "", location.pathname + location.search + "#verificador");
+    if(!token || (esperado && estado !== esperado)){
+      errorDiscord("El login con Discord no se pudo validar. Inténtalo de nuevo.");
+      return;
+    }
+    var cab = {headers: {"Authorization": "Bearer " + token}};
+    Promise.all([
+      fetch("https://discord.com/api/users/@me", cab).then(function(r){ return r.json(); }),
+      fetch("https://discord.com/api/users/@me/guilds", cab).then(function(r){ return r.json(); })
+    ]).then(function(res){
+      var usuario = res[0], servidores = res[1];
+      var esMiembro = Array.isArray(servidores) && servidores.some(function(g){ return g.id === DISCORD_GUILD_ID; });
+      if(esMiembro){
+        var nombre = usuario.global_name || usuario.username || "miembro";
+        try { localStorage.setItem(CLAVE_SESION, JSON.stringify({
+          miembro: true, nombre: nombre,
+          expira: Date.now() + (parseInt(params.get("expires_in") || "604800", 10) * 1000)
+        })); } catch(e){}
+        aplicarSesion(); aplicarPuerta(); renderVerificador(); render();
+      } else {
+        errorDiscord("Tu cuenta de Discord aún no está en La cueva. Únete con el botón de abajo y vuelve a entrar.");
+      }
+    }).catch(function(){
+      errorDiscord("Discord no respondió al comprobar tu membresía. Inténtalo de nuevo en un momento.");
+    });
+  }
+  document.getElementById("cerrar-sesion").addEventListener("click", function(){
+    try { localStorage.removeItem(CLAVE_SESION); localStorage.removeItem(CLAVE_MIEMBRO); } catch(e){}
+    desbloqueado = false;
+    document.getElementById("sesion-usuario").textContent = "";
+    aplicarPuerta(); renderVerificador(); render();
+  });
+  aplicarSesion();
+  procesarRetornoDiscord();
   document.getElementById("form-codigo").addEventListener("submit", function(e){
     e.preventDefault();
     var valor = document.getElementById("codigo-miembro").value.trim().toLowerCase();
