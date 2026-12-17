@@ -354,13 +354,16 @@
   var DISCORD_GUILD_ID = "1140453529258033253";
   var CLAVE_SESION = "chechulykaon-discord-sesion-v1";
   function errorDiscord(msg){ var el=$("discord-error"); el.textContent=msg; el.hidden=false; }
-  (function prepararLogin(){
+  function etapaDiscord(msg){ errorDiscord(msg); }
+  /* El state se genera SOLO al pulsar el botón: si se generara al cargar,
+     sobrescribiría el guardado antes de validar el retorno de Discord. */
+  $("login-discord").addEventListener("click",function(){
     var estado = Math.random().toString(36).slice(2) + Date.now().toString(36);
     try { sessionStorage.setItem("chechulykaon-oauth-state", estado); localStorage.setItem("chechulykaon-oauth-state", estado); } catch(e){}
     $("login-discord").href = "https://discord.com/oauth2/authorize?client_id=" + DISCORD_CLIENT_ID
       + "&response_type=token&redirect_uri=" + encodeURIComponent("https://chechulykaon.github.io/codigos.html")
       + "&scope=" + encodeURIComponent("identify guilds") + "&prompt=consent&state=" + estado;
-  })();
+  });
   function sesionGuardada(){
     try { var s=JSON.parse(localStorage.getItem(CLAVE_SESION)||"null"); if(s&&s.miembro&&s.expira>Date.now()) return s; } catch(e){}
     return null;
@@ -376,35 +379,41 @@
     var token = params.get("access_token"), estado = params.get("state"), esperado=null;
     try { esperado = sessionStorage.getItem("chechulykaon-oauth-state") || localStorage.getItem("chechulykaon-oauth-state"); } catch(e){}
     history.replaceState(null,"",location.pathname+location.search+"#verificador");
-    if(params.get("error")){ errorDiscord("Discord canceló el login ("+params.get("error")+"). Inténtalo de nuevo o usa el código de miembros."); return; }
-    if(!token || (esperado && estado!==esperado)){ errorDiscord("El login con Discord no se pudo validar. Inténtalo de nuevo o usa el código de miembros."); return; }
-    errorDiscord("Comprobando tu membresía en La cueva…");
+    var puerta=$("verificador"); if(puerta&&puerta.scrollIntoView) puerta.scrollIntoView();
+    if(params.get("error")){ errorDiscord("Etapa 1/4 · Discord devolvió un error ("+params.get("error")+"). Inténtalo de nuevo o usa el código de miembros."); return; }
+    if(!token){ errorDiscord("Etapa 1/4 · Discord volvió sin autorización. Pulsa «Entrar con Discord» y acepta en Discord."); return; }
+    if(esperado && estado!==esperado){ errorDiscord("Etapa 1/4 · La vuelta de Discord no coincidió con este navegador (puede pasar si empezaste en otra app). Pulsa «Entrar con Discord» otra vez desde aquí."); return; }
+    etapaDiscord("Etapa 2/4 · Vuelta de Discord recibida. Consultando tu cuenta…");
     var cab = {headers:{"Authorization":"Bearer "+token}};
-    function pedir(url){
+    function pedir(url,etapa){
       return fetch(url,cab).then(function(r){
-        if(!r.ok) throw new Error("HTTP "+r.status);
+        if(!r.ok) throw new Error(etapa+" HTTP "+r.status);
         return r.json();
-      });
+      },function(){ throw new Error(etapa+" sin conexión"); });
     }
     function buscarServidor(after){
-      return pedir("https://discord.com/api/users/@me/guilds?limit=200"+(after?"&after="+after:"")).then(function(lista){
-        if(!Array.isArray(lista)) throw new Error("respuesta inesperada");
+      return pedir("https://discord.com/api/users/@me/guilds?limit=200"+(after?"&after="+after:""),"Etapa 3/4 · servidores").then(function(lista){
+        if(!Array.isArray(lista)) throw new Error("Etapa 3/4 · respuesta inesperada de Discord");
         if(lista.some(function(g){return g.id===DISCORD_GUILD_ID;})) return true;
         if(lista.length===200) return buscarServidor(lista[lista.length-1].id);
         return false;
       });
     }
-    Promise.all([pedir("https://discord.com/api/users/@me"), buscarServidor(null)]).then(function(res){
-      var usuario=res[0], esMiembro=res[1];
-      if(esMiembro){
-        try { localStorage.setItem(CLAVE_SESION, JSON.stringify({miembro:true,
-          nombre:usuario.global_name||usuario.username||"miembro",
-          expira:Date.now()+(parseInt(params.get("expires_in")||"604800",10)*1000)}));
-          localStorage.removeItem("chechulykaon-oauth-state"); } catch(e){}
+    pedir("https://discord.com/api/users/@me","Etapa 2/4 · cuenta").then(function(usuario){
+      etapaDiscord("Etapa 3/4 · Cuenta reconocida. Comprobando tu membresía en La cueva…");
+      return buscarServidor(null).then(function(esMiembro){ return {usuario:usuario,esMiembro:esMiembro}; });
+    }).then(function(res){
+      var usuario=res.usuario;
+      if(res.esMiembro){
+        var nombre=usuario.global_name||usuario.username||"miembro";
+        try { localStorage.setItem(CLAVE_SESION, JSON.stringify({miembro:true,nombre:nombre,
+          expira:Date.now()+(parseInt(params.get("expires_in")||"604800",10)*1000)})); } catch(e){}
+        try { sessionStorage.removeItem("chechulykaon-oauth-state"); localStorage.removeItem("chechulykaon-oauth-state"); } catch(e){}
+        desbloqueado=true; $("sesion-usuario").textContent="Hola, "+nombre+". ";
         $("discord-error").hidden=true;
-        aplicarSesion(); refrescarTodo();
-      } else errorDiscord("Tu cuenta de Discord aún no está en La cueva. Únete con el botón de abajo y vuelve a entrar.");
-    }).catch(function(e){ errorDiscord("Discord no respondió al comprobar tu membresía ("+(e&&e.message?e.message:"sin conexión")+"). Inténtalo de nuevo o usa el código de miembros."); });
+        refrescarTodo();
+      } else errorDiscord("Etapa 4/4 · Tu cuenta de Discord aún no está en La cueva. Únete con el botón de abajo y vuelve a entrar.");
+    }).catch(function(e){ errorDiscord((e&&e.message?e.message:"Discord no respondió")+". Inténtalo de nuevo o usa el código de miembros."); });
   }
   $("cerrar-sesion").addEventListener("click",function(){
     try{localStorage.removeItem(CLAVE_SESION);localStorage.removeItem(CLAVE_MIEMBRO);}catch(e){}
