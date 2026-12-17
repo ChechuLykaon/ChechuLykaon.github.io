@@ -12,7 +12,7 @@ window.ACTIVIDADES = [
   "items": [
    {
     "t": "ℹ️ Cómo funciona",
-    "d": "En cada carrera pagas inscripción (y alquiler si no llevas coche válido) y el primer puesto se lleva el premio; desde el capítulo 3, inscripción y premio se duplican. Las pruebas y acrobáticas van por medallas de tiempo o puntos. Desafíos: ganar 3 carreras con bólido, deportivo y supercoche («Racha de victorias») y encadenar 3 victorias seguidas en un día entre el club del barro Thrillbilly, la pista internacional de Gellhorn y la pista rápida de Boone sin abandonar ni reiniciar («Victoria en el rally»).",
+    "d": "En cada carrera pagas inscripción (y alquiler si no llevas coche válido) y el primer puesto se lleva el premio; desde el capítulo 3, inscripción y premio se duplican. Las pruebas y acrobáticas van por medallas de tiempo o puntos. Desafíos: ganar 3 carreras con bólido, deportivo y supercoche («Racha de victorias») y encadenar 3 victorias seguidas en un día entre el club del barro Thrillbilly, la pista internacional de Gellhorn y la pista rápida de Boone sin abandonar ni reiniciar («Victoria en el rally»). En mi partida: club del barro Thrillbilly visitado y una carrera de barro terminada 2º; demolición de Ambrosía vista en el mapa con 0/2 ganadas (entrada 190 $, alquiler 150 $).",
     "estado": "por-probar",
     "busca": "carreras circuitos como funciona desafios racha victorias rally inscripcion premio alquiler medallas contrarreloj"
    },
@@ -345,7 +345,7 @@ window.ACTIVIDADES = [
   "items": [
    {
     "t": "ℹ️ Cómo funciona",
-    "d": "Entrenar sube dos estadísticas: Fuerza (salud máxima), levantando pesas, y Cardio (resistencia máxima), con cintas de correr y bicis. Hay que pagar la cuota de socio, terminar cada entrenamiento o pierdes lo ganado, y tomar proteínas después acelera la recuperación. Cuando se desbloquea entrenar en pareja, Jason y Lucía entrenan a la vez. Desafíos: apuntarte a un gimnasio, hacer una serie en cada tipo de máquina en un día, y mantener nivel 4 de cardio y de fuerza con ambos personajes durante 5 días seguidos.",
+    "d": "Entrenar sube dos estadísticas: Fuerza (salud máxima), levantando pesas, y Cardio (resistencia máxima), con cintas de correr y bicis. Hay que pagar la cuota de socio, terminar cada entrenamiento o pierdes lo ganado, y tomar proteínas después acelera la recuperación. Cuando se desbloquea entrenar en pareja, Jason y Lucía entrenan a la vez. Desafíos: apuntarte a un gimnasio, hacer una serie en cada tipo de máquina en un día, y mantener nivel 4 de cardio y de fuerza con ambos personajes durante 5 días seguidos. En mi partida: entrené en el gimnasio DYNAMO (bici, polea y peso muerto) y en terraza de casa vi «Repeticiones 2/10» y «Resistencia aumentada»; qué gimnasio de la lista es DYNAMO queda por confirmar.",
     "estado": "por-probar",
     "busca": "gimnasios como funciona fuerza cardio salud resistencia proteinas pareja desafios cuota suscripcion entrenar"
    },
@@ -426,7 +426,7 @@ window.ACTIVIDADES = [
   "items": [
    {
     "t": "ℹ️ Cómo funciona",
-    "d": "Hay dos complejos: Griffin en Balsero, con 7 campos y permiso de 5 $, y el rancho Rodgers en Port Gellhorn, con 6 pistas temáticas y permiso de 5 $; ambos venden armas, modificaciones y equipo. Las pistas temáticas van por niveles (Principiante, Intermedio, Avanzado y Maestro) y medallas. Desafíos: ganar una medalla en las dos galerías en un mismo día («Tiro preciso») y oro en el desafío de as de 3 eventos seguidos sin fallar ni abandonar («Profesional del tiro preciso»).",
+    "d": "Hay dos complejos: Griffin en Balsero, con 7 campos y permiso de 5 $, y el rancho Rodgers en Port Gellhorn, con 6 pistas temáticas y permiso de 5 $; ambos venden armas, modificaciones y equipo. Las pistas temáticas van por niveles (Principiante, Intermedio, Avanzado y Maestro) y medallas. Desafíos: ganar una medalla en las dos galerías en un mismo día («Tiro preciso») y oro en el desafío de as de 3 eventos seguidos sin fallar ni abandonar («Profesional del tiro preciso»). En mi partida: solo consta una galería vista sin disparar; Griffin y Rodgers quedan por probar.",
     "estado": "por-probar",
     "busca": "campos tiro galerias como funciona desafios medallas permiso niveles griffin rodgers armas precios"
    },
@@ -526,12 +526,12 @@ window.ACTIVIDADES = [
   "id": "pesca",
   "icono": "🎣",
   "titulo": "Zonas de pesca",
-  "resumen": "35 zonas por especie · 🧪 Por probar",
+  "resumen": "35 zonas por especie · pesca probada en Cayo Lento, especies por probar",
   "intro": "Las 35 zonas de pesca de Leonida por condado, cada una ligada a su especie: del pámpano de Vice City al tarpón de Isla Draper.",
   "items": [
    {
     "t": "ℹ️ Cómo funciona",
-    "d": "Cada zona de pesca está ligada a una especie: ve al punto marcado y pesca allí para dar con ese pez en concreto. Desafíos: sacar 4 especies distintas en menos de 6 minutos («Amante de la pesca»), pescar un ejemplar de 9,1 kg o más («Pez grande»), lograr 3 peces con cada tipo de señuelo en un mismo día («Captura del día») y completar todas las especies («Profesional de la pesca»).",
+    "d": "Cada zona de pesca está ligada a una especie: ve al punto marcado y pesca allí para dar con ese pez en concreto. Desafíos: sacar 4 especies distintas en menos de 6 minutos («Amante de la pesca»), pescar un ejemplar de 9,1 kg o más («Pez grande»), lograr 3 peces con cada tipo de señuelo en un mismo día («Captura del día») y completar todas las especies («Profesional de la pesca»). En mi partida: sistema de pesca probado desde barco frente a Cayo Lento; especie capturada y desafíos quedan por probar.",
     "estado": "por-probar",
     "busca": "pesca pescar como funciona desafios especies senuelo pez grande profesional"
    },
@@ -786,12 +786,12 @@ window.ACTIVIDADES = [
   "id": "caza",
   "icono": "🦌",
   "titulo": "Caza: animales únicos y raros",
-  "resumen": "9 únicos + 16 raros · 48 zonas · 🧪 Por probar",
+  "resumen": "9 únicos + 16 raros · 48 zonas · venta a Bret probada, presas por probar",
   "intro": "Las presas especiales de Leonida: 9 animales únicos legendarios y 16 raros, con su rango de precio de venta y en cuántas zonas aparecen.",
   "items": [
    {
     "t": "ℹ️ Cómo funciona",
-    "d": "Hay dos clases de presa especial: 9 animales únicos (los legendarios, el trofeo gordo; la pantera única luce pelaje morado) y 16 raros, variantes poco comunes de especies normales que a menudo salen en varias zonas. Cazar los 8 únicos de la lista de caza del juego completa el desafío «Leyenda de la caza»; el noveno, el caimán de campo de golf único, queda fuera de esa lista. Cada animal se mueve por toda su zona, así que no siempre estará en el punto exacto: rastrea con calma y caza limpio, porque un cadáver en mal estado pierde valor y Bret no compra únicos en mal estado.",
+    "d": "Hay dos clases de presa especial: 9 animales únicos (los legendarios, el trofeo gordo; la pantera única luce pelaje morado) y 16 raros, variantes poco comunes de especies normales que a menudo salen en varias zonas. Cazar los 8 únicos de la lista de caza del juego completa el desafío «Leyenda de la caza»; el noveno, el caimán de campo de golf único, queda fuera de esa lista. Cada animal se mueve por toda su zona, así que no siempre estará en el punto exacto: rastrea con calma y caza limpio, porque un cadáver en mal estado pierde valor y Bret no compra únicos en mal estado. En mi partida: venta a Bret probada (animal valorado en 885 $, almacenamiento 2/6) y lista de la cementera con ciervo macho de cola blanca hecho y hembra pendiente; ningún único ni raro confirmado aún.",
     "estado": "por-probar",
     "busca": "caza cazar como funciona leyenda de la caza bret cadaver mal estado unico legendario raro"
    },
@@ -976,7 +976,7 @@ window.ACTIVIDADES = [
   "id": "meditacion",
   "icono": "🧘",
   "titulo": "Meditación",
-  "resumen": "11 puntos · 18 meditaciones · 🧪 Por probar",
+  "resumen": "11 puntos · 18 meditaciones · ✅ 1 probado en mi partida",
   "intro": "Los 11 puntos de meditación de Leonida, con zona y cómo llegar a cada uno. Ojo con el perdible del capítulo 1 en casa de Jason.",
   "items": [
    {
@@ -987,7 +987,7 @@ window.ACTIVIDADES = [
    },
    {
     "t": "Meditación en el pantano",
-    "d": "Punto tranquilo en el pantano de Buckskin para sentarte a meditar y entrenar la concentración. Recuerda: medita aquí con Jason y también con Lucía.",
+    "d": "Punto tranquilo en el pantano de Buckskin para sentarte a meditar y entrenar la concentración. Recuerda: medita aquí con Jason y también con Lucía. En mi partida ya medité en un muelle de pantano con velas; confirmar que es este punto de Buckskin queda por probar.",
     "estado": "por-probar",
     "grupo": "Pantano de Buckskin",
     "busca": "meditacion meditar Meditación en el pantano Swamp Meditation Pantano de Buckskin"
@@ -1022,8 +1022,8 @@ window.ACTIVIDADES = [
    },
    {
     "t": "Meditación en la noria",
-    "d": "Junto a la noria hidráulica del molino de papel en ruinas, al lado del río en Moreau Sur (zona de la mina de oro MacAlister). Medita con Jason y con Lucía.",
-    "estado": "por-probar",
+    "d": "Junto a la noria hidráulica del molino de papel en ruinas, al lado del río en Moreau Sur (zona de la mina de oro MacAlister). Medita con Jason y con Lucía. ✅ En mi partida: ya medité aquí en directo, junto a la rueda de agua y las velas.",
+    "estado": "probado",
     "grupo": "Mina de oro MacAlister",
     "busca": "meditacion meditar Meditación en la noria Water Wheel Meditation Mina de oro MacAlister"
    },
@@ -1068,7 +1068,7 @@ window.ACTIVIDADES = [
   "id": "golf",
   "icono": "⛳",
   "titulo": "Golf y minigolf",
-  "resumen": "5 campos · 🧪 Por probar",
+  "resumen": "5 campos · ✅ Dino Golf probado en mi partida",
   "intro": "Los 5 campos de Leonida: Leaf Links y Mount Hailes de golf clásico, y los minigolfs Dino Golf, Frontier Adventure y King Gator.",
   "items": [
    {
@@ -1093,8 +1093,8 @@ window.ACTIVIDADES = [
    },
    {
     "t": "Desafío de Dino Golf (minigolf)",
-    "d": "Minigolf de 18 hoyos en Frogswater (Condado de Kelly), de Big Boned (hoyo 1) a Great Glacier (hoyo 18). Ojo: según jugadores, el campo queda abandonado tras terminar la historia, así que juégalo antes por si acaso.",
-    "estado": "por-probar",
+    "d": "Minigolf de 18 hoyos en Frogswater (Condado de Kelly), de Big Boned (hoyo 1) a Great Glacier (hoyo 18). Ojo: según jugadores, el campo queda abandonado tras terminar la historia, así que juégalo antes por si acaso. ✅ En mi partida: ya jugué aquí en directo y metí un hoyo en 2 golpes.",
+    "estado": "probado",
     "grupo": "Frogswater, Condado de Kelly",
     "busca": "golf minigolf Desafío de Dino Golf (minigolf) Frogswater, Condado de Kelly hoyos par"
    },
@@ -1118,7 +1118,7 @@ window.ACTIVIDADES = [
   "id": "drones",
   "icono": "🚁",
   "titulo": "Carreras de drones Top Fun",
-  "resumen": "42 carreras en 14 series · 🧪 Por probar",
+  "resumen": "42 carreras en 14 series · ✅ 2 probadas en mi partida",
   "intro": "Las 42 contrarrelojes de drones Top Fun, en series de 3 por zona, con tiempo objetivo y recompensa de cada una.",
   "items": [
    {
@@ -1297,8 +1297,8 @@ window.ACTIVIDADES = [
    },
    {
     "t": "Port Gellhorn 1/3 · Cañón de Manifest",
-    "d": "Contrarreloj de drones Top Fun en Port Gellhorn (Kelly County), carrera 1 de 3 de su serie. Tiempo objetivo: 1:28. Recompensa: 750 $.",
-    "estado": "por-probar",
+    "d": "Contrarreloj de drones Top Fun en Port Gellhorn (Kelly County), carrera 1 de 3 de su serie. Tiempo objetivo: 1:28. Recompensa: 750 $. ✅ En mi partida: ya la corrí en directo en la cantera (sin batir el tiempo objetivo; premio por confirmar).",
+    "estado": "probado",
     "grupo": "Kelly County · Port Gellhorn",
     "busca": "drones dron top fun Cañón de Manifest Port Gellhorn Kelly County"
    },
@@ -1318,8 +1318,8 @@ window.ACTIVIDADES = [
    },
    {
     "t": "Ambrosía 1/3 · Puerto deportivo Captain O'Malley",
-    "d": "Contrarreloj de drones Top Fun en Ambrosía (Kelly County), carrera 1 de 3 de su serie. Tiempo objetivo: 2:03. Recompensa: 750 $.",
-    "estado": "por-probar",
+    "d": "Contrarreloj de drones Top Fun en Ambrosía (Kelly County), carrera 1 de 3 de su serie. Tiempo objetivo: 2:03. Recompensa: 750 $. ✅ En mi partida: completada en directo en 3:33.208 con entrada de 250 $ (sin batir el objetivo; recompensa por confirmar).",
+    "estado": "probado",
     "grupo": "Kelly County · Ambrosía",
     "busca": "drones dron top fun Puerto deportivo Captain O'Malley Ambrosía Kelly County"
    },

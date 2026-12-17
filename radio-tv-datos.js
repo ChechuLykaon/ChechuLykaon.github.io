@@ -10,7 +10,7 @@ window.RADIO_TV = {
    "programas": [
     {
      "titulo": "Weazel News",
-     "descripcion": "Informativo de sucesos y noticias extravagantes, con referencias a Jason y Lucia.",
+     "descripcion": "Informativo de sucesos y noticias extravagantes, con referencias a Jason y Lucia. ✅ Visto en mi partida en directo.",
      "imagen": "media/radio-tv-weazel-news.jpg",
      "alt": "Plató del informativo Weazel News en GTA VI"
     },

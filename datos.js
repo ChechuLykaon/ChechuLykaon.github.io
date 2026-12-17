@@ -282,7 +282,7 @@ window.DESCUBRIMIENTOS = [
   "subcategoria": "Armas escondidas",
   "estado": "conseguido",
   "titulo": "🚀 Lanzacohetes junto a un contenedor",
-  "donde": "Caja junto a un contenedor, zona por ubicar.",
+  "donde": "Caja junto a un contenedor en un solar industrial a las afueras de Port Gellhorn / Isla Draper (zona vista en directo; punto exacto por ubicar). Al recogerlo, el HUD marcó Armas 16/53.",
   "recompensa": "Lanzacohetes + barrita Meteorite",
   "como": "Abre la caja junto al contenedor y recógelo.",
   "verificado": "16/12/2026"
@@ -296,7 +296,7 @@ window.DESCUBRIMIENTOS = [
   "subcategoria": "Cajas fuertes",
   "estado": "conseguido",
   "titulo": "🔐 Caja fuerte de la oficina del puerto",
-  "donde": "Oficina del almacén del puerto; ruta: escalera, tejado y trampilla.",
+  "donde": "Oficina del almacén del puerto de Port Gellhorn / Isla Draper; ruta: escalera, tejado y trampilla. Se abrió sin código, con prompt.",
   "recompensa": "+537 $",
   "como": "Entra por la trampilla del tejado y abre la caja fuerte.",
   "verificado": "16/12/2026"
@@ -327,7 +327,7 @@ window.DESCUBRIMIENTOS = [
   "subcategoria": "Encargos",
   "estado": "conseguido",
   "titulo": "🚙 Karin Futo para Moses",
-  "donde": "Almacén del puerto.",
+  "donde": "Almacén del puerto de Port Gellhorn / Isla Draper, el mismo de la caja de los 537 $.",
   "recompensa": "1.500 $ al entregarlo a Moses, con alarma y sin localizador",
   "como": "Roba el Futo del almacén y entrégalo a Moses.",
   "verificado": "16/12/2026"
@@ -858,11 +858,10 @@ window.DESCUBRIMIENTOS = [
   "zona": "Leonida Keys (Cayo Lento)",
   "x": 58,
   "y": 85,
-  "donde": "Escondite en la costa de Cayo Lento, verificado en el aviso del mapa.",
+  "donde": "Escondite en la costa de Cayo Lento, verificado en el aviso del mapa en directo.",
   "recompensa": "Brian paga por narcóticos, joyas y billetes marcados; el pago concreto está por probar.",
   "como": "Deja los bienes en el escondite para venderlos a Brian en vez de llevarlos encima.",
-  "verificado": "17/12/2026",
-  "zonaPorProbar": true
+  "verificado": "17/12/2026"
 }
 ,
 {
@@ -987,11 +986,10 @@ window.DESCUBRIMIENTOS = [
   "zona": "Port Gellhorn",
   "x": 28,
   "y": 37,
-  "donde": "Taller de Moses en Port Gellhorn, verificado en el aviso del mapa.",
+  "donde": "Taller de Moses en Port Gellhorn, verificado en el mapa en directo.",
   "recompensa": "Moses compra vehículos sin localizador discretos y paga por ellos; también repara, pinta y los registra como personales.",
   "como": "Lleva vehículos robados sin localizador a su taller para venderlos; revisa el menú ATRACOS «Roba vehículos para Moses».",
-  "verificado": "17/12/2026",
-  "zonaPorProbar": true
+  "verificado": "17/12/2026"
 }
 ,
 {
@@ -1284,16 +1282,16 @@ window.VERIFICADOR = [
   {id:"kenton-ocio", nombre:"Nuestra Señora del Ocio", total:null},
   {id:"kenton-etica", nombre:"Nuestra Señora de la Ética Laxa", total:null},
   {id:"kenton-noche", nombre:"Nuestra Señora de la Noche", total:null, jesus:"santo de marfil 3/7 recogido ✅"},
-  {id:"kenton-cinco-torres", nombre:"Urca de Cinco Torres", total:null},
-  {id:"kenton-lujuriosa", nombre:"Nuestra Señora Lujuriosa", total:null},
-  {id:"kenton-santa-sierra", nombre:"Urca de Santa Sierra", total:null},
+  {id:"kenton-cinco-torres", nombre:"Urca de Cinco Torres", total:null, jesus:"1/6 recogido y entregado a Kenton ✅"},
+  {id:"kenton-lujuriosa", nombre:"Nuestra Señora Lujuriosa", total:null, jesus:"6 objetos recogidos ✅"},
+  {id:"kenton-santa-sierra", nombre:"Urca de Santa Sierra", total:null, jesus:"colección completada ✅"},
   {id:"kenton-belpoint", nombre:"Estrecho de Belpoint", total:null}]},
  {id:"exploracion", icono:"🧭", titulo:"Exploración y mundo abierto", totalJuego:218, requisito:"Ver cada ítem", nota:"Disparar, bucear, leer y meditar por todo Leonida.", items:[
   {id:"exp-flamencos", nombre:"Flamencos de pico blanco y negro", total:125, nota:"100 %: 100. Dispárales y sueltan paquete vendible.", jesus:"flamencos de la casa de Halloween vistos ✅"},
   {id:"exp-submarinos", nombre:"Descubrimientos submarinos", total:33, nota:"100 %: los 33."},
   {id:"exp-lecturas", nombre:"Revistas, libros y cómics", total:27, nota:"Con intercambios, 100 %: 30 entre ambos."},
   {id:"exp-intercambios", nombre:"Intercambios de libros", total:7},
-  {id:"exp-meditaciones", nombre:"Puntos de meditación", total:18, nota:"En 10 zonas; 100 %: 15. Meditar sube la concentración."},
+  {id:"exp-meditaciones", nombre:"Puntos de meditación", total:18, nota:"En 10 zonas; 100 %: 15. Meditar sube la concentración.", jesus:"2 puntos meditados en directo (muelle de pantano y ruinas del molino) ✅"},
   {id:"exp-botellas", nombre:"Mensajes en botella", total:6, nota:"En playas y costas. Opcional."},
   {id:"exp-playlists", nombre:"Listas de reproducción únicas (ubicaciones)", total:7, nota:"7 pósteres en 2 listas (The Sniper of La Perle y The Vault Radio); escanearlos con WAiNK. Opcional, por probar."}]},
  {id:"estilos", icono:"💎", titulo:"Estilos y cosméticos", totalJuego:79, requisito:"100 %: 70 combinados", nota:"Revistas y relojes repartidos por el mapa desbloquean estilos.", items:[
@@ -1316,7 +1314,7 @@ window.VERIFICADOR = [
   {id:"fauna-perros-gatos", nombre:"Perros y gatos", total:34, jesus:"20/34 en mi partida ✅"},
   {id:"fauna-especies", nombre:"Especies por observar", total:255}]},
  {id:"compendio-armas", icono:"🔫", titulo:"Compendio · Armas y equipo", totalJuego:208, requisito:"Opcional", nota:"Armas y variantes más equipamiento táctico.", items:[
-  {id:"arm-fuego", nombre:"Armas de fuego", total:53, jesus:"armería Zenon's y lanzacohetes vistos ✅"},
+  {id:"arm-fuego", nombre:"Armas de fuego", total:53, jesus:"16/53 en mi partida ✅"},
   {id:"arm-cuerpo", nombre:"Cuerpo a cuerpo", total:9},
   {id:"arm-explosivos", nombre:"Explosivos", total:4},
   {id:"arm-variantes", nombre:"Variantes únicas", total:130},
@@ -1326,7 +1324,7 @@ window.VERIFICADOR = [
   {id:"caja-puerto", nombre:"Caja fuerte oficina del puerto", total:null, jesus:"probada: +537 $ ✅"}]},
  {id:"tiendas-actividades", icono:"🏪", titulo:"Tiendas, actividades y secretos", totalJuego:null, requisito:"—", nota:"Lo que voy probando en directo, sin mezclar con coleccionables.", items:[
   {id:"tia-tiendas", nombre:"Tiendas y servicios visitados", total:null, jesus:"ropa Little Cuba, empeños Avery, Xero, Chuck's Tackle ✅"},
-  {id:"tia-actividades", nombre:"Actividades y negocios", total:null, jesus:"gimnasio DYNAMO, Killtelligence ✅"},
+  {id:"tia-actividades", nombre:"Actividades y negocios", total:null, jesus:"gimnasio DYNAMO, Killtelligence, drones Top Fun, Dino Golf y meditación en la noria ✅"},
   {id:"tia-secretos", nombre:"Secretos y guiños", total:null, jesus:"carteles Spire Theatre ✅"},
   {id:"tia-botin", nombre:"Botín escondido", total:null, jesus:"cartera 185 $ en tejado ✅"}]},
  {id:"desafios", icono:"🏅", titulo:"Desafíos", totalJuego:80, requisito:"100 %: 70 de 80", nota:"8 familias de 10 desafíos; completar familias desbloquea vehículos. Por probar (corroborado en guía externa).", items:[
