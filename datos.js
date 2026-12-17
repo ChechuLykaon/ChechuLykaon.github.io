@@ -18,10 +18,10 @@ window.DESCUBRIMIENTOS = [
   "subcategoria": "Cajas fuertes",
   "estado": "conseguido",
     titulo: "🔐 Caja fuerte con carta coleccionable",
-    zona: "Watson Bay, Royal Bay Marina (según guías)",
+    zona: "Watson Bay, Royal Bay Marina",
     x: 42,
     y: 70,
-    zonaFuente: true,
+    zonaPorProbar: true,
     donde: "En una estantería de una oficina, casi sin verse. Las guías la sitúan en Royal Bay Marina, Watson Bay, planta alta del almacén: zona por probar en mi partida hasta confirmarla en directo.",
     codigo: "0135",
     recompensa: "Dinero y la carta coleccionable de Leroy Rook 🃏",
@@ -788,7 +788,7 @@ window.DESCUBRIMIENTOS = [
   "recompensa": "Sin recompensa visible; el efecto de meditar está por probar.",
   "como": "Siéntate en el muelle para meditar y usa los prismáticos para identificar las aves del pantano.",
   "verificado": "17/12/2026",
-  "zonaFuente": true
+  "zonaPorProbar": true
 }
 ,
 {
@@ -800,14 +800,14 @@ window.DESCUBRIMIENTOS = [
   "subcategoria": "Asaltos",
   "estado": "conseguido",
   "titulo": "🏭 Complejo FarmFix",
-  "zona": "Norte de Belville, Leonard County (según guías)",
+  "zona": "Norte de Belville, Leonard County",
   "x": 45,
   "y": 28,
   "donde": "Recinto industrial FarmFix con nave y laboratorio de depósitos. Zona exacta por ubicar: no invento pin hasta confirmarla.",
   "recompensa": "Bolsa de botín cargada a la pickup e importe por probar; en la oficina hay una caja de armas grande cuya apertura queda por probar.",
   "como": "Entra al recinto, limpia la nave a tiros y registra la oficina interior: allí espera la caja de armas negra.",
   "verificado": "17/12/2026",
-  "zonaFuente": true
+  "zonaPorProbar": true
 }
 ,
 {
@@ -862,7 +862,7 @@ window.DESCUBRIMIENTOS = [
   "recompensa": "Brian paga por narcóticos, joyas y billetes marcados; el pago concreto está por probar.",
   "como": "Deja los bienes en el escondite para venderlos a Brian en vez de llevarlos encima.",
   "verificado": "17/12/2026",
-  "zonaFuente": true
+  "zonaPorProbar": true
 }
 ,
 {
@@ -892,14 +892,14 @@ window.DESCUBRIMIENTOS = [
   "subcategoria": "Tesoros submarinos",
   "estado": "conseguido",
   "titulo": "⚓ Urca de Santa Sierra completada",
-  "zona": "Al este de Key Lento, mar adentro (según guías)",
+  "zona": "Al este de Key Lento, mar adentro",
   "x": 63,
   "y": 85,
   "donde": "Pecio de la Urca de Santa Sierra en los cayos, buceado con equipo. Pin exacto por ubicar.",
   "recompensa": "Colección completada: palanca de plata, collar de latón y reloj de bolsillo adornado vistos en el HUD. Entrega/pago por probar.",
   "como": "Bucea el pecio y recoge todos los objetos de la colección hasta que salga «Completado».",
   "verificado": "17/12/2026",
-  "zonaFuente": true
+  "zonaPorProbar": true
 }
 ,
 {
@@ -911,14 +911,14 @@ window.DESCUBRIMIENTOS = [
   "subcategoria": "Tesoros submarinos",
   "estado": "conseguido",
   "titulo": "⚓ Urca de Cinco Torres",
-  "zona": "Sureste de Key Lento (según guías)",
+  "zona": "Sureste de Key Lento",
   "x": 60,
   "y": 88,
   "donde": "Pecio de la Urca de Cinco Torres en los cayos. Pin exacto por ubicar; colección 1/6 en mi partida.",
   "recompensa": "Máscara ceremonial antigua (máscara funeraria de oro) registrada y entregada a Kenton.",
   "como": "Recoge los objetos del pecio buceando y entrégalos a Kenton para completar la colección.",
   "verificado": "17/12/2026",
-  "zonaFuente": true
+  "zonaPorProbar": true
 }
 ,
 {
@@ -991,7 +991,7 @@ window.DESCUBRIMIENTOS = [
   "recompensa": "Moses compra vehículos sin localizador discretos y paga por ellos; también repara, pinta y los registra como personales.",
   "como": "Lleva vehículos robados sin localizador a su taller para venderlos; revisa el menú ATRACOS «Roba vehículos para Moses».",
   "verificado": "17/12/2026",
-  "zonaFuente": true
+  "zonaPorProbar": true
 }
 ,
 {
@@ -1028,7 +1028,7 @@ window.DESCUBRIMIENTOS = [
   "recompensa": "«Objetos de valor únicos ???» según el aviso; banda disuelta temporalmente y tráfico de pastillas de Kolt & Associates. Todo por probar en visita.",
   "como": "Ve a la bolera abandonada y explórala en busca de esos objetos de valor únicos.",
   "verificado": "17/12/2026",
-  "zonaFuente": true
+  "zonaPorProbar": true
 }
 ,
 {
@@ -1354,54 +1354,50 @@ window.VERIFICADOR = [
 ];
 
 /* ===== Taxonomía del mapa (listado de Jesus, 17/12/2026) =====
-   Grupos 1-5 con subcategorías. Totales contrastados en guías de la
-   comunidad (gta6map.io) y marcados 🧪 por probar hasta verificarlos en
-   la partida de Jesus; no se copiaron datos masivos, textos ni imágenes.
-   Corrección de slugs: payday-loan = préstamos rápidos (7) y
-   gang-operation = operaciones ilegales (40); las casas de empeño y
-   joyerías atracables van dentro de robos relámpago. */
+   Grupos 1-5 con subcategorías. Totales marcados 🧪 por probar
+   hasta verificarlos en la partida de Jesus. */
 window.TAXONOMIA = [
  {id:"robos", numero:"1", icono:"💰", titulo:"Robos", subs:[
-  {id:"robos-relampago", icono:"💎", titulo:"Robos relámpago (tiendas, empeños y joyerías)", totalJuego:35, ref:"https://gta6map.io/es/location/smash-n-grab"},
-  {id:"prestamos-rapidos", icono:"💸", titulo:"Préstamos rápidos", totalJuego:7, ref:"https://gta6map.io/es/location/payday-loan"},
-  {id:"bancos", icono:"🏦", titulo:"Bancos", totalJuego:22, ref:"https://gta6map.io/es/location/bank"},
-  {id:"cajas-fuertes", icono:"🔐", titulo:"Cajas fuertes", totalJuego:160, ref:"https://gta6map.io/es/location/safe"},
-  {id:"operaciones-ilegales", icono:"🕶️", titulo:"Operaciones ilegales", totalJuego:40, ref:"https://gta6map.io/es/location/gang-operation"},
-  {id:"laboratorios", icono:"🧪", titulo:"Laboratorios", totalJuego:20, ref:"https://gta6map.io/es/location/kitty-litter-lab"},
-  {id:"peristas", icono:"📦", titulo:"Peristas", totalJuego:14, ref:"https://gta6map.io/es/location/fence"}]},
+  {id:"robos-relampago", icono:"💎", titulo:"Robos relámpago (tiendas, empeños y joyerías)", totalJuego:35},
+  {id:"prestamos-rapidos", icono:"💸", titulo:"Préstamos rápidos", totalJuego:7},
+  {id:"bancos", icono:"🏦", titulo:"Bancos", totalJuego:22},
+  {id:"cajas-fuertes", icono:"🔐", titulo:"Cajas fuertes", totalJuego:160},
+  {id:"operaciones-ilegales", icono:"🕶️", titulo:"Operaciones ilegales", totalJuego:40},
+  {id:"laboratorios", icono:"🧪", titulo:"Laboratorios", totalJuego:20},
+  {id:"peristas", icono:"📦", titulo:"Peristas", totalJuego:14}]},
  {id:"coleccionables", numero:"2", icono:"🃏", titulo:"Coleccionables", subs:[
-  {id:"intercambio-libros", icono:"📚", titulo:"Intercambio de libros", totalJuego:7, ref:"https://gta6map.io/es/location/book-swap"},
-  {id:"cartas", icono:"🃏", titulo:"Cartas coleccionables", totalJuego:480, ref:"https://gta6map.io/es/location/collectible-card"},
-  {id:"waink", icono:"📱", titulo:"Escaneos WAiNK", totalJuego:108, ref:"https://gta6map.io/es/location/waink"},
-  {id:"revistas", icono:"📰", titulo:"Revistas, libros y cómics", totalJuego:27, ref:"https://gta6map.io/es/location/magazine"},
-  {id:"murales", icono:"🎨", titulo:"Murales", totalJuego:5, ref:"https://gta6map.io/es/location/mural"},
-  {id:"meteoritos", icono:"☄️", titulo:"Meteoritos", totalJuego:302, ref:"https://gta6map.io/es/location/meteorite"},
-  {id:"ahol", icono:"🖌️", titulo:"Arte urbano AHOL", totalJuego:112, ref:"https://gta6map.io/es/location/ahol-street-art"},
-  {id:"kenton", icono:"🤿", titulo:"Tesoros de Kenton", totalJuego:41, ref:"https://gta6map.io/es/location/kenton-treasure"},
-  {id:"flamencos", icono:"🦩", titulo:"Flamencos fariña", totalJuego:125, ref:"https://gta6map.io/es/location/cocaine-flamingo"},
-  {id:"doblones", icono:"🪙", titulo:"Doblones de oro", totalJuego:103, ref:"https://gta6map.io/es/location/gold-doubloon"},
-  {id:"cajas-amarillas", icono:"🟨", titulo:"Cajas amarillas", totalJuego:414, ref:"https://gta6map.io/es/location/yellow-loot-box"},
-  {id:"scoop", icono:"🗑️", titulo:"Contenedores Scoop", totalJuego:243, ref:"https://gta6map.io/es/location/scoop-container"},
-  {id:"relojes", icono:"⌚", titulo:"Relojes de lujo", totalJuego:35, ref:"https://gta6map.io/es/location/luxury-watch"},
-  {id:"submarinos", icono:"🌊", titulo:"Descubrimientos submarinos", totalJuego:33, ref:"https://gta6map.io/es/location/underwater-discovery"}]},
+  {id:"intercambio-libros", icono:"📚", titulo:"Intercambio de libros", totalJuego:7},
+  {id:"cartas", icono:"🃏", titulo:"Cartas coleccionables", totalJuego:480},
+  {id:"waink", icono:"📱", titulo:"Escaneos WAiNK", totalJuego:108},
+  {id:"revistas", icono:"📰", titulo:"Revistas, libros y cómics", totalJuego:27},
+  {id:"murales", icono:"🎨", titulo:"Murales", totalJuego:5},
+  {id:"meteoritos", icono:"☄️", titulo:"Meteoritos", totalJuego:302},
+  {id:"ahol", icono:"🖌️", titulo:"Arte urbano AHOL", totalJuego:112},
+  {id:"kenton", icono:"🤿", titulo:"Tesoros de Kenton", totalJuego:41},
+  {id:"flamencos", icono:"🦩", titulo:"Flamencos fariña", totalJuego:125},
+  {id:"doblones", icono:"🪙", titulo:"Doblones de oro", totalJuego:103},
+  {id:"cajas-amarillas", icono:"🟨", titulo:"Cajas amarillas", totalJuego:414},
+  {id:"scoop", icono:"🗑️", titulo:"Contenedores Scoop", totalJuego:243},
+  {id:"relojes", icono:"⌚", titulo:"Relojes de lujo", totalJuego:35},
+  {id:"submarinos", icono:"🌊", titulo:"Descubrimientos submarinos", totalJuego:33}]},
  {id:"propiedades", numero:"3", icono:"🏠", titulo:"Propiedades", subs:[
-  {id:"garajes", icono:"🚪", titulo:"Garajes", totalJuego:21, ref:"https://gta6map.io/es/location/garage"},
-  {id:"pisos-francos", icono:"🛏️", titulo:"Pisos francos", totalJuego:5, ref:"https://gta6map.io/es/location/safehouse"}]},
+  {id:"garajes", icono:"🚪", titulo:"Garajes", totalJuego:21},
+  {id:"pisos-francos", icono:"🛏️", titulo:"Pisos francos", totalJuego:5}]},
  {id:"vehiculos", numero:"4", icono:"🚗", titulo:"Vehículos", subs:[
-  {id:"veh-destacados", icono:"⭐", titulo:"Vehículos destacados", totalJuego:267, ref:"https://gta6map.io/es/location/standout-vehicle"},
-  {id:"veh-moses", icono:"🔧", titulo:"Vehículos para Moses", totalJuego:7, ref:"https://gta6map.io/es/location/vehicle-for-moses"},
-  {id:"veh-wyman", icono:"🚙", titulo:"Vehículos para Wyman", totalJuego:15, ref:"https://gta6map.io/es/location/wyman-car"},
-  {id:"veh-randy", icono:"📋", titulo:"Vehículos para Randy", totalJuego:10, ref:"https://gta6map.io/es/location/randy-wish-list"},
-  {id:"veh-talleres-mod", icono:"🔧", titulo:"Talleres de modificación", totalJuego:14, ref:"https://gta6map.io/es/location/vehicle-mod-shop"},
-  {id:"veh-pay-n-spray", icono:"🎨", titulo:"Pay 'n' Spray", totalJuego:19, ref:"https://gta6map.io/es/location/pay-n-spray"},
+  {id:"veh-destacados", icono:"⭐", titulo:"Vehículos destacados", totalJuego:267},
+  {id:"veh-moses", icono:"🔧", titulo:"Vehículos para Moses", totalJuego:7},
+  {id:"veh-wyman", icono:"🚙", titulo:"Vehículos para Wyman", totalJuego:15},
+  {id:"veh-randy", icono:"📋", titulo:"Vehículos para Randy", totalJuego:10},
+  {id:"veh-talleres-mod", icono:"🔧", titulo:"Talleres de modificación", totalJuego:14},
+  {id:"veh-pay-n-spray", icono:"🎨", titulo:"Pay 'n' Spray", totalJuego:19},
   {id:"veh-compendio", icono:"🚐", titulo:"Mi compendio por clases", totalJuego:558}]},
  {id:"otros", numero:"5", icono:"👀", titulo:"Otros puntos de interés", subs:[
-  {id:"landmark", icono:"🏟️", titulo:"Lugares emblemáticos", totalJuego:null, ref:"https://gta6map.io/es/location/landmark"},
-  {id:"armas-unicas", icono:"🔫", titulo:"Armas únicas", totalJuego:115, ref:"https://gta6map.io/es/weapon"},
-  {id:"animales", icono:"🦩", titulo:"Animales", totalJuego:255, ref:"https://gta6map.io/es/animal"},
-  {id:"easter-eggs", icono:"🥚", titulo:"Easter eggs", totalJuego:82, ref:"https://gta6map.io/es/location/easter-egg"},
-  {id:"eventos-random", icono:"🎲", titulo:"Eventos random", totalJuego:143, ref:"https://gta6map.io/es/location/random-event"},
-  {id:"playlists-unicas", icono:"🎧", titulo:"Playlists únicas", totalJuego:7, ref:"https://gta6map.io/es/location/playlist"},
+  {id:"landmark", icono:"🏟️", titulo:"Lugares emblemáticos", totalJuego:null},
+  {id:"armas-unicas", icono:"🔫", titulo:"Armas únicas", totalJuego:115},
+  {id:"animales", icono:"🦩", titulo:"Animales", totalJuego:255},
+  {id:"easter-eggs", icono:"🥚", titulo:"Easter eggs", totalJuego:82},
+  {id:"eventos-random", icono:"🎲", titulo:"Eventos random", totalJuego:143},
+  {id:"playlists-unicas", icono:"🎧", titulo:"Playlists únicas", totalJuego:7},
   {id:"tiendas-servicios", icono:"🏪", titulo:"Tiendas y servicios", totalJuego:null},
   {id:"actividades", icono:"🏋️", titulo:"Actividades y negocios", totalJuego:null},
   {id:"botin", icono:"💵", titulo:"Botín escondido", totalJuego:null},
@@ -1474,7 +1470,7 @@ window.DESCUBRIMIENTOS.forEach(function(d){
   function nuevo(id,nombre,total,nota,jesus){
     var it={id:id,nombre:nombre,total:total}; if(nota)it.nota=nota; if(jesus)it.jesus=jesus; return it;
   }
-  var porProbar="Total contrastado en guías de la comunidad, 🧪 por probar en mi partida.";
+  var porProbar="🧪 Por probar en mi partida.";
   window.VERIFICADOR = [
    cat("robos","robos-relampago","💎","1.1 Robos relámpago",35,"100 %: casi todos",porProbar+" Empeños desde el cap. 2 y joyerías desde el cap. 3; cuenta al vaciar también la caja de la trastienda.",
      [nuevo("rob-relampago","Locales completados (empeños y joyerías)",35,null,"Empeños Avery visitado y atraco a joyería probados ✅")]),

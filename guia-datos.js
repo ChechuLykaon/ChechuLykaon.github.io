@@ -68,7 +68,7 @@ window.GUIA = [
 {
   id: "dinero", icono: "💰", titulo: "Dinero: cómo forrarse en Leonida",
   spoiler: false,
-  intro: "Métodos ordenados de menor a mayor botín, con lo que se gana y si se pueden repetir. Cifras de guías de la comunidad, por confirmar en mi partida.",
+  intro: "Métodos ordenados de menor a mayor botín, con lo que se gana y si se pueden repetir. Cifras por confirmar en mi partida.",
   items: [
     {t:"Coches para Moses · 4.000 $+ por coche", d:"Desde el capítulo 2, entrega coches robados intactos en su granja. El mejor dinero temprano; con clonador de llaves, aún más rápido.", estado:"por-probar"},
     {t:"Tiendas y trastiendas · 6.000-15.000 $", d:"Registradora y caja de la trastienda. En modo libre el código de la caja es aleatorio: la pista está en una nota del local o te la da el personal.", estado:"por-probar"},
@@ -102,7 +102,7 @@ window.GUIA = [
 {
   id: "radios", icono: "📻", titulo: "Radios de Leonida: emisoras y locutores",
   spoiler: false,
-  intro: "21 emisoras de música con 742 canciones según la fuente, 2 de tertulia, listas que se desbloquean escaneando carteles y una emisora que solo suena en un lugar. Datos de gta6map.io/es/radio, reescritos aquí y marcados por probar hasta escucharlos en mi partida; no copio su lista completa de canciones.",
+  intro: "21 emisoras de música con 742 canciones, 2 de tertulia, listas que se desbloquean escaneando carteles y una emisora que solo suena en un lugar. Marcado por probar hasta escucharlo en mi partida.",
   items: [
     {t:"Cómo sintonizar la radio", d:"En un vehículo, mantén pulsado el botón del menú del vehículo en la cruceta y elige emisora con el joystick derecho. A pie hacen falta auriculares de tienda de electrónica: te los pones desde el arsenal y eliges en el menú del jugador.", estado:"por-probar"},
     {t:"Ojo si emites en directo", d:"En ajustes hay una opción para silenciar la música con licencia y mantener el resto del audio: útil para directos sin reclamaciones.", estado:"por-probar"},
@@ -110,7 +110,7 @@ window.GUIA = [
     {t:"Back Country Radio · Country · 24 canciones", d:"Locutores: MW (Morgan Wallen), Delta Dawne (Lana Del Rey) y Mud Dog Mike (Jeremy Dufrene).", estado:"por-probar"},
     {t:"Circoloco Records Radio · Dance · 27 canciones", d:"Locutores: DJ Seth (Seth Troxler) y DJ Antonio (Antonio Carbonaro).", estado:"por-probar"},
     {t:"Cocoteo FM · Reguetón y latina · 30 canciones", d:"Locutores: El Martillo (Bad Bunny) y La Gata (RaiNao).", estado:"por-probar"},
-    {t:"Dirty South Classics · Hip-hop · 39 canciones", d:"Locutores: Trina y Trick Daddy, con espacio junto a Gucci Mane según la fuente.", estado:"por-probar"},
+    {t:"Dirty South Classics · Hip-hop · 39 canciones", d:"Locutores: Trina y Trick Daddy, con espacio junto a Gucci Mane.", estado:"por-probar"},
     {t:"Emotion 98.3 · Pop · 35 canciones", d:"Locutor: Doug Van Dyke (Doug Stanhope). Baladas y pop ochentero de carretera.", estado:"por-probar"},
     {t:"Flash FM · Pop · 80 canciones", d:"Locutores: Robyn y Alex Consani. Es la emisora con más canciones de la parrilla.", estado:"por-probar"},
     {t:"Gloriana Blues Radio · Blues · 23 canciones", d:"Locutores: DJ Buddy (Buddy Guy) y DJ Keith (Keith Richards).", estado:"por-probar"},
@@ -127,7 +127,7 @@ window.GUIA = [
     {t:"VCRR · Hip-hop · 25 canciones", d:"Locutores: DJ JT (JT) y DJ Stevie (DJ Stevie J). Aparte constan mezclas con temas propios: Bodega the DJ (45) y DJ Stevie J (24).", estado:"por-probar"},
     {t:"Vice City FM · Pop · 71 canciones", d:"Locutores: DJ Al («Weird Al» Yankovic) y Madame Brigitte (Brigitte Nielsen). Segunda en número de temas.", estado:"por-probar"},
     {t:"Worldwide FM · House, jazz y worldbeat · 41 canciones", d:"Locutor: Gilles Peterson.", estado:"por-probar"},
-    {t:"Listas desbloqueables escaneando carteles", d:"Parte de la música hay que encontrarla: escanea carteles y folletos de una lista y se añade a tu radio; son las «Listas de reproducción únicas». The Sniper of La Perle trae 22 temas con Kodak Black de locutor; la de grime del Reino Unido aún no tiene canciones según la fuente.", estado:"por-probar"},
+    {t:"Listas desbloqueables escaneando carteles", d:"Parte de la música hay que encontrarla: escanea carteles y folletos de una lista y se añade a tu radio; son las «Listas de reproducción únicas». The Sniper of La Perle trae 22 temas con Kodak Black de locutor; la de grime del Reino Unido aún no tiene canciones.", estado:"por-probar"},
     {t:"Radio del Club del barro Thrillbilly · Rock y metal", d:"Emisora de lugar: solo suena en los alrededores del Club del barro Thrillbilly y aún no tiene lista de canciones publicada.", estado:"por-probar"},
     {t:"The Wipe · Tertulia", d:"Programas: Ask Dr. Nita, con Dr. Nita (Anitta); El Otro Lado, con Enrique «El Enigma» Romero (John Leguizamo); y She Got Assets, con Tish (Janelle James).", estado:"por-probar"},
     {t:"NSLV · Tertulia", d:"Programas: The Richard Bastion Show, con Richard Bastion (Jason Sudeikis), y Hit the Bricks, con Dominic «The Brick» Brizzolato (Stavros Emmanuel Halkias).", estado:"por-probar"},
@@ -137,7 +137,7 @@ window.GUIA = [
 {
   id: "codigos", icono: "🔑", titulo: "Códigos de cajas fuertes por regiones",
   spoiler: false,
-  intro: "Combinaciones que circulan en guías de la comunidad, reescritas aquí. Regla general: misiones y operaciones mantienen código fijo entre partidas (teclea todos los dígitos, ceros iniciales incluidos); bancos, joyerías y tiendas en modo libre generan código aleatorio por atraco, que sale de una nota del local o del personal. Salvo el 0135, todo está por probar en mi partida.",
+  intro: "Combinaciones por probar en mi partida. Regla general: misiones y operaciones mantienen código fijo entre partidas (teclea todos los dígitos, ceros iniciales incluidos); bancos, joyerías y tiendas en modo libre generan código aleatorio por atraco, que sale de una nota del local o del personal. Salvo el 0135, todo está por probar en mi partida.",
   items: [
     {t:"✅ Royal Bay Marina, Watson Bay · 0135", d:"Probado en mi partida: dentro había dinero y la carta coleccionable de Leroy Rook. La pista serían los últimos 4 dígitos del teléfono del cartel de la marina; ubicación exacta por confirmar en directo.", estado:"probado"},
     {t:"Vice City · Little Cuba", d:"Casa Guardia 1965 · Saber Shipping Yard 8046. Las pistas están en mapas de oficinas de Saber Shipping.", estado:"por-probar"},
@@ -151,9 +151,9 @@ window.GUIA = [
     {t:"Keys y norte de Mariana", d:"BURG Outpost submarina 80085 bajo boya amarilla · pecio 4242 y yate volcado 731997 en Belpoint · base IAA escotilla 085355.", estado:"por-probar"},
     {t:"Extrarradio, Leonard y Lummox", d:"Nova Auto Junkyard 7777 · hangar de Pete 3718 · Farm Fix 2121 · Biker Hideout 1982 · lavandería abandonada 62412 · Mount Hailes 1818 · Big Day Motel hab. 115 puerta 4242 · búnker del Presidente 2975 (puerta 010317) · Firewatch 69185 · sala ritual Evergreen 7304.", estado:"por-probar"},
     {t:"Garajes especiales de Lummox", d:"Grayson 2727 · Moreau 6156 · búnker Frampton 3612 · Red Apple 360782 · Frogswater 120113.", estado:"por-probar"},
-    {t:"Key Lento · Moonstone y Brian", d:"Trastienda de Moonstone Boutique 0420 · trastero de Brian 7700. Dato de guía (Vandal vía SomosXbox), por probar en directo.", estado:"por-probar"},
-    {t:"Cómo sacar un código aleatorio", d:"Busca la nota en la oficina, registra a un guardia caído o apunta a un empleado hasta que salga la opción de pedirle el código. El modo enfoque (los dos sticks) resalta las pistas cercanas y el juego recuerda la combinación descubierta en el panel. Fuente: Vandal, por probar.", estado:"por-probar"},
-    {t:"Sin código: explosivos y cajas pequeñas", d:"Las bombas lapa abren cajas sin combinación desde el Cap. 3, pero destruyen parte del botín y activan búsqueda policial. Hay más de 300 cajas en Leonida según Vandal; las pequeñas se fuerzan sin código y guardan poco. Por probar.", estado:"por-probar"}
+    {t:"Key Lento · Moonstone y Brian", d:"Trastienda de Moonstone Boutique 0420 · trastero de Brian 7700. Por probar en directo.", estado:"por-probar"},
+    {t:"Cómo sacar un código aleatorio", d:"Busca la nota en la oficina, registra a un guardia caído o apunta a un empleado hasta que salga la opción de pedirle el código. El modo enfoque (los dos sticks) resalta las pistas cercanas y el juego recuerda la combinación descubierta en el panel. Por probar.", estado:"por-probar"},
+    {t:"Sin código: explosivos y cajas pequeñas", d:"Las bombas lapa abren cajas sin combinación desde el Cap. 3, pero destruyen parte del botín y activan búsqueda policial. Hay más de 300 cajas en Leonida; las pequeñas se fuerzan sin código y guardan poco. Por probar.", estado:"por-probar"}
   ]
 },
 {

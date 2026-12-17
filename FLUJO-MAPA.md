@@ -11,7 +11,7 @@ ese fichero: añadir un descubrimiento = añadir una entrada, sin reescribir HTM
 3. **Verificación en frames**: zona, código/pasos y recompensa deben constar en
    el material propio. Lo que no conste va «por probar» y no se afirma; si la
    zona no consta, `zona: null, x: null, y: null` y sale en «por ubicar» sin
-   inventar posición. Nada de datos de Neonida City ni de terceros: si un
+   inventar posición. Nada de datos de terceros: si un
    descubrimiento viene de la comunidad, se prueba en la partida y se acredita.
 4. **Pin + tarjeta**: entrada en `datos.js` con sección propia según apartados de escaneo del juego
    (`cajas-codigos`/`coleccionables`/`vehiculos` por clase/`armas`/`tiendas-servicios`/

@@ -194,7 +194,7 @@
   <section class="mapa-zona" id="mapa">
     <div class="mapa-cab">
       <h2>🗺️ Mapa interactivo de Leonida</h2>
-      <p>Pin rosa: probado en mi partida con zona verificada. Pin ámbar 🧪: localización contrastada en guías de la comunidad, aún por probar en mi partida. Arrastra para moverte, usa + / − o la rueda para acercar y toca un pin para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
+      <p>Pin rosa: probado en mi partida con zona verificada. Pin ámbar 🧪: localización aún por probar en mi partida. Arrastra para moverte, usa + / − o la rueda para acercar y toca un pin para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
     </div>
     <div class="mapa-viewport" id="viewport">
       <button class="menu-movil" id="menu-movil" type="button">☰ Categorías</button>
@@ -216,7 +216,7 @@
 <div class="contenido">
   <section class="bloque" id="verificador">
     <h2>✔️ Verificador por categorías</h2>
-    <p class="nota">Totales y requisitos del 100 % según las guías que manejo, reescritos con mis palabras y marcados 🧪 por probar hasta verificarlos en mi partida. <strong>Tu marca se guarda en tu navegador</strong> (nadie más la ve); mi progreso verificado va aparte, en verde ✅. Clasificación: 1 Robos · 2 Coleccionables · 3 Propiedades · 4 Vehículos · 5 Otros · 6 Progreso. Referencias externas: <a href="https://gta6map.io/es">gta6map.io</a>, <a href="https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/coleccionables">Vandal</a> y <a href="https://leonidaverse.com/es">Leonidaverse</a>.</p>
+    <p class="nota">Totales y requisitos del 100 % marcados 🧪 por probar hasta verificarlos en mi partida. <strong>Tu marca se guarda en tu navegador</strong> (nadie más la ve); mi progreso verificado va aparte, en verde ✅. Clasificación: 1 Robos · 2 Coleccionables · 3 Propiedades · 4 Vehículos · 5 Otros · 6 Progreso.</p>
     <div class="puerta" id="puerta-miembros">
       <h3>🔒 Verificador solo para miembros de La cueva de ChechuLykaon</h3>
       <p>El mapa y mi progreso se ven sin iniciar sesión, pero marcar lo encontrado es solo para miembros del Discord. Entra con tu cuenta de Discord y comprobamos tu membresía en La cueva al momento.</p>
@@ -461,7 +461,7 @@
   function fichaHTML(d,conCerrar){
     var h=(conCerrar?'<button class="cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">✕</button>':"")+
       (d.estado==="por-probar"?'<span class="badge">🧪 Por probar en mi partida</span>':'<span class="badge">Probado en mi partida ✅</span>')+
-      (d.zonaFuente?'<span class="badge">🧪 Zona según guías, por probar</span>':"")+
+      (d.zonaPorProbar?'<span class="badge">🧪 Zona por probar</span>':"")+
       (d.subcategoria?'<span class="badge">'+esc(d.subcategoria)+"</span>":"")+
       "<h3>"+esc(d.titulo)+"</h3>";
     if(d.imagen) h+='<img class="foto" src="'+esc(d.imagen)+'" alt="'+esc(d.titulo)+'" loading="lazy">';
@@ -493,7 +493,7 @@
     renderMenu(); renderPanelProgreso();
     var lista=visibles();
     $("pines").innerHTML=lista.filter(function(d){return d.x!=null&&d.y!=null;}).map(function(d){
-      return '<button type="button" class="pin'+(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaFuente?" por-probar":""))+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.sub]||"📍")+"</span></button>";
+      return '<button type="button" class="pin'+(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaPorProbar?" por-probar":""))+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.sub]||"📍")+"</span></button>";
     }).join("");
     var sinZona=lista.filter(function(d){return d.x==null||d.y==null;});
     $("por-ubicar").innerHTML=sinZona.length?sinZona.map(function(d){
