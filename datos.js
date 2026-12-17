@@ -1352,3 +1352,190 @@ window.VERIFICADOR = [
   {id:"mis-trucos-entorno", nombre:"Trucos de entorno (hora y clima)", total:3, nota:"Relojes coleccionables desbloquean adelantar/detener la hora."},
   {id:"mis-trucos-filtros", nombre:"Filtros de pantalla", total:16, nota:"Se desbloquean con coleccionables: cartas Flamingos, WAiNK, meditaciones, pesca…"}]}
 ];
+
+/* ===== Taxonomía del mapa (listado de Jesus, 17/12/2026) =====
+   Grupos 1-5 con subcategorías. Totales contrastados en guías de la
+   comunidad (gta6map.io) y marcados 🧪 por probar hasta verificarlos en
+   la partida de Jesus; no se copiaron datos masivos, textos ni imágenes.
+   Corrección de slugs: payday-loan = préstamos rápidos (7) y
+   gang-operation = operaciones ilegales (40); las casas de empeño y
+   joyerías atracables van dentro de robos relámpago. */
+window.TAXONOMIA = [
+ {id:"robos", numero:"1", icono:"💰", titulo:"Robos", subs:[
+  {id:"robos-relampago", icono:"💎", titulo:"Robos relámpago (tiendas, empeños y joyerías)", totalJuego:35, ref:"https://gta6map.io/es/location/smash-n-grab"},
+  {id:"prestamos-rapidos", icono:"💸", titulo:"Préstamos rápidos", totalJuego:7, ref:"https://gta6map.io/es/location/payday-loan"},
+  {id:"bancos", icono:"🏦", titulo:"Bancos", totalJuego:22, ref:"https://gta6map.io/es/location/bank"},
+  {id:"cajas-fuertes", icono:"🔐", titulo:"Cajas fuertes", totalJuego:160, ref:"https://gta6map.io/es/location/safe"},
+  {id:"operaciones-ilegales", icono:"🕶️", titulo:"Operaciones ilegales", totalJuego:40, ref:"https://gta6map.io/es/location/gang-operation"},
+  {id:"laboratorios", icono:"🧪", titulo:"Laboratorios", totalJuego:20, ref:"https://gta6map.io/es/location/kitty-litter-lab"},
+  {id:"peristas", icono:"📦", titulo:"Peristas", totalJuego:14, ref:"https://gta6map.io/es/location/fence"}]},
+ {id:"coleccionables", numero:"2", icono:"🃏", titulo:"Coleccionables", subs:[
+  {id:"intercambio-libros", icono:"📚", titulo:"Intercambio de libros", totalJuego:7, ref:"https://gta6map.io/es/location/book-swap"},
+  {id:"cartas", icono:"🃏", titulo:"Cartas coleccionables", totalJuego:480, ref:"https://gta6map.io/es/location/collectible-card"},
+  {id:"waink", icono:"📱", titulo:"Escaneos WAiNK", totalJuego:108, ref:"https://gta6map.io/es/location/waink"},
+  {id:"revistas", icono:"📰", titulo:"Revistas, libros y cómics", totalJuego:27, ref:"https://gta6map.io/es/location/magazine"},
+  {id:"murales", icono:"🎨", titulo:"Murales", totalJuego:5, ref:"https://gta6map.io/es/location/mural"},
+  {id:"meteoritos", icono:"☄️", titulo:"Meteoritos", totalJuego:302, ref:"https://gta6map.io/es/location/meteorite"},
+  {id:"ahol", icono:"🖌️", titulo:"Arte urbano AHOL", totalJuego:112, ref:"https://gta6map.io/es/location/ahol-street-art"},
+  {id:"kenton", icono:"🤿", titulo:"Tesoros de Kenton", totalJuego:41, ref:"https://gta6map.io/es/location/kenton-treasure"},
+  {id:"flamencos", icono:"🦩", titulo:"Flamencos fariña", totalJuego:125, ref:"https://gta6map.io/es/location/cocaine-flamingo"},
+  {id:"doblones", icono:"🪙", titulo:"Doblones de oro", totalJuego:103, ref:"https://gta6map.io/es/location/gold-doubloon"},
+  {id:"cajas-amarillas", icono:"🟨", titulo:"Cajas amarillas", totalJuego:414, ref:"https://gta6map.io/es/location/yellow-loot-box"},
+  {id:"scoop", icono:"🗑️", titulo:"Contenedores Scoop", totalJuego:243, ref:"https://gta6map.io/es/location/scoop-container"},
+  {id:"relojes", icono:"⌚", titulo:"Relojes de lujo", totalJuego:35, ref:"https://gta6map.io/es/location/luxury-watch"},
+  {id:"submarinos", icono:"🌊", titulo:"Descubrimientos submarinos", totalJuego:33, ref:"https://gta6map.io/es/location/underwater-discovery"}]},
+ {id:"propiedades", numero:"3", icono:"🏠", titulo:"Propiedades", subs:[
+  {id:"garajes", icono:"🚪", titulo:"Garajes", totalJuego:21, ref:"https://gta6map.io/es/location/garage"},
+  {id:"pisos-francos", icono:"🛏️", titulo:"Pisos francos", totalJuego:5, ref:"https://gta6map.io/es/location/safehouse"}]},
+ {id:"vehiculos", numero:"4", icono:"🚗", titulo:"Vehículos", subs:[
+  {id:"veh-destacados", icono:"⭐", titulo:"Vehículos destacados", totalJuego:267, ref:"https://gta6map.io/es/location/standout-vehicle"},
+  {id:"veh-moses", icono:"🔧", titulo:"Vehículos para Moses", totalJuego:7, ref:"https://gta6map.io/es/location/vehicle-for-moses"},
+  {id:"veh-wyman", icono:"🚙", titulo:"Vehículos para Wyman", totalJuego:15, ref:"https://gta6map.io/es/location/wyman-car"},
+  {id:"veh-randy", icono:"📋", titulo:"Vehículos para Randy", totalJuego:10, ref:"https://gta6map.io/es/location/randy-wish-list"},
+  {id:"veh-compendio", icono:"🚐", titulo:"Mi compendio por clases", totalJuego:558},
+  {id:"veh-talleres", icono:"🎨", titulo:"Talleres y Pay 'n' Spray", totalJuego:null}]},
+ {id:"otros", numero:"5", icono:"👀", titulo:"Otros puntos de interés", subs:[
+  {id:"landmark", icono:"🏟️", titulo:"Lugares emblemáticos", totalJuego:null, ref:"https://gta6map.io/es/location/landmark"},
+  {id:"armas-unicas", icono:"🔫", titulo:"Armas únicas", totalJuego:115, ref:"https://gta6map.io/es/weapon"},
+  {id:"animales", icono:"🦩", titulo:"Animales", totalJuego:255, ref:"https://gta6map.io/es/animal"},
+  {id:"tiendas-servicios", icono:"🏪", titulo:"Tiendas y servicios", totalJuego:null},
+  {id:"actividades", icono:"🏋️", titulo:"Actividades y negocios", totalJuego:null},
+  {id:"botin", icono:"💵", titulo:"Botín escondido", totalJuego:null},
+  {id:"secretos", icono:"👀", titulo:"Secretos y guiños", totalJuego:null}]},
+ {id:"progreso", numero:"6", icono:"💯", titulo:"Progreso y 100 %", subs:[
+  {id:"desafios", icono:"🏅", titulo:"Desafíos", totalJuego:80},
+  {id:"ruta-100", icono:"💯", titulo:"Ruta al 100 %", totalJuego:null},
+  {id:"misiones-trucos", icono:"🎬", titulo:"Misiones y trucos", totalJuego:null},
+  {id:"estilos", icono:"💎", titulo:"Estilos y cosméticos", totalJuego:79},
+  {id:"acrobacias", icono:"🪂", titulo:"Acrobacias", totalJuego:397}]}
+];
+/* Reubicación de las entradas existentes en la taxonomía (sin duplicar). */
+var MAPA_TAXONOMIA = {
+ "caja-fuerte-leroy-rook":["robos","cajas-fuertes"],"caja-fuerte-puerto-537":["robos","cajas-fuertes"],
+ "caja-caravana-cayos-pampano":["robos","cajas-fuertes"],"joyeria-atraco-alarma":["robos","robos-relampago"],
+ "empenos-avery-port-gellhorn":["robos","robos-relampago"],"farmfix-complejo":["robos","operaciones-ilegales"],
+ "escondite-brian":["robos","peristas"],
+ "cromo-lucha-libre-3-12":["coleccionables","cartas"],"carta-beisbol":["coleccionables","cartas"],
+ "flamencos-casa-halloween":["coleccionables","flamencos"],"mural-little-cuba":["coleccionables","murales"],
+ "santo-marfil-submarino":["coleccionables","kenton"],"kenton-caza-tesoros":["coleccionables","kenton"],
+ "urca-santa-sierra":["coleccionables","kenton"],"urca-cinco-torres":["coleccionables","kenton"],
+ "tesoro-nuestra-senora-lujuriosa":["coleccionables","kenton"],
+ "stallion-apocalipsis-garaje":["propiedades","garajes"],
+ "bulldozer-desguace":["vehiculos","veh-destacados"],"avioneta-lapwing-port-gellhorn":["vehiculos","veh-destacados"],
+ "parque-bomberos":["vehiculos","veh-destacados"],"karin-futo-moses":["vehiculos","veh-moses"],
+ "taller-moses":["vehiculos","veh-moses"],"vehiculos-furgonetas-progreso":["vehiculos","veh-compendio"],
+ "vehiculos-camionetas-progreso":["vehiculos","veh-compendio"],"vehiculos-industriales-progreso":["vehiculos","veh-compendio"],
+ "vehiculos-deportivos-progreso":["vehiculos","veh-compendio"],"pay-n-spray-hamlet":["vehiculos","veh-talleres"],
+ "coastal-auto-care":["vehiculos","veh-talleres"],
+ "spire-theatre-little-cuba":["otros","landmark"],"estadio-vice-city":["otros","landmark"],
+ "torre-agua-kelly":["otros","landmark"],"bolera-kingpin":["otros","landmark"],
+ "avion-estrellado-pantano":["otros","landmark"],"playa-barco-esqueleto":["otros","landmark"],
+ "leonida-fruit-outlet":["otros","landmark"],"lanzacohetes-contenedor":["otros","armas-unicas"],
+ "maletero-patrulla-armas":["otros","armas-unicas"],"perro-border-collie-paseo":["otros","animales"],
+ "ropa-little-cuba":["otros","tiendas-servicios"],"gasolinera-xero":["otros","tiendas-servicios"],
+ "comida-gratis-dependiente":["otros","tiendas-servicios"],"mercado-capri":["otros","tiendas-servicios"],
+ "tienda-skate":["otros","tiendas-servicios"],"pearl-house-port-gellhorn":["otros","tiendas-servicios"],
+ "zekes-gadgets":["otros","tiendas-servicios"],"armeria-zenons":["otros","tiendas-servicios"],
+ "hamlet-traders":["otros","tiendas-servicios"],"chucks-tackle-cayo-lento":["otros","tiendas-servicios"],
+ "gimnasio-dynamo":["otros","actividades"],"killtelligence-bret":["otros","actividades"],
+ "golf-azotea":["otros","actividades"],"minigolf-dinosaurios":["otros","actividades"],
+ "arcade-bang-for-your-buck":["otros","actividades"],"circuito-dron-cantera":["otros","actividades"],
+ "pesca-barco-cayo-lento":["otros","actividades"],"donnie-drogas-cayo-corsario":["otros","actividades"],
+ "drones-top-fun-ambrosia":["otros","actividades"],"pista-demolicion-ambrosia":["otros","actividades"],
+ "reto-atv-port-gellhorn":["otros","actividades"],"club-barro-thrillbilly":["otros","actividades"],
+ "cementera-lista-caza-bret":["otros","actividades"],"cartera-tejado-gasolinera":["otros","botin"],
+ "escondite-dinero-casa":["otros","botin"],"simbolo-estatua-caballo":["otros","secretos"],
+ "entrada-claraboya-nave":["otros","secretos"],"efigies-valle-pelican":["otros","secretos"],
+ "meditacion-muelle-pantano":["otros","secretos"],"carteles-turistas-desaparecidos":["otros","secretos"],
+ "ruinas-molino-meditacion":["otros","secretos"]
+};
+window.DESCUBRIMIENTOS.forEach(function(d){
+  var t = MAPA_TAXONOMIA[d.id];
+  if(t){ d.grupo=t[0]; d.sub=t[1]; }
+});
+/* Verificador reordenado por grupo y subcategoría, conservando los ids
+   de ítem ya existentes para no perder las marcas guardadas. */
+(function(){
+  var viejas={}; window.VERIFICADOR.forEach(function(c){viejas[c.id]=c;});
+  function itemsDe(catId,prefijo){
+    var c=viejas[catId]; if(!c) return [];
+    return c.items.filter(function(it){return !prefijo||it.id.indexOf(prefijo)===0;});
+  }
+  function itemDe(catId,itemId){
+    return itemsDe(catId).filter(function(it){return it.id===itemId;});
+  }
+  function cat(grupo,id,icono,titulo,totalJuego,requisito,nota,items){
+    return {grupo:grupo,id:id,icono:icono,titulo:titulo,totalJuego:totalJuego,requisito:requisito,nota:nota,items:items};
+  }
+  function nuevo(id,nombre,total,nota,jesus){
+    var it={id:id,nombre:nombre,total:total}; if(nota)it.nota=nota; if(jesus)it.jesus=jesus; return it;
+  }
+  var porProbar="Total contrastado en guías de la comunidad, 🧪 por probar en mi partida.";
+  window.VERIFICADOR = [
+   cat("robos","robos-relampago","💎","1.1 Robos relámpago",35,"100 %: casi todos",porProbar+" Empeños desde el cap. 2 y joyerías desde el cap. 3; cuenta al vaciar también la caja de la trastienda.",
+     [nuevo("rob-relampago","Locales completados (empeños y joyerías)",35,null,"Empeños Avery visitado y atraco a joyería probados ✅")]),
+   cat("robos","prestamos-rapidos","💸","1.2 Préstamos rápidos",7,"100 %: los 7",porProbar+" Se abren en el cap. 3; billetes marcados que hay que vender con inhibidor.",
+     [nuevo("rob-prestamos","Tiendas de préstamos atracadas",7)]),
+   cat("robos","bancos","🏦","1.3 Bancos",22,"100 %: 22 bancos",porProbar,
+     [nuevo("rob-bancos","Bancos atracados",22)]),
+   cat("robos","cajas-fuertes","🔐","1.4 Cajas fuertes",160,"—",porProbar+" Las pequeñas se fuerzan sin código; código por nota, guardia o empleado.",
+     itemsDe("cajas-codigos").concat([nuevo("rob-cajas-total","Cajas fuertes abiertas",160)])),
+   cat("robos","operaciones-ilegales","🕶️","1.5 Operaciones ilegales",40,"100 %: 39 operaciones",porProbar,
+     [nuevo("rob-operaciones","Operaciones completadas",40,null,"Complejo FarmFix visto en mi partida ✅")]),
+   cat("robos","laboratorios","🧪","1.6 Laboratorios",20,"—",porProbar,
+     [nuevo("rob-laboratorios","Laboratorios asaltados",20)]),
+   cat("robos","peristas","📦","1.7 Peristas",14,"—",porProbar+" Venden y compran botín: joyas, cromos y mercancía.",
+     [nuevo("rob-peristas","Peristas localizados",14,null,"Escondite de Brian visto ✅")]),
+   cat("coleccionables","intercambio-libros","📚","2.1 Intercambio de libros",7,"—",porProbar,
+     itemDe("exploracion","exp-intercambios")),
+   cat("coleccionables","cartas","🃏","2.2 Cartas coleccionables",480,"100 %: 15 de 18 sets",viejas["cromos"].nota,itemsDe("cromos")),
+   cat("coleccionables","waink","📱","2.3 Escaneos WAiNK",108,"100 %: 100 de 108",viejas["waink"].nota,itemsDe("waink")),
+   cat("coleccionables","revistas","📰","2.4 Revistas, libros y cómics",27,"—",porProbar,
+     itemDe("exploracion","exp-lecturas")),
+   cat("coleccionables","murales","🎨","2.5 Murales",5,"Opcional; perdibles","Los 5 murales de 1010 son perdibles si avanza la trama. Por probar.",
+     itemDe("arte-urbano","murales-1010")),
+   cat("coleccionables","meteoritos","☄️","2.6 Meteoritos",302,"—",porProbar,
+     [nuevo("col-meteoritos","Fragmentos recogidos",302)]),
+   cat("coleccionables","ahol","🖌️","2.7 Arte urbano AHOL",112,"Opcional","Se registra escaneando con WAiNK. Por probar.",
+     itemsDe("arte-urbano","ahol-")),
+   cat("coleccionables","kenton","🤿","2.8 Tesoros de Kenton",41,"100 %: 5 de 7 conjuntos",viejas["kenton"].nota,itemsDe("kenton")),
+   cat("coleccionables","flamencos","🦩","2.9 Flamencos fariña",125,"100 %: 100",porProbar+" Solo cuentan los de pico blanco y negro.",
+     itemDe("exploracion","exp-flamencos")),
+   cat("coleccionables","doblones","🪙","2.10 Doblones de oro",103,"—",porProbar,
+     [nuevo("col-doblones","Doblones recogidos",103)]),
+   cat("coleccionables","cajas-amarillas","🟨","2.11 Cajas amarillas",414,"—",porProbar+" Cajas de botín repartidas por Leonida.",
+     [nuevo("col-cajas-amarillas","Cajas abiertas",414)]),
+   cat("coleccionables","scoop","🗑️","2.12 Contenedores Scoop",243,"—",porProbar,
+     [nuevo("col-scoop","Contenedores registrados",243)]),
+   cat("coleccionables","relojes","⌚","2.13 Relojes de lujo",35,"Trucos de hora con 10 y 20","En mansiones y apartamentos. Por probar (otras guías cuentan 34).",
+     itemDe("estilos","est-relojes")),
+   cat("coleccionables","submarinos","🌊","2.14 Descubrimientos submarinos",33,"100 %: los 33",porProbar,
+     itemDe("exploracion","exp-submarinos")),
+   cat("propiedades","garajes","🚪","3.1 Garajes",21,"—",porProbar,
+     [nuevo("pro-garajes","Garajes localizados",21,null,"Stallion Apocalipsis en garaje visto ✅")]),
+   cat("propiedades","pisos-francos","🛏️","3.2 Pisos francos",5,"—",porProbar,
+     [nuevo("pro-pisos","Pisos francos",5)]),
+   cat("vehiculos","veh-destacados","⭐","4.1 Vehículos destacados",267,"—",porProbar,
+     [nuevo("veh-destacados-total","Destacados localizados",267,null,"Bulldozer, avioneta Lapwing y parque de bomberos vistos ✅")]),
+   cat("vehiculos","veh-moses","🔧","4.2 Vehículos para Moses",7,"—",porProbar,
+     [nuevo("veh-moses-total","Coches entregados a Moses",7,null,"Karin Futo para Moses y su taller vistos ✅")]),
+   cat("vehiculos","veh-wyman","🚙","4.3 Vehículos para Wyman",15,"—",porProbar,
+     [nuevo("veh-wyman-total","Coches para Wyman",15)]),
+   cat("vehiculos","veh-randy","📋","4.4 Vehículos para Randy",10,"—",porProbar+" Lista de deseos de Randy.",
+     [nuevo("veh-randy-total","Coches de la lista de Randy",10)]),
+   cat("vehiculos","veh-compendio","🚐","Mi compendio por clases",558,"Opcional",viejas["compendio-vehiculos"].nota,itemsDe("compendio-vehiculos")),
+   cat("otros","landmark","🏟️","5.1 Lugares emblemáticos",null,"—","Sitios que voy visitando en directo, con pin solo si la zona consta.",
+     [nuevo("otr-landmark","Emblemáticos visitados",null,null,"Estadio, Spire Theatre y torre de Kelly vistos ✅")]),
+   cat("otros","armas-unicas","🔫","5.2 Armas únicas",115,"—",porProbar+" Compendio de armas y equipo aparte: 208.",
+     itemsDe("compendio-armas")),
+   cat("otros","animales","🦩","5.3 Animales",255,"100 %: 100 de 255",viejas["compendio-fauna"].nota,itemsDe("compendio-fauna")),
+   cat("otros","tiendas-actividades","🏪","Tiendas, actividades y secretos",null,"—",viejas["tiendas-actividades"].nota,
+     itemsDe("tiendas-actividades").concat(itemDe("exploracion","exp-meditaciones"),itemDe("exploracion","exp-botellas"),itemDe("exploracion","exp-playlists"))),
+   cat("progreso","desafios","🏅","Desafíos",80,"100 %: 70 de 80",viejas["desafios"].nota,itemsDe("desafios")),
+   cat("progreso","ruta-100","💯","Ruta al 100 %",null,"Tras la historia",viejas["ruta-100"].nota,itemsDe("ruta-100")),
+   cat("progreso","misiones-trucos","🎬","Misiones y trucos",null,"Trucos tras los créditos",viejas["misiones-trucos"].nota,itemsDe("misiones-trucos")),
+   cat("progreso","estilos","💎","Estilos y cosméticos",79,"—",viejas["estilos"].nota,
+     itemsDe("estilos").filter(function(it){return it.id!=="est-relojes";})),
+   cat("progreso","acrobacias","🪂","Acrobacias",397,"—",viejas["acrobacias"].nota,itemsDe("acrobacias"))
+  ];
+})();

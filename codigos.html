@@ -42,6 +42,10 @@
   .cat-row .cnt{color:#a5f3fc;font-weight:800;font-size:13px;white-space:nowrap}
   .cat-row .ojo{font-size:15px;opacity:.95}
   .cat-row.off{opacity:.42}
+  .grupo-titulo{font-size:14px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#f9a8d4;margin:14px 2px 7px}
+  .cat-row.sub{margin-left:14px;width:calc(100% - 14px);padding:8px 10px;font-size:13px}
+  h3.subseccion{margin:18px 4px 8px;font-size:16px;color:#a5f3fc}
+  .grupo-verif{margin:22px 2px 4px;font-size:17px;color:#f9a8d4;text-transform:uppercase;letter-spacing:.8px}
   .cat-row.off .nom{text-decoration:line-through}
   .acciones{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
   .acciones button{background:rgba(7,3,26,.75);border:1px solid var(--line);color:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
@@ -204,7 +208,7 @@
 <div class="contenido">
   <section class="bloque" id="verificador">
     <h2>✔️ Verificador por categorías</h2>
-    <p class="nota">Totales y requisitos del 100 % según las guías que manejo, reescritos con mis palabras y marcados 🧪 por probar hasta verificarlos en mi partida. <strong>Tu marca se guarda en tu navegador</strong> (nadie más la ve); mi progreso verificado va aparte, en verde ✅. Referencias externas: <a href="https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/coleccionables">Vandal</a> y <a href="https://leonidaverse.com/es">Leonidaverse</a>.</p>
+    <p class="nota">Totales y requisitos del 100 % según las guías que manejo, reescritos con mis palabras y marcados 🧪 por probar hasta verificarlos en mi partida. <strong>Tu marca se guarda en tu navegador</strong> (nadie más la ve); mi progreso verificado va aparte, en verde ✅. Clasificación: 1 Robos · 2 Coleccionables · 3 Propiedades · 4 Vehículos · 5 Otros · 6 Progreso. Referencias externas: <a href="https://gta6map.io/es">gta6map.io</a>, <a href="https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/coleccionables">Vandal</a> y <a href="https://leonidaverse.com/es">Leonidaverse</a>.</p>
     <div class="puerta" id="puerta-miembros">
       <h3>🔒 Verificador solo para miembros de La cueva de ChechuLykaon</h3>
       <p>El mapa y mi progreso se ven sin iniciar sesión, pero marcar lo encontrado es solo para miembros del Discord. Entra con tu cuenta de Discord y comprobamos tu membresía en La cueva al momento.</p>
@@ -355,18 +359,26 @@
     categorias.forEach(function(c){totalItems+=c.items.length;totalHechos+=cuentaCat(c).hechos;});
     $("global-cuenta").textContent="Tu progreso: "+totalHechos+" / "+totalItems+" apartados";
     $("global-barra").style.width=(totalItems?Math.round(totalHechos/totalItems*100):0)+"%";
-    var chips=[{id:"todo",icono:"✔️",titulo:"Todas"}].concat(categorias);
+    var gruposV=(window.TAXONOMIA||[]).map(function(g){return {id:g.id,icono:g.icono,titulo:g.numero+". "+g.titulo};});
+    var chips=[{id:"todo",icono:"✔️",titulo:"Todas"}].concat(gruposV);
     $("filtros-verificador").innerHTML=chips.map(function(c){
-      var n=c.id==="todo"?totalHechos+"/"+totalItems:cuentaCat(c).hechos+"/"+c.items.length;
+      var enGrupo=categorias.filter(function(x){return x.grupo===c.id;});
+      var n=c.id==="todo"?totalHechos+"/"+totalItems:
+        enGrupo.reduce(function(a,x){return a+cuentaCat(x).hechos;},0)+"/"+enGrupo.reduce(function(a,x){return a+x.items.length;},0);
       return '<button data-cat="'+c.id+'"'+(filtroCat===c.id?' class="active"':'')+'>'+c.icono+" "+esc(c.titulo)+" ("+n+")</button>";
     }).join("");
     $("categorias").innerHTML=categorias.filter(function(cat){
-      if(filtroCat!=="todo"&&cat.id!==filtroCat) return false;
+      if(filtroCat!=="todo"&&cat.grupo!==filtroCat) return false;
       if(!busqCat) return true;
       return (cat.titulo+" "+cat.items.map(function(i){return i.nombre;}).join(" ")).toLowerCase().indexOf(busqCat)>-1;
-    }).map(function(cat){
+    }).map(function(cat,idx,arr){
+      var cabGrupo="";
+      if(idx===0||arr[idx-1].grupo!==cat.grupo){
+        var g=(window.TAXONOMIA||[]).filter(function(x){return x.id===cat.grupo;})[0];
+        if(g) cabGrupo='<h3 class="grupo-verif">'+g.icono+" "+g.numero+". "+esc(g.titulo)+"</h3>";
+      }
       var c=cuentaCat(cat);
-      var abierto=(filtroCat===cat.id||busqCat)?" open":"";
+      var abierto=(filtroCat===cat.grupo||busqCat)?" open":"";
       var cab='<summary>'+cat.icono+" "+esc(cat.titulo)+' · <span class="cat-contador">'+c.hechos+"/"+c.total+"</span></summary>"+
         '<div class="cat-cab"><p class="nota">'+(cat.totalJuego!=null?"<strong>"+cat.totalJuego+"</strong> en el juego · ":"")+
         esc(cat.requisito)+". "+esc(cat.nota)+'</p><div class="barra"><i style="width:'+(c.total?Math.round(c.hechos/c.total*100):0)+'%"></i></div></div>';
@@ -379,7 +391,7 @@
           (it.nota?'<div class="detalle">'+esc(it.nota)+"</div>":"")+
           (it.jesus?'<div class="jesus">Chechu: '+esc(it.jesus)+"</div>":"")+"</div>";
       }).join("");
-      return '<details class="categoria" id="cat-'+esc(cat.id)+'"'+abierto+">"+cab+'<div class="items">'+items+"</div></details>";
+      return cabGrupo+'<details class="categoria" id="cat-'+esc(cat.id)+'"'+abierto+">"+cab+'<div class="items">'+items+"</div></details>";
     }).join("")||'<p class="tag">Sin resultados para esa búsqueda.</p>';
     var mios=[];
     categorias.forEach(function(cat){cat.items.forEach(function(it){if(it.jesus)mios.push(it.jesus);});});
@@ -401,21 +413,20 @@
   });
 
   /* ===== Mapa: menú de categorías, pines, ficha, zoom ===== */
-  var secciones=[
-    ["cajas-codigos","🔐","Cajas y códigos"],["coleccionables","🃏","Coleccionables"],
-    ["vehiculos","🚐","Vehículos"],["armas","🔫","Armas"],
-    ["tiendas-servicios","🏪","Tiendas y servicios"],["actividades-negocios","🏋️","Actividades"],
-    ["secretos-guinos","👀","Secretos y guiños"],["botin-dinero","💵","Botín y dinero"]];
-  var iconos={},nombres={};
-  secciones.forEach(function(x){iconos[x[0]]=x[1];nombres[x[0]]=x[2];});
+  var taxonomia=(window.TAXONOMIA||[]).filter(function(g){return g.id!=="progreso";});
+  var secciones=[];
+  taxonomia.forEach(function(g){g.subs.forEach(function(sub){secciones.push([sub.id,sub.icono,sub.titulo,g]);});});
+  var iconos={},nombres={},grupoDe={},totalJuegoDe={};
+  secciones.forEach(function(x){iconos[x[0]]=x[1];nombres[x[0]]=x[2];grupoDe[x[0]]=x[3];
+    var sub=x[3].subs.filter(function(y){return y.id===x[0];})[0]; totalJuegoDe[x[0]]=sub?sub.totalJuego:null;});
   var activas={}; secciones.forEach(function(x){activas[x[0]]=true;});
   var ocultarEncontrados=false, busqueda="";
   function encontrado(d){return !!marcas["desc-"+d.id];}
   function visibles(){return datos.filter(function(d){
-    if(!activas[d.seccion]) return false;
+    if(!activas[d.sub]) return false;
     if(ocultarEncontrados&&encontrado(d)) return false;
     if(!busqueda) return true;
-    return (d.titulo+" "+(d.zona||"")+" "+(d.subcategoria||"")+" "+(d.donde||"")+" "+(nombres[d.seccion]||"")).toLowerCase().indexOf(busqueda)>-1;
+    return (d.titulo+" "+(d.zona||"")+" "+(d.subcategoria||"")+" "+(d.donde||"")+" "+(nombres[d.sub]||"")+" "+(grupoDe[d.sub]?grupoDe[d.sub].titulo:"")).toLowerCase().indexOf(busqueda)>-1;
   });}
   function renderPanelProgreso(){
     var hechos=datos.filter(encontrado).length;
@@ -423,13 +434,19 @@
     $("panel-barra").style.width=(datos.length?Math.round(hechos/datos.length*100):0)+"%";
   }
   function renderMenu(){
-    $("menu-categorias").innerHTML=secciones.map(function(x){
-      var lista=datos.filter(function(d){return d.seccion===x[0];});
-      var hechos=lista.filter(encontrado).length;
-      return '<button type="button" class="cat-row'+(activas[x[0]]?"":" off")+'" data-seccion="'+x[0]+'" aria-pressed="'+!!activas[x[0]]+'">'+
-        '<span class="ico">'+x[1]+'</span><span class="nom">'+x[2]+'</span>'+
-        '<span class="cnt">'+hechos+"/"+lista.length+'</span>'+
-        '<span class="ojo">'+(activas[x[0]]?"👁️":"🙈")+"</span></button>";
+    $("menu-categorias").innerHTML=taxonomia.map(function(g){
+      var enGrupo=datos.filter(function(d){return d.grupo===g.id;});
+      var cab='<div class="grupo-titulo">'+g.icono+" "+g.numero+". "+esc(g.titulo)+
+        ' <span class="cnt" style="color:#a5f3fc">'+enGrupo.filter(encontrado).length+"/"+enGrupo.length+"</span></div>";
+      return cab+g.subs.map(function(sub){
+        var lista=datos.filter(function(d){return d.sub===sub.id;});
+        var hechos=lista.filter(encontrado).length;
+        var cuenta=hechos+"/"+lista.length+(sub.totalJuego!=null?' <span title="Total en el juego, por probar">🧪'+sub.totalJuego+"</span>":"");
+        return '<button type="button" class="cat-row sub'+(activas[sub.id]?"":" off")+'" data-seccion="'+sub.id+'" aria-pressed="'+!!activas[sub.id]+'">'+
+          '<span class="ico">'+sub.icono+'</span><span class="nom">'+esc(sub.titulo)+'</span>'+
+          '<span class="cnt">'+cuenta+'</span>'+
+          '<span class="ojo">'+(activas[sub.id]?"👁️":"🙈")+"</span></button>";
+      }).join("");
     }).join("");
     $("ocultar-encontrados").classList.toggle("active",ocultarEncontrados);
   }
@@ -468,21 +485,28 @@
     renderMenu(); renderPanelProgreso();
     var lista=visibles();
     $("pines").innerHTML=lista.filter(function(d){return d.x!=null&&d.y!=null;}).map(function(d){
-      return '<button type="button" class="pin'+(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaFuente?" por-probar":""))+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.seccion]||"📍")+"</span></button>";
+      return '<button type="button" class="pin'+(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaFuente?" por-probar":""))+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.sub]||"📍")+"</span></button>";
     }).join("");
     var sinZona=lista.filter(function(d){return d.x==null||d.y==null;});
     $("por-ubicar").innerHTML=sinZona.length?sinZona.map(function(d){
-      return '<li><button type="button" data-abrir="'+esc(d.id)+'">'+(iconos[d.seccion]||"📍")+" "+esc(d.titulo.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/,""))+"</button></li>";
+      return '<li><button type="button" data-abrir="'+esc(d.id)+'">'+(iconos[d.sub]||"📍")+" "+esc(d.titulo.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/,""))+"</button></li>";
     }).join(""):'<li style="color:var(--muted);font-size:13px">Nada por ubicar con estos filtros.</li>';
     var orden=secciones.map(function(x){return x[0];});
-    var ordenada=lista.slice().sort(function(a,b){return orden.indexOf(a.seccion)-orden.indexOf(b.seccion);});
-    var secActual="",html="";
+    var ordenada=lista.slice().sort(function(a,b){return orden.indexOf(a.sub)-orden.indexOf(b.sub);});
+    var secActual="",grupoActual="",html="";
     ordenada.forEach(function(d){
-      if(d.seccion!==secActual){
+      if(d.sub!==secActual){
         if(secActual) html+="</div>";
-        secActual=d.seccion;
-        var enSec=datos.filter(function(x){return x.seccion===d.seccion;});
-        html+='<h2 class="seccion">'+iconos[d.seccion]+" "+nombres[d.seccion]+" · "+enSec.filter(encontrado).length+"/"+enSec.length+'</h2><div class="grid">';
+        secActual=d.sub;
+        var g=grupoDe[d.sub];
+        if(g&&g.id!==grupoActual){
+          grupoActual=g.id;
+          var enGrupo=datos.filter(function(x){return x.grupo===g.id;});
+          html+='<h2 class="seccion">'+g.icono+" "+g.numero+". "+esc(g.titulo)+" · "+enGrupo.filter(encontrado).length+"/"+enGrupo.length+"</h2>";
+        }
+        var enSec=datos.filter(function(x){return x.sub===d.sub;});
+        html+='<h3 class="subseccion">'+iconos[d.sub]+" "+esc(nombres[d.sub])+" · "+enSec.filter(encontrado).length+"/"+enSec.length+
+          (totalJuegoDe[d.sub]!=null?' <span title="Total en el juego, por probar">🧪 '+totalJuegoDe[d.sub]+" en el juego</span>":"")+'</h3><div class="grid">';
       }
       html+='<article class="card" id="'+esc(d.id)+'">'+fichaHTML(d,false)+"</article>";
     });
@@ -517,7 +541,7 @@
     busqueda=this.value.trim().toLowerCase(); renderMapa();
     var res=busqueda?visibles().slice(0,8):[];
     $("resultados").innerHTML=res.map(function(d){
-      return '<button type="button" data-abrir="'+esc(d.id)+'">'+(iconos[d.seccion]||"📍")+"<span>"+esc(d.titulo)+"</span></button>";
+      return '<button type="button" data-abrir="'+esc(d.id)+'">'+(iconos[d.sub]||"📍")+"<span>"+esc(d.titulo)+"</span></button>";
     }).join("");
   });
   $("resultados").addEventListener("click",function(e){
