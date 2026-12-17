@@ -3,84 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guía GTA VI por capítulos · ChechuLykaonYT</title>
-<meta name="description" content="Guía consultable de GTA VI en español: dinero, perdibles, coleccionables, vehículos, códigos por regiones, checklist del 100% y curiosidades de la saga, con aviso de spoilers.">
+<title>Guía GTA VI · Repositorio útil · ChechuLykaonYT</title>
+<meta name="description" content="Repositorio consultable de GTA VI en español: dinero, perdibles, coleccionables, vehículos, códigos por regiones, checklist del 100% y curiosidades de la saga, con aviso de spoilers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Passion+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   /* Tipografías: Pricedown local si está instalada; Passion One libre como respaldo web. Cuerpo Poppins libre, cercano al estilo Rockstar. */
   @font-face{font-family:"Pricedown";src:local("Pricedown Bl"),local("Pricedown Black"),local("Pricedown");font-weight:400;font-style:normal;font-display:swap}
-  :root{--font-title:"Pricedown","Passion One","Arial Black",Impact,system-ui,sans-serif;--font-body:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  button,input,select,textarea{font-family:inherit}
-  h1,h2,h3{font-family:var(--font-title);font-weight:400;letter-spacing:.4px}
-  :root{--pink:#ff2e88;--cyan:#22d3ee;--violet:#a855f7;--ink:#07031a;--card:rgba(16,8,42,.78);--line:rgba(34,211,238,.35);--muted:#c9d4ff;--text:#f4f7ff}
+  :root{--font-title:"Pricedown","Passion One","Arial Black",Impact,system-ui,sans-serif;--font-body:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--pink:#ff2e88;--cyan:#22d3ee;--violet:#a855f7;--ink:#07031a;--card:rgba(16,8,42,.78);--line:rgba(34,211,238,.35);--muted:#c9d4ff;--text:#f4f7ff}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--font-body);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:32px 16px;background:
+  body{font-family:var(--font-body);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:20px 14px 32px;background:
     radial-gradient(600px 320px at 85% -5%,rgba(255,46,136,.38),transparent 60%),
     radial-gradient(560px 320px at 5% 8%,rgba(34,211,238,.30),transparent 60%),
     radial-gradient(700px 420px at 50% 110%,rgba(168,85,247,.32),transparent 65%),
     linear-gradient(180deg,#050218 0%,#12062e 45%,#03182b 100%);background-attachment:fixed}
-  body::before{content:"";position:fixed;inset:auto 0 0 0;height:38vh;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 34px,rgba(34,211,238,.10) 34px 35px),linear-gradient(180deg,transparent,rgba(255,46,136,.12));transform:perspective(300px) rotateX(58deg);transform-origin:bottom;opacity:.55}
-  main{width:100%;position:relative;z-index:1}
-  .avatar{border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:3px solid var(--pink);box-shadow:0 0 0 3px rgba(34,211,238,.75),0 0 34px rgba(255,46,136,.75),0 0 70px rgba(168,85,247,.45)}
-  h1{font-family:var(--font-title);font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:0 0 6px rgba(255,46,136,.95),0 0 18px rgba(255,46,136,.75),3px 3px 0 rgba(34,211,238,.85),0 0 42px rgba(168,85,247,.6)}
-  h2,h3{color:#fff}
-  .tag{color:var(--muted);line-height:1.55}
-  footer{margin-top:32px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
-  footer a,.back{color:#7dd3fc}
-  footer a:hover,.back:hover{color:#fda4af;text-shadow:0 0 12px rgba(255,46,136,.8)}
-  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  main{width:100%;max-width:640px;position:relative;z-index:1}
+  button,input{font-family:inherit}
+  h1,h2{font-family:var(--font-title);font-weight:400;letter-spacing:.5px}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-  main{max-width:640px}
-  .avatar{width:110px;height:110px;margin:0 auto 14px;display:block}
-  h1{font-size:30px;text-align:center}
-  .tag{margin:10px 0 20px;font-size:15px;text-align:center}
-  .spoiler{background:linear-gradient(135deg,rgba(255,176,46,.20),rgba(255,46,136,.12));border:1px solid rgba(255,176,46,.75);border-radius:16px;padding:16px 18px;margin:14px 0;font-size:15px;line-height:1.65;color:#ffedd5;box-shadow:0 0 22px rgba(255,176,46,.22)}
-  .search{width:100%;background:rgba(7,3,26,.82);border:1px solid var(--line);border-radius:14px;color:#fff;padding:14px 16px;font-size:16px;margin:6px 0 14px;box-shadow:0 0 18px rgba(34,211,238,.18)}
+  /* Cabecera compacta */
+  .hero{margin:0 0 14px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 26px rgba(255,46,136,.35),0 0 44px rgba(34,211,238,.20)}
+  .hero img{width:100%;height:150px;object-fit:cover;display:block}
+  .hero figcaption{font-size:11px;color:var(--muted);text-align:center;padding:5px 8px;background:rgba(7,3,26,.72)}
+  .cabecera{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .avatar{width:64px;height:64px;flex:0 0 auto;border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:3px solid var(--pink);box-shadow:0 0 0 3px rgba(34,211,238,.75),0 0 26px rgba(255,46,136,.7)}
+  h1{font-size:27px;line-height:1.12;text-transform:uppercase;color:#fff;text-shadow:0 0 6px rgba(255,46,136,.95),0 0 18px rgba(255,46,136,.75),3px 3px 0 rgba(34,211,238,.85),0 0 42px rgba(168,85,247,.6)}
+  .tag{color:var(--muted);font-size:14px;line-height:1.55;margin:6px 0 12px}
+  .accesos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .accesos a{font-family:var(--font-title);letter-spacing:.4px;background:rgba(7,3,26,.75);border:1px solid var(--line);color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-size:15px}
+  .accesos a:hover{border-color:var(--pink);box-shadow:0 0 16px rgba(255,46,136,.5)}
+
+  /* Avisos desplegables compactos */
+  details.aviso{border-radius:14px;margin:10px 0;font-size:14px;line-height:1.6}
+  details.aviso summary{cursor:pointer;padding:11px 14px;font-weight:700;list-style:none}
+  details.aviso summary::-webkit-details-marker{display:none}
+  details.aviso summary::after{content:"▸";float:right;transition:transform .2s}
+  details.aviso[open] summary::after{transform:rotate(90deg)}
+  details.aviso p{padding:0 14px 13px}
+  details.spoiler{background:linear-gradient(135deg,rgba(255,176,46,.20),rgba(255,46,136,.12));border:1px solid rgba(255,176,46,.75);color:#ffedd5;box-shadow:0 0 22px rgba(255,176,46,.22)}
+  details.como{background:rgba(7,3,26,.66);border:1px solid var(--line);color:#e8edff}
+
+  /* Buscador fijo + filtros */
+  .toolbar{position:sticky;top:0;z-index:5;margin:14px -6px 6px;padding:10px 6px;background:linear-gradient(180deg,rgba(5,2,24,.96),rgba(5,2,24,.88));backdrop-filter:blur(6px);border-bottom:1px solid rgba(34,211,238,.25)}
+  .search{width:100%;background:rgba(7,3,26,.92);border:1px solid var(--line);border-radius:14px;color:#fff;padding:14px 16px;font-size:16px;box-shadow:0 0 18px rgba(34,211,238,.18)}
   .search::placeholder{color:#9fb0dd}
-  nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-  nav a{font-family:var(--font-title);letter-spacing:.4px;background:rgba(7,3,26,.75);border:1px solid var(--line);color:#fff;text-decoration:none;border-radius:999px;padding:7px 13px;font-size:15px;font-weight:400}
-  nav a:hover{border-color:var(--pink);box-shadow:0 0 16px rgba(255,46,136,.5)}
-  section{margin:28px 0}
-  section h2{font-size:21px;margin-bottom:6px;text-shadow:0 0 16px rgba(255,46,136,.55)}
-  .intro{color:var(--muted);font-size:14px;line-height:1.65;margin-bottom:12px}
-  .card{background:linear-gradient(150deg,rgba(255,46,136,.09),var(--card) 42%,rgba(34,211,238,.09));border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0;box-shadow:0 0 18px rgba(168,85,247,.16)}
-  .card h3{font-size:16px;margin-bottom:5px}
-  .card p{color:#e8edff;font-size:14px;line-height:1.65}
-  .card img.foto{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:10px 0;box-shadow:0 0 18px rgba(34,211,238,.25)}
-  .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;margin-bottom:8px}
+  .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+  .chip{background:rgba(7,3,26,.8);border:1px solid var(--line);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+  .chip[aria-pressed="true"]{background:linear-gradient(135deg,rgba(255,46,136,.85),rgba(168,85,247,.85));border-color:var(--pink);box-shadow:0 0 14px rgba(255,46,136,.55)}
+  .conteo{margin-left:auto;color:var(--muted);font-size:13px;font-weight:600}
+  .todo{margin-left:auto;display:flex;gap:6px}
+  .todo button{background:none;border:1px solid rgba(201,212,255,.35);color:var(--muted);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+  .todo button:hover{color:#fff;border-color:var(--cyan)}
+
+  /* Menú de categorías */
+  .bloque{margin:22px 0 4px}
+  .bloque>h2{font-size:19px;text-transform:uppercase;color:#fff;text-shadow:0 0 16px rgba(34,211,238,.55);margin-bottom:2px}
+  .bloque>.sub{color:var(--muted);font-size:13px;margin-bottom:10px}
+  .categoria{margin:10px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(150deg,rgba(255,46,136,.10),var(--card) 45%,rgba(34,211,238,.10));box-shadow:0 0 18px rgba(168,85,247,.16)}
+  .cat-btn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;color:#fff;padding:15px 16px;cursor:pointer}
+  .cat-btn .icono{font-size:22px;flex:0 0 auto}
+  .cat-btn .tit{flex:1;min-width:0}
+  .cat-btn .tit strong{display:block;font-family:var(--font-title);font-weight:400;font-size:18px;letter-spacing:.4px;line-height:1.2}
+  .cat-btn .tit small{display:block;color:var(--muted);font-size:12px;margin-top:3px;font-weight:600}
+  .chev{flex:0 0 auto;color:var(--cyan);font-size:18px;transition:transform .2s}
+  .cat-btn[aria-expanded="true"] .chev{transform:rotate(90deg)}
+  .cat-panel{padding:0 12px 12px}
+  .intro{color:var(--muted);font-size:13.5px;line-height:1.6;padding:2px 4px 10px}
+
+  /* Entradas desplegables */
+  .entrada{border:1px solid rgba(34,211,238,.22);border-radius:12px;margin:8px 0;background:rgba(7,3,26,.55);overflow:hidden}
+  .ent-btn{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:none;border:0;color:#fff;padding:12px 13px;cursor:pointer}
+  .ent-btn .nom{flex:1;min-width:0;font-size:14.5px;font-weight:700;line-height:1.35}
+  .badge{flex:0 0 auto;display:inline-block;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;white-space:nowrap}
   .badge.probado{background:rgba(46,255,170,.14);border:1px solid rgba(46,255,170,.65);color:#a7f3d0}
   .badge.por-probar{background:rgba(255,176,46,.12);border:1px solid rgba(255,176,46,.6);color:#fde68a}
-  .vacio{color:var(--muted);text-align:center;padding:24px 0;display:none}
-  .back{display:block;text-align:center;margin:24px 0 8px}
-  .hero{margin:0 0 22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 26px rgba(255,46,136,.35),0 0 44px rgba(34,211,238,.20)}
-  .hero img{width:100%;height:auto;display:block}
-  .hero figcaption{font-size:11px;color:var(--muted);text-align:center;padding:6px 8px;background:rgba(7,3,26,.72)}
+  .ent-panel{padding:0 13px 13px}
+  .ent-panel p{color:#e8edff;font-size:14px;line-height:1.65}
+  .ent-panel img.foto{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:0 0 10px;box-shadow:0 0 18px rgba(34,211,238,.25)}
+  [hidden]{display:none!important}
+  .vacio{color:var(--muted);text-align:center;padding:26px 0}
+  footer{margin-top:32px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
+  footer a{color:#7dd3fc}
+  footer a:hover{color:#fda4af;text-shadow:0 0 12px rgba(255,46,136,.8)}
 </style>
 </head>
 <body>
 <main>
   <figure class="hero"><img src="media/arte-hero-guia.jpg" alt="Postal de Vice City"><figcaption>Arte oficial de GTA VI</figcaption></figure>
-  <img class="avatar" src="avatar.png" alt="@ChechuLykaonYT">
-  <h1>📖 Guía GTA VI por capítulos</h1>
-  <p class="tag">Dinero, perdibles, coleccionables, vehículos, códigos, el 100% y curiosidades de la saga, para consultar desde el móvil mientras juegas.</p>
+  <div class="cabecera">
+    <img class="avatar" src="avatar.png" alt="@ChechuLykaonYT">
+    <h1>📖 Guía GTA VI</h1>
+  </div>
+  <p class="tag">Repositorio útil para consultar desde el móvil mientras juegas: abre solo la categoría que necesitas.</p>
+  <nav class="accesos" aria-label="Otras webs">
+    <a href="codigos.html">🗺️ Mapa y códigos</a>
+    <a href="radio-tv.html">📺 Radio y TV</a>
+    <a href="index.html">🔗 Todos mis enlaces</a>
+  </nav>
 
-  <div class="spoiler">
-    <strong>⚠️ AVISO DE SPOILERS:</strong> las secciones de dinero del capítulo 1, perdibles, checklist y curiosidades mencionan capítulos y momentos de la historia (en curiosidades, finales de entregas clásicas, avisados en cada entrada). Si aún no has llegado ahí y no quieres saber nada, quédate en coleccionables, dinero, vehículos y códigos, que no revelan trama.
+  <details class="aviso spoiler">
+    <summary>⚠️ Aviso de spoilers — toca para leerlo</summary>
+    <p>Las secciones de dinero del capítulo 1, perdibles, checklist y curiosidades mencionan capítulos y momentos de la historia (en curiosidades, finales de entregas clásicas, avisados en cada entrada). Si aún no has llegado ahí y no quieres saber nada, quédate en coleccionables, dinero, vehículos y códigos, que no revelan trama.</p>
+  </details>
+  <details class="aviso como">
+    <summary>🧭 Cómo leer esta guía</summary>
+    <p>Cada dato lleva su estado. <strong>✅ Probado en mi partida</strong> es lo que ya verifiqué jugando en directo; <strong>🧪 Por probar</strong> está reescrito con mis palabras, aún no está confirmado y lo iré verificando en mis directos. Si un parche cambia algo, lo corrijo aquí.</p>
+  </details>
+
+  <div class="toolbar">
+    <input class="search" id="buscador" type="search" placeholder="🔎 Busca: código, coche, perdible, flamencos…" aria-label="Buscar en la guía">
+    <div class="fila" role="group" aria-label="Filtrar por estado">
+      <button class="chip" type="button" data-filtro="todo" aria-pressed="true">Todo</button>
+      <button class="chip" type="button" data-filtro="probado" aria-pressed="false">✅ Probado</button>
+      <button class="chip" type="button" data-filtro="por-probar" aria-pressed="false">🧪 Por probar</button>
+      <span class="conteo" id="conteo" aria-live="polite"></span>
+    </div>
+    <div class="fila">
+      <span class="todo">
+        <button type="button" id="abrir-todo">Abrir todo</button>
+        <button type="button" id="cerrar-todo">Cerrar todo</button>
+      </span>
+    </div>
   </div>
 
-  <p class="tag">Cómo leerla: cada dato lleva su estado. <strong>✅ Probado en mi partida</strong> es lo que ya verifiqué jugando en directo; <strong>🧪 Por probar</strong> está reescrito con mis palabras, aún no está confirmado y lo iré verificando en mis directos. Si un parche cambia algo, lo corrijo aquí.</p>
-
-  <input class="search" id="buscador" type="search" placeholder="🔎 Busca: código, coche, perdible, flamencos…" aria-label="Buscar en la guía">
-  <nav id="indice"></nav>
   <div id="guia"></div>
-  <p class="vacio" id="vacio">Nada por aquí con esa búsqueda. Prueba con otra palabra 🌴</p>
-
-  <a class="back" href="radio-tv.html">📺 Radio y televisión de Leonida: canales, emisoras y canciones</a>
-  <a class="back" href="codigos.html">🔑 Códigos y secretos probados en mi partida</a>
-  <a class="back" href="index.html">← Todos mis enlaces</a>
+  <p class="vacio" id="vacio" hidden>Nada por aquí con esa búsqueda. Prueba con otra palabra 🌴</p>
 
   <footer>
     Cultura urbana: <a href="https://www.instagram.com/funkmamma/">@funkmamma</a><br>
@@ -91,38 +141,126 @@
 <script src="guia-datos.js"></script>
 <script>
 (function(){
+  "use strict";
   var secciones = window.GUIA || [];
+  var BLOQUES = [
+    {titulo:"🚀 Empezar sin perder nada", sub:"Lo que conviene saber antes de avanzar la historia.", ids:["dinero-cap1","perdibles"]},
+    {titulo:"📈 Progresar y coleccionar", sub:"Dinero, coleccionables, vehículos y armas para ir a más.", ids:["coleccionables","dinero","vehiculos-armas"]},
+    {titulo:"⚡ Consultar rápido", sub:"Códigos, el 100% y curiosidades, a un toque.", ids:["codigos","cien","curiosidades"]}
+  ];
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
-  document.getElementById("indice").innerHTML = secciones.map(function(s){
-    return '<a href="#'+esc(s.id)+'">'+esc(s.icono)+" "+esc(s.titulo.split(":")[0])+"</a>";
-  }).join("");
-  function render(q){
-    var total = 0;
-    var html = secciones.map(function(s){
-      var items = s.items.filter(function(it){
-        return !q || norm(s.titulo+" "+it.t+" "+it.d).indexOf(q) !== -1;
-      });
-      if(!items.length) return "";
-      total += items.length;
-      var h = '<section id="'+esc(s.id)+'"><h2>'+esc(s.icono)+" "+esc(s.titulo)+"</h2>";
-      h += '<p class="intro">'+esc(s.intro)+"</p>";
-      h += items.map(function(it){
-        var badge = it.estado === "probado"
-          ? '<span class="badge probado">✅ Probado en mi partida</span>'
-          : '<span class="badge por-probar">🧪 Por probar en directo</span>';
+  function porId(id){for(var i=0;i<secciones.length;i++) if(secciones[i].id===id) return secciones[i]; return null;}
+
+  /* Render único: todo cerrado por defecto */
+  var html = BLOQUES.map(function(b){
+    var cats = b.ids.map(porId).filter(Boolean).map(function(s){
+      var probados = s.items.filter(function(it){return it.estado==="probado";}).length;
+      var resumen = s.items.length+" entradas · ✅ "+probados+" probadas · 🧪 "+(s.items.length-probados)+" por probar";
+      var entradas = s.items.map(function(it,idx){
+        var badge = it.estado==="probado"
+          ? '<span class="badge probado">✅ Probado</span>'
+          : '<span class="badge por-probar">🧪 Por probar</span>';
         var foto = it.imagen ? '<img class="foto" src="'+esc(it.imagen)+'" alt="'+esc(it.t)+'" loading="lazy">' : "";
-        return '<article class="card">'+badge+"<h3>"+esc(it.t)+"</h3>"+foto+"<p>"+esc(it.d)+"</p></article>";
+        var pid = "ent-"+s.id+"-"+idx;
+        return '<article class="entrada" data-estado="'+esc(it.estado)+'" data-busca="'+esc(norm(s.titulo+" "+it.t+" "+it.d))+'">'
+          + '<button class="ent-btn" type="button" aria-expanded="false" aria-controls="'+pid+'">'
+          + '<span class="nom">'+esc(it.t)+"</span>"+badge+'<span class="chev" aria-hidden="true">▸</span></button>'
+          + '<div class="ent-panel" id="'+pid+'" role="region" hidden>'+foto+"<p>"+esc(it.d)+"</p></div></article>";
       }).join("");
-      return h + "</section>";
+      return '<section class="categoria" id="'+esc(s.id)+'" data-cat="'+esc(s.id)+'">'
+        + '<button class="cat-btn" type="button" aria-expanded="false" aria-controls="panel-'+esc(s.id)+'">'
+        + '<span class="icono" aria-hidden="true">'+esc(s.icono)+'</span>'
+        + '<span class="tit"><strong>'+esc(s.titulo)+"</strong><small>"+esc(resumen)+"</small></span>"
+        + '<span class="chev" aria-hidden="true">▸</span></button>'
+        + '<div class="cat-panel" id="panel-'+esc(s.id)+'" role="region" hidden>'
+        + '<p class="intro">'+esc(s.intro)+"</p>"+entradas+"</div></section>";
     }).join("");
-    document.getElementById("guia").innerHTML = html;
-    document.getElementById("vacio").style.display = total ? "none" : "block";
+    return '<div class="bloque"><h2>'+esc(b.titulo)+'</h2><p class="sub">'+esc(b.sub)+"</p>"+cats+"</div>";
+  }).join("");
+  document.getElementById("guia").innerHTML = html;
+
+  var buscador = document.getElementById("buscador");
+  var conteo = document.getElementById("conteo");
+  var vacio = document.getElementById("vacio");
+  var filtro = "todo";
+  var totalEntradas = secciones.reduce(function(a,s){return a+s.items.length;},0);
+
+  function fijar(btn, abrir){
+    btn.setAttribute("aria-expanded", abrir ? "true" : "false");
+    document.getElementById(btn.getAttribute("aria-controls")).hidden = !abrir;
   }
-  document.getElementById("buscador").addEventListener("input", function(){
-    render(norm(this.value.trim()));
+  function alternar(btn){ fijar(btn, btn.getAttribute("aria-expanded")!=="true"); }
+
+  document.getElementById("guia").addEventListener("click", function(ev){
+    var btn = ev.target.closest(".cat-btn,.ent-btn");
+    if(btn) alternar(btn);
   });
-  render("");
+
+  function aplicar(){
+    var q = norm(buscador.value.trim());
+    var activo = q !== "" || filtro !== "todo";
+    var visibles = 0;
+    document.querySelectorAll(".bloque").forEach(function(bloque){
+      var bloqueVisible = false;
+      bloque.querySelectorAll(".categoria").forEach(function(cat){
+        var catVisible = 0;
+        cat.querySelectorAll(".entrada").forEach(function(ent){
+          var ok = (!q || ent.dataset.busca.indexOf(q)!==-1)
+                && (filtro==="todo" || ent.dataset.estado===filtro);
+          ent.hidden = !ok;
+          if(ok){
+            catVisible++; visibles++;
+            if(activo) fijar(ent.querySelector(".ent-btn"), true);
+          }
+        });
+        cat.hidden = activo && catVisible===0;
+        if(catVisible) bloqueVisible = true;
+        if(activo) fijar(cat.querySelector(".cat-btn"), catVisible>0);
+      });
+      bloque.hidden = activo && !bloqueVisible;
+    });
+    if(!activo){
+      document.querySelectorAll(".cat-btn,.ent-btn").forEach(function(btn){ fijar(btn,false); });
+      conteo.textContent = totalEntradas+" entradas";
+    } else {
+      conteo.textContent = visibles+(visibles===1?" resultado":" resultados");
+    }
+    vacio.hidden = visibles!==0;
+  }
+
+  buscador.addEventListener("input", aplicar);
+  document.querySelectorAll(".chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      filtro = chip.dataset.filtro;
+      document.querySelectorAll(".chip").forEach(function(c){
+        c.setAttribute("aria-pressed", c===chip ? "true" : "false");
+      });
+      aplicar();
+    });
+  });
+  document.getElementById("abrir-todo").addEventListener("click", function(){
+    document.querySelectorAll(".categoria:not([hidden]) .cat-btn, .entrada:not([hidden]) .ent-btn")
+      .forEach(function(btn){ fijar(btn,true); });
+  });
+  document.getElementById("cerrar-todo").addEventListener("click", function(){
+    document.querySelectorAll(".cat-btn,.ent-btn").forEach(function(btn){ fijar(btn,false); });
+  });
+
+  aplicar();
+
+  /* Hash: abrir la categoría enlazada (#perdibles, #codigos…) */
+  function abrirHash(){
+    var id = decodeURIComponent((location.hash||"").slice(1));
+    if(!id) return;
+    var cat = document.getElementById(id);
+    if(cat && cat.classList.contains("categoria")){
+      fijar(cat.querySelector(".cat-btn"), true);
+      cat.scrollIntoView({block:"start"});
+    }
+  }
+  window.addEventListener("hashchange", abrirHash);
+  abrirHash();
 })();
 </script>
 </body>
