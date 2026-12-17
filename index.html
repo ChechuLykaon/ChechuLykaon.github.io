@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChechuLykaonYT · GTA VI en Leonida</title>
-<meta name="description" content="Directos, guías, secretos y fails de GTA VI en español. Todos los enlaces de ChechuLykaonYT.">
+<title>ChechuLykaon YT · Mapa y guía de GTA VI en español</title>
+<meta name="description" content="Mapa interactivo y guía completísima de GTA VI en español, gratis y pública para todos: 141 descubrimientos, 325 entradas de guía y radio/TV de Leonida. Directos y comunidad de ChechuLykaon YT.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Passion+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -16,68 +16,54 @@
   h1,h2,h3{font-family:var(--font-title);font-weight:400;letter-spacing:.4px}
   :root{--pink:#ff2e88;--cyan:#22d3ee;--violet:#a855f7;--ink:#07031a;--card:rgba(16,8,42,.78);--line:rgba(34,211,238,.35);--muted:#c9d4ff;--text:#f4f7ff}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--font-body);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:32px 16px;background:
+  body{font-family:var(--font-body);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:20px 16px 28px;background:
     radial-gradient(600px 320px at 85% -5%,rgba(255,46,136,.38),transparent 60%),
     radial-gradient(560px 320px at 5% 8%,rgba(34,211,238,.30),transparent 60%),
     radial-gradient(700px 420px at 50% 110%,rgba(168,85,247,.32),transparent 65%),
     linear-gradient(180deg,#050218 0%,#12062e 45%,#03182b 100%);background-attachment:fixed}
   body::before{content:"";position:fixed;inset:auto 0 0 0;height:38vh;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 34px,rgba(34,211,238,.10) 34px 35px),linear-gradient(180deg,transparent,rgba(255,46,136,.12));transform:perspective(300px) rotateX(58deg);transform-origin:bottom;opacity:.55}
-  main{width:100%;position:relative;z-index:1}
-  .avatar{border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:3px solid var(--pink);box-shadow:0 0 0 3px rgba(34,211,238,.75),0 0 34px rgba(255,46,136,.75),0 0 70px rgba(168,85,247,.45)}
-  h1{font-family:var(--font-title);font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:0 0 6px rgba(255,46,136,.95),0 0 18px rgba(255,46,136,.75),3px 3px 0 rgba(34,211,238,.85),0 0 42px rgba(168,85,247,.6)}
-  h2,h3{color:#fff}
-  .tag{color:var(--muted);line-height:1.55}
-  footer{margin-top:32px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
-  footer a,.back{color:#7dd3fc}
-  footer a:hover,.back:hover{color:#fda4af;text-shadow:0 0 12px rgba(255,46,136,.8)}
+  main{width:100%;max-width:480px;text-align:center;position:relative;z-index:1}
+  .avatar{width:112px;height:112px;margin:0 auto 12px;border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:3px solid var(--pink);box-shadow:0 0 0 3px rgba(34,211,238,.75),0 0 34px rgba(255,46,136,.75),0 0 70px rgba(168,85,247,.45)}
+  h1{font-family:var(--font-title);font-size:34px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:0 0 6px rgba(255,46,136,.95),0 0 18px rgba(255,46,136,.75),3px 3px 0 rgba(34,211,238,.85),0 0 42px rgba(168,85,247,.6)}
+  h2{color:#fff;font-size:22px;letter-spacing:1px;text-transform:uppercase;margin:24px 0 4px;text-shadow:0 0 14px rgba(34,211,238,.65),2px 2px 0 rgba(255,46,136,.55)}
+  .tag{color:var(--muted);line-height:1.5;margin:8px 0 14px;font-size:15px}
+  .valor{font-size:14.5px;line-height:1.55;color:#fff;background:linear-gradient(135deg,rgba(255,46,136,.20),rgba(16,8,42,.82) 50%,rgba(34,211,238,.18));border:1px solid var(--line);border-radius:16px;padding:13px 16px;box-shadow:0 0 20px rgba(168,85,247,.25)}
+  .valor strong{color:#7dd3fc}
+  a.link{font-family:var(--font-title);letter-spacing:.4px;display:block;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(255,46,136,.14),var(--card) 45%,rgba(34,211,238,.14));border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin:11px 0;font-weight:400;font-size:19px;box-shadow:0 0 18px rgba(34,211,238,.14),inset 0 0 18px rgba(168,85,247,.10);transition:transform .15s,box-shadow .15s,border-color .15s}
+  a.link:hover{transform:translateY(-2px);border-color:var(--pink);box-shadow:0 0 24px rgba(255,46,136,.45),0 0 44px rgba(34,211,238,.22)}
+  a.link small{font-family:var(--font-body);letter-spacing:0;display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+  a.web{padding:18px;text-align:left;border-color:rgba(255,46,136,.55);background:linear-gradient(135deg,rgba(255,46,136,.24),var(--card) 48%,rgba(34,211,238,.20));box-shadow:0 0 24px rgba(255,46,136,.28),0 0 40px rgba(34,211,238,.16)}
+  a.web .cifras{font-family:var(--font-body);display:block;font-weight:800;font-size:14px;color:#7dd3fc;letter-spacing:.2px;margin-top:5px}
+  a.live{border-color:var(--pink);background:linear-gradient(135deg,rgba(255,46,136,.32),rgba(168,85,247,.20));box-shadow:0 0 26px rgba(255,46,136,.5)}
+  .hero{margin:0 0 16px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 26px rgba(255,46,136,.35),0 0 44px rgba(34,211,238,.20)}
+  .hero img{width:100%;height:150px;object-fit:cover;object-position:center 28%;display:block}
+  .hero figcaption{font-size:11px;color:var(--muted);text-align:center;padding:5px 8px;background:rgba(7,3,26,.72)}
+  footer{margin-top:28px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
+  footer a{color:#7dd3fc}
+  footer a:hover{color:#fda4af;text-shadow:0 0 12px rgba(255,46,136,.8)}
   :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-  main{max-width:480px;text-align:center}
-  .avatar{width:150px;height:150px;margin:0 auto 18px}
-  h1{font-size:32px}
-  .tag{margin:10px 0 28px;font-size:15px}
-  a.link{font-family:var(--font-title);letter-spacing:.4px;display:block;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(255,46,136,.14),var(--card) 45%,rgba(34,211,238,.14));border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:12px 0;font-weight:400;font-size:19px;box-shadow:0 0 18px rgba(34,211,238,.14),inset 0 0 18px rgba(168,85,247,.10);transition:transform .15s,box-shadow .15s,border-color .15s}
-  a.link:hover{transform:translateY(-2px);border-color:var(--pink);box-shadow:0 0 24px rgba(255,46,136,.45),0 0 44px rgba(34,211,238,.22)}
-  a.link small{font-family:var(--font-body);letter-spacing:0;display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:3px}
-  a.live{border-color:var(--pink);background:linear-gradient(135deg,rgba(255,46,136,.32),rgba(168,85,247,.20));box-shadow:0 0 26px rgba(255,46,136,.5)}
-  .hero{margin:0 0 22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 26px rgba(255,46,136,.35),0 0 44px rgba(34,211,238,.20)}
-  .hero img{width:100%;height:auto;display:block}
-  .hero figcaption{font-size:11px;color:var(--muted);text-align:center;padding:6px 8px;background:rgba(7,3,26,.72)}
-
-  /* Navegación común entre webs + perfil ChechuLykaon YT */
-  .webs-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto;max-width:860px;position:relative;z-index:5}
-  .webs-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 13px;border-radius:999px;border:1px solid rgba(34,211,238,.55);background:rgba(16,8,42,.82);box-shadow:0 0 14px rgba(34,211,238,.16)}
-  .webs-nav a:hover{border-color:#ff2e88;box-shadow:0 0 18px rgba(255,46,136,.45)}
-  .webs-nav a[aria-current="page"]{background:linear-gradient(135deg,#ff2e88,#a855f7);border-color:#fff}
-  .perfil-chechu{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:0 auto 16px;color:#c9d4ff;font-size:13px;text-align:center}
-  .perfil-chechu img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #ff2e88}
-  .perfil-chechu strong{color:#fff;font-size:15px}
-  .perfil-chechu a{color:#7dd3fc;text-decoration:none;font-weight:700}
-  .perfil-chechu a:hover{color:#fda4af}
-  aside.panel .webs-nav{justify-content:flex-start;margin:12px 0}
-  aside.panel .perfil-chechu{justify-content:flex-start;text-align:left;margin-bottom:8px}
-  .perfil-chechu a.seguir{color:#fff;background:linear-gradient(135deg,rgba(255,46,136,.85),rgba(168,85,247,.85));border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:7px 11px;box-shadow:0 0 14px rgba(255,46,136,.35)}
-  .perfil-chechu a.seguir:hover{color:#fff;border-color:#22d3ee;box-shadow:0 0 18px rgba(34,211,238,.5)}
 </style>
 </head>
 <body>
 <main>
   <figure class="hero"><img src="media/arte-hero-home.jpg" alt="Jason y Lucía sobre Vice City"><figcaption>Arte oficial de GTA VI</figcaption></figure>
-  <img class="avatar" src="avatar.png" alt="@ChechuLykaonYT">
-  <h1>@ChechuLykaonYT</h1>
-  <p class="tag">🌴 GTA VI en español: directos, guías, secretos y fails recorriendo Leonida.</p>
-  <nav class="webs-nav" aria-label="Webs de ChechuLykaon YT"><a href="index.html" aria-current="page">🏠 Inicio</a><a href="codigos.html">🗺️ Mapa interactivo</a><a href="guia.html">📖 Guía</a><a href="radio-tv.html">📻📺 Radio y TV</a></nav>
-  <div class="perfil-chechu"><img src="avatar.png" alt="ChechuLykaon YT"><strong>ChechuLykaon YT</strong><span>GTA VI en español desde Vallekas</span><a class="seguir" href="https://www.instagram.com/chechulykaonyt/">📸 Seguirme en Instagram</a><a class="seguir" href="https://www.youtube.com/@ChechuLykaonYT?sub_confirmation=1">▶️ Suscribirse · plataforma roja</a><a class="seguir" href="https://www.tiktok.com/@chechulykaonyt">🎵 Seguirme en TikTok</a><a class="seguir" href="https://www.twitch.tv/chechulykaonyt">🟣 Seguirme · plataforma morada</a><a class="seguir" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a Discord</a><a href="index.html">Perfil y enlaces</a></div>
+  <img class="avatar" src="avatar.png" alt="ChechuLykaon YT">
+  <h1>ChechuLykaon YT</h1>
+  <p class="tag">🌴 GTA VI en español desde Vallekas: directos, guías, secretos y fails recorriendo Leonida.</p>
+  <p class="valor">🗺️ <strong>Mapa interactivo y guía completísima de GTA VI en español</strong>, con la información pública y gratis para todos; el verificador de progreso es para la comunidad de <strong>LA CUEVA DE CHECHULYKAON</strong>.</p>
 
-  <a class="link live" href="https://www.twitch.tv/chechulykaonyt">🔴 Directos en Twitch<small>chechulykaonyt · casi cada noche</small></a>
-  <a class="link" href="https://www.youtube.com/@ChechuLykaonYT">▶️ YouTube<small>Shorts diarios, guías y recopilatorios</small></a>
+  <h2>Explora Leonida</h2>
+  <a class="link web" href="codigos.html">🗺️ Mapa interactivo GTA VI<span class="cifras">141 descubrimientos · 72 pines</span><small>Códigos, secretos y coleccionables con su zona en el mapa. Información pública, sin registro.</small></a>
+  <a class="link web" href="guia.html">📖 Guía completísima GTA VI<span class="cifras">325 entradas</span><small>Capítulos, actividades, coleccionables, dinero y camino al 100%, ordenado por apartados.</small></a>
+  <a class="link web" href="radio-tv.html">📻📺 Radio y TV de Leonida<span class="cifras">24 emisoras · 344 canciones · 3 canales</span><small>Todas las emisoras con sus temas y los canales de la tele de Leonida.</small></a>
+
+  <h2>Directos y comunidad</h2>
+  <a class="link live" href="https://www.twitch.tv/chechulykaonyt">🔴 Directos · plataforma morada<small>chechulykaonyt · casi cada noche recorriendo Leonida</small></a>
+  <a class="link" href="https://www.youtube.com/@ChechuLykaonYT">▶️ Plataforma roja<small>@ChechuLykaonYT · Shorts diarios, guías y recopilatorios</small></a>
   <a class="link" href="https://www.tiktok.com/@chechulykaonyt">🎵 TikTok<small>@chechulykaonyt · clips y directos</small></a>
   <a class="link" href="https://www.instagram.com/chechulykaonyt/">📸 Instagram<small>@chechulykaonyt · reels y stories de directo</small></a>
-  <a class="link" href="https://discord.com/invite/fPKGUQjU2H">💬 Discord · LA CUEVA DE CHECHULYKAON<small>Comunidad, guías, retos y avisos de directo · la información de las webs es pública; el verificador es para miembros</small></a>
-  <a class="link" href="codigos.html">🗺️ Mapa interactivo GTA VI<small>141 descubrimientos · 72 pines · códigos y secretos · información pública, sin registro</small></a>
-  <a class="link" href="guia.html">📖 Guía-repositorio GTA VI<small>Capítulos, actividades, coleccionables, dinero y 100%</small></a>
-  <a class="link" href="radio-tv.html">📻📺 Radio y TV de Leonida<small>24 emisoras · 344 canciones listadas · 3 canales</small></a>
+  <a class="link" href="https://discord.com/invite/fPKGUQjU2H">💬 Discord · LA CUEVA DE CHECHULYKAON<small>Comunidad, retos, avisos de directo y verificador de progreso para miembros</small></a>
 
   <footer>
     Cultura urbana: <a href="https://www.instagram.com/funkmamma/">@funkmamma</a><br>
