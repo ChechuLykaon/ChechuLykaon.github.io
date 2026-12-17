@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía GTA VI · Repositorio útil · ChechuLykaonYT</title>
-<meta name="description" content="Repositorio consultable de GTA VI en español: dinero, perdibles, coleccionables, vehículos, códigos por regiones, checklist del 100% y curiosidades de la saga, con aviso de spoilers.">
+<meta name="description" content="Repositorio consultable de GTA VI en español: dinero, perdibles, coleccionables, vehículos, códigos por regiones, checklist del 100%, curiosidades de la saga y radio y TV de Leonida, con aviso de spoilers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Passion+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -83,6 +83,8 @@
   .ent-panel{padding:0 13px 13px}
   .ent-panel p{color:#e8edff;font-size:14px;line-height:1.65}
   .ent-panel img.foto{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:0 0 10px;box-shadow:0 0 18px rgba(34,211,238,.25)}
+  .ent-panel a.abrir{display:inline-block;margin-top:10px;font-family:var(--font-title);letter-spacing:.4px;color:#fff;text-decoration:none;background:linear-gradient(135deg,rgba(255,46,136,.85),rgba(168,85,247,.85));border:1px solid var(--pink);border-radius:999px;padding:8px 14px;font-size:15px;box-shadow:0 0 14px rgba(255,46,136,.45)}
+  .ent-panel a.abrir:hover{box-shadow:0 0 20px rgba(255,46,136,.75)}
   [hidden]{display:none!important}
   .vacio{color:var(--muted);text-align:center;padding:26px 0}
   footer{margin-top:32px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
@@ -142,11 +144,30 @@
 <script>
 (function(){
   "use strict";
-  var secciones = window.GUIA || [];
+  var secciones = (window.GUIA || []).concat([{
+    id:"radio-tv", icono:"📻📺", titulo:"Radio y TV de Leonida",
+    resumen:"3 canales · 24 emisoras · 344 canciones · 🧪 Por probar",
+    intro:"El apartado completo de radio y televisión vive en su propia página: aquí tienes el acceso rápido a cada parte.",
+    items:[
+      {t:"📺 Televisión: Weazel, Megamundo y Visit Leonida", estado:"por-probar",
+       d:"Los 3 canales de la tele de Leonida con sus programas y anuncios: Weazel News, Macca & Friends, las telenovelas de Megamundo y los espacios de Visit Leonida.",
+       enlace:"radio-tv.html#television", busca:"television tele canales weazel megamundo visit leonida programas anuncios telenovela"},
+      {t:"📻 Radio y emisoras por género", estado:"por-probar",
+       d:"24 emisoras con género, locutores y 344 canciones listadas: rap, reguetón, salsa, dub, rock, jazz, clásica y más, incluidas las ocultas y la local del Mud Club.",
+       enlace:"radio-tv.html#emisoras", busca:"radio emisoras canciones musica genero locutores playlist ocultas"},
+      {t:"🎙️ Tertulia y pódcasts", estado:"por-probar",
+       d:"The Wipe, NSLV y WKTT: la radio hablada y satírica de Leonida, con sus programas y pódcasts.",
+       enlace:"radio-tv.html#tertulia", busca:"tertulia podcasts the wipe nslv wktt radio hablada satira"},
+      {t:"🎧 Cómo sintonizar y ajuste para directos", estado:"por-probar",
+       d:"Cómo poner la radio en el vehículo y a pie con auriculares, y el ajuste para silenciar la música con licencia cuando emites en directo.",
+       enlace:"radio-tv.html#como", busca:"sintonizar auriculares vehiculo coche directo stream musica licencia copyright"}
+    ]
+  }]);
   var BLOQUES = [
     {titulo:"🚀 Empezar sin perder nada", sub:"Lo que conviene saber antes de avanzar la historia.", ids:["dinero-cap1","perdibles"]},
     {titulo:"📈 Progresar y coleccionar", sub:"Dinero, coleccionables, vehículos y armas para ir a más.", ids:["coleccionables","dinero","vehiculos-armas"]},
-    {titulo:"⚡ Consultar rápido", sub:"Códigos, el 100% y curiosidades, a un toque.", ids:["codigos","cien","curiosidades"]}
+    {titulo:"⚡ Consultar rápido", sub:"Códigos, el 100% y curiosidades, a un toque.", ids:["codigos","cien","curiosidades"]},
+    {titulo:"📻📺 Radio y TV de Leonida", sub:"Canales, emisoras y canciones de Leonida, en su apartado completo.", ids:["radio-tv"]}
   ];
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
@@ -156,17 +177,19 @@
   var html = BLOQUES.map(function(b){
     var cats = b.ids.map(porId).filter(Boolean).map(function(s){
       var probados = s.items.filter(function(it){return it.estado==="probado";}).length;
-      var resumen = s.items.length+" entradas · ✅ "+probados+" probadas · 🧪 "+(s.items.length-probados)+" por probar";
+      var resumen = s.resumen || (s.items.length+" entradas · ✅ "+probados+" probadas · 🧪 "+(s.items.length-probados)+" por probar");
       var entradas = s.items.map(function(it,idx){
         var badge = it.estado==="probado"
           ? '<span class="badge probado">✅ Probado</span>'
           : '<span class="badge por-probar">🧪 Por probar</span>';
         var foto = it.imagen ? '<img class="foto" src="'+esc(it.imagen)+'" alt="'+esc(it.t)+'" loading="lazy">' : "";
         var pid = "ent-"+s.id+"-"+idx;
-        return '<article class="entrada" data-estado="'+esc(it.estado)+'" data-busca="'+esc(norm(s.titulo+" "+it.t+" "+it.d))+'">'
+        return '<article class="entrada" data-estado="'+esc(it.estado)+'" data-busca="'+esc(norm(s.titulo+" "+it.t+" "+it.d+" "+(it.busca||"")))+'">'
           + '<button class="ent-btn" type="button" aria-expanded="false" aria-controls="'+pid+'">'
           + '<span class="nom">'+esc(it.t)+"</span>"+badge+'<span class="chev" aria-hidden="true">▸</span></button>'
-          + '<div class="ent-panel" id="'+pid+'" role="region" hidden>'+foto+"<p>"+esc(it.d)+"</p></div></article>";
+          + '<div class="ent-panel" id="'+pid+'" role="region" hidden>'+foto+"<p>"+esc(it.d)+"</p>"
+          + (it.enlace ? '<a class="abrir" href="'+esc(it.enlace)+'">Abrir apartado →</a>' : "")
+          + "</div></article>";
       }).join("");
       return '<section class="categoria" id="'+esc(s.id)+'" data-cat="'+esc(s.id)+'">'
         + '<button class="cat-btn" type="button" aria-expanded="false" aria-controls="panel-'+esc(s.id)+'">'
