@@ -7,7 +7,7 @@
 // cajas-codigos | coleccionables | vehiculos | armas | tiendas-servicios |
 // actividades-negocios | secretos-guinos | botin-dinero (+ subcategoria)
 // x/y: posición % sobre el mapa oficial de Leonida (media/mapa-leonida.jpg,
-// aportado por Jesus el 16/12/2026; solo si la zona consta verificada, si no null).
+// aportado por ChechuLykaon YT el 16/12/2026; solo si la zona consta verificada, si no null).
 window.DESCUBRIMIENTOS = [
   {
     id: "caja-fuerte-leroy-rook",
@@ -1648,11 +1648,146 @@ window.DESCUBRIMIENTOS = [
     "recompensa": "«Resistencia aumentada» al entrenar, con contador de repeticiones (2/10 en mi partida)",
     "como": "Haz sentadillas en la terraza y completa las repeticiones para subir la resistencia; el tope de mejora, por probar.",
     "verificado": "17/12/2026"
-  }
+  },
+{
+  "id": "caza-unica-oso-negro",
+  "categoria": "secretos",
+  "seccion": "actividades-negocios",
+  "subcategoria": "Caza única · Bret 🧪",
+  "estado": "por-probar",
+  "titulo": "🐻 Oso negro único (por probar)",
+  "zona": "Sur de Hamlet, borde del arbolado",
+  "x": 51.5,
+  "y": 70.8,
+  "zonaPorProbar": true,
+  "donde": "Pin de zona aproximada 🧪: arbolado y camino de tierra al sur de Hamlet, donde el asfalto pasa a hierba, hacia los islotes del pantano. Se mueve por toda la zona; punto exacto por confirmar en mi partida.",
+  "recompensa": "Venta a Bret: 6.800–12.000 $ según el estado del cadáver",
+  "como": "Solo con Jason y tras la pista de Bret: sin su aviso no aparece, y con lluvia tampoco. Rastrea la zona con calma y caza limpio; en mal estado Bret no compra los únicos. Detalle y precios en la guía, apartado Caza."
+},
+{
+  "id": "caza-unica-ciervo",
+  "categoria": "secretos",
+  "seccion": "actividades-negocios",
+  "subcategoria": "Caza única · Bret 🧪",
+  "estado": "por-probar",
+  "titulo": "🦌 Ciervo macho único (por probar)",
+  "zona": "Costa al noreste de Grayson, junto al puente de acero",
+  "x": 37,
+  "y": 18.5,
+  "zonaPorProbar": true,
+  "donde": "Pin de zona aproximada 🧪: franja costera al noreste de Grayson, entre la carretera y el mar, pasado el puente de acero hacia la desembocadura. Punto exacto por confirmar en mi partida.",
+  "recompensa": "Venta a Bret: 6.400–11.250 $ según el estado del cadáver",
+  "como": "Solo con Jason y tras la pista de Bret: sin su aviso no aparece, y con lluvia tampoco. Rastrea la zona con calma y caza limpio; en mal estado Bret no compra los únicos. Detalle y precios en la guía, apartado Caza."
+},
+{
+  "id": "caza-unica-coyote",
+  "categoria": "secretos",
+  "seccion": "actividades-negocios",
+  "subcategoria": "Caza única · Bret 🧪",
+  "estado": "por-probar",
+  "titulo": "🐺 Coyote único (por probar)",
+  "zona": "Granjas al norte de Belville",
+  "x": 64,
+  "y": 39.8,
+  "zonaPorProbar": true,
+  "donde": "Pin de zona aproximada 🧪: campos y pastos al norte de Belville. Se mueve por su zona; punto exacto por confirmar en mi partida.",
+  "recompensa": "Venta a Bret: 9.500–16.750 $ según el estado del cadáver",
+  "como": "Solo con Jason y tras la pista de Bret: sin su aviso no aparece, y con lluvia tampoco. Rastrea la zona con calma y caza limpio; en mal estado Bret no compra los únicos. Detalle y precios en la guía, apartado Caza."
+},
+{
+  "id": "caza-unica-cocodrilo",
+  "categoria": "secretos",
+  "seccion": "actividades-negocios",
+  "subcategoria": "Caza única · Bret 🧪",
+  "estado": "por-probar",
+  "titulo": "🐊 Cocodrilo único (por probar)",
+  "zona": "Isla entre Wetman Bay y Cottonmouth Lake, Grassrivers",
+  "x": 47,
+  "y": 71.5,
+  "zonaPorProbar": true,
+  "donde": "Pin de zona aproximada 🧪: isla pantanosa entre Wetman Bay y Cottonmouth Lake; hace falta barco. Punto exacto por confirmar en mi partida.",
+  "recompensa": "Venta a Bret: 16.250–28.250 $ según el estado del cadáver",
+  "como": "Solo con Jason y tras la pista de Bret: sin su aviso no aparece, y con lluvia tampoco. Rastrea la zona con calma y caza limpio; en mal estado Bret no compra los únicos. Detalle y precios en la guía, apartado Caza."
+},
+{
+  "id": "caza-unica-caiman-golf",
+  "categoria": "secretos",
+  "seccion": "actividades-negocios",
+  "subcategoria": "Caza única · Bret 🧪",
+  "estado": "por-probar",
+  "titulo": "⛳ Caimán de campo de golf único (por probar)",
+  "zona": "Estanque del hoyo 4, Leaf Links",
+  "x": 80,
+  "y": 43.8,
+  "zonaPorProbar": true,
+  "donde": "Pin de zona aproximada 🧪: estanque del hoyo 4 del campo de golf de Leaf Links, al noreste de Vice City. Es el noveno único, fuera de la lista de 8 del desafío. Punto exacto por confirmar en mi partida.",
+  "recompensa": "Venta a Bret: 14.250–25.000 $ según el estado del cadáver",
+  "como": "Solo con Jason y tras la pista de Bret: sin su aviso no aparece, y con lluvia tampoco. Rastrea la zona con calma y caza limpio; en mal estado Bret no compra los únicos. Detalle y precios en la guía, apartado Caza."
+},
+{
+  "id": "caza-unica-pantera",
+  "categoria": "secretos",
+  "seccion": "actividades-negocios",
+  "subcategoria": "Caza única · Bret 🧪",
+  "estado": "por-probar",
+  "titulo": "🐆 Pantera única (por probar)",
+  "zona": "Isla Belpoint, al oeste de Capri",
+  "x": 17,
+  "y": 58.5,
+  "zonaPorProbar": true,
+  "donde": "Pin de zona aproximada 🧪: isla Belpoint, al oeste de Capri; se llega en barco. La de pelaje morado, y puede atacar primero. Punto exacto por confirmar en mi partida.",
+  "recompensa": "Venta a Bret: 8.600–15.000 $ según el estado del cadáver",
+  "como": "Solo con Jason y tras la pista de Bret: sin su aviso no aparece, y con lluvia tampoco. Rastrea la zona con calma y caza limpio; en mal estado Bret no compra los únicos. Detalle y precios en la guía, apartado Caza."
+},
+{
+  "id": "caza-unica-caiman-pantano",
+  "categoria": "secretos",
+  "seccion": "actividades-negocios",
+  "subcategoria": "Caza única · Bret 🧪",
+  "estado": "por-probar",
+  "titulo": "🐊 Caimán del pantano único (por probar)",
+  "zona": "Interior del pantano de Buckskin, al oeste de Vice City",
+  "x": 42.5,
+  "y": 49.5,
+  "zonaPorProbar": true,
+  "donde": "Pin de zona aproximada 🧪: interior del pantano de Buckskin, entre islotes. Punto exacto por confirmar en mi partida.",
+  "recompensa": "Venta a Bret: 7.900–13.750 $ según el estado del cadáver",
+  "como": "Solo con Jason y tras la pista de Bret: sin su aviso no aparece, y con lluvia tampoco. Rastrea la zona con calma y caza limpio; en mal estado Bret no compra los únicos. Detalle y precios en la guía, apartado Caza."
+},
+{
+  "id": "caza-unica-zorro-blanco",
+  "categoria": "secretos",
+  "seccion": "actividades-negocios",
+  "subcategoria": "Caza única · Bret 🧪",
+  "estado": "por-probar",
+  "titulo": "🦊 Zorro blanco único (por probar)",
+  "zona": "Colinas de Howe Dairy, norte de Emerald Springs",
+  "x": 41.5,
+  "y": 42.8,
+  "zonaPorProbar": true,
+  "donde": "Pin de zona aproximada 🧪: colinas arboladas de Howe Dairy, al norte de Emerald Springs. Punto exacto por confirmar en mi partida.",
+  "recompensa": "Venta a Bret: 10.500–18.250 $ según el estado del cadáver",
+  "como": "Solo con Jason y tras la pista de Bret: sin su aviso no aparece, y con lluvia tampoco. Rastrea la zona con calma y caza limpio; en mal estado Bret no compra los únicos. Detalle y precios en la guía, apartado Caza."
+},
+{
+  "id": "caza-unica-jabali",
+  "categoria": "secretos",
+  "seccion": "actividades-negocios",
+  "subcategoria": "Caza única · Bret 🧪",
+  "estado": "por-probar",
+  "titulo": "🐗 Jabalí único (por probar)",
+  "zona": "Wild Hog Point, antigua estación de radar, al oeste de Port Gellhorn",
+  "x": 23.5,
+  "y": 40.3,
+  "zonaPorProbar": true,
+  "donde": "Pin de zona aproximada 🧪: matorral de Wild Hog Point, junto a la antigua estación de radar al oeste de Port Gellhorn. Punto exacto por confirmar en mi partida.",
+  "recompensa": "Venta a Bret: 10.500–18.250 $ según el estado del cadáver",
+  "como": "Solo con Jason y tras la pista de Bret: sin su aviso no aparece, y con lluvia tampoco. Rastrea la zona con calma y caza limpio; en mal estado Bret no compra los únicos. Detalle y precios en la guía, apartado Caza."
+}
 ];
 
 // Checklist completo por apartados de escaneo: totales del juego/guías y
-// conseguido SOLO verificado en la partida de Jesus. Mañana se importan sus
+// conseguido SOLO verificado en la partida de ChechuLykaon YT. Mañana se importan sus
 // capturas actualizando "conseguido" y añadiendo entradas, sin rehacer estructura.
 window.CHECKLIST = [
  {seccion:"cajas-codigos", icono:"🔐", titulo:"Cajas fuertes y códigos", items:[
@@ -1693,13 +1828,13 @@ window.CHECKLIST = [
    {nombre:"Trucos probados en mi partida", conseguido:null, total:null, estado:"por-probar"}]}
 ];
 
-// Verificador por categorías (guía PDF de coleccionables aportada por Jesus
+// Verificador por categorías (guía PDF de coleccionables aportada por ChechuLykaon YT
 // el 17/12/2026; hechos reescritos, todo por probar salvo campo "jesus").
 // Cada categoría es independiente: su contador, filtro y casillas propios.
 // El visitante marca «encontrado» y se guarda en su navegador (localStorage);
-// el progreso verificado de Jesus va aparte en el campo jesus de cada ítem.
+// el progreso verificado de ChechuLykaon YT va aparte en el campo jesus de cada ítem.
 window.VERIFICADOR = [
- {id:"cromos", icono:"🃏", titulo:"Cromos y cartas", totalJuego:480, requisito:"100 %: 15 de 18 sets completos", nota:"Se recogen en edificios y cajas; venderlos en empeños no borra el progreso.", items:[
+ {id:"cromos", icono:"🃏", titulo:"Cromos y cartas", totalJuego:480, requisito:"100 %: 15 de 18 sets completos", nota:"Sublista por set (18 sets, 480 cartas): marca cada set al completarlo. Se recogen en edificios y cajas; venderlos en empeños no borra el progreso. En mi partida: lucha libre 3/12 ✅ y 1 de 18 series descubierta; resto 🧪 por probar.", items:[
   {id:"cromos-flamingos", nombre:"Vice City Flamingos", total:24, nota:"Set de fútbol americano; localizaciones por ubicar en directo (la guía no las detalla)."},
   {id:"cromos-narcos", nombre:"Vice City Narcos", total:24, nota:"Set local de Vice City; localizaciones por ubicar en directo (la guía no las detalla)."},
   {id:"cromos-manatees", nombre:"Vice City Manatees", total:24, nota:"Set de béisbol/hockey; localizaciones por ubicar en directo (la guía no las detalla)."},
@@ -1769,9 +1904,15 @@ window.VERIFICADOR = [
   {id:"veh-industriales", nombre:"Industriales", total:6, jesus:"3/6 en mi partida ✅"},
   {id:"veh-deportivos", nombre:"Deportivos", total:13, jesus:"1/13 · Bravado Banshee ✅"},
   {id:"veh-resto", nombre:"Resto de clases del compendio", total:null, nota:"Pendiente de mis capturas del juego."}]},
- {id:"compendio-fauna", icono:"🦩", titulo:"Compendio · Fauna", totalJuego:255, requisito:"Opcional", nota:"Aves, mamíferos, peces, reptiles, fauna marina y domésticos: se estudian observándolos.", items:[
-  {id:"fauna-perros-gatos", nombre:"Perros y gatos", total:34, jesus:"20/34 en mi partida ✅"},
-  {id:"fauna-especies", nombre:"Especies por observar", total:255}]},
+ {id:"compendio-fauna", icono:"🦩", titulo:"Compendio · Fauna", totalJuego:255, requisito:"100 %: estudiar 100 de 255", nota:"255 entradas en 8 clases: se estudian observándolas con prismáticos o mira, sin matarlas. Todo 🧪 por probar salvo lo marcado ✅. La lista por especie y zona vive en la guía (Coleccionables · Fauna completa).", items:[
+  {id:"fauna-caza", nombre:"Caza", total:61, nota:"Bosques del norte, pantanos, campo y cayos. Incluye los 16 raros y 8 únicos de Bret; el caimán de golf único va aparte en el mapa."},
+  {id:"fauna-aves", nombre:"Aves", total:60, nota:"Por todo Leonida: suelo, árboles y vuelo; muchas en condados de Mariana y Kelly."},
+  {id:"fauna-pesca", nombre:"Peces", total:35, nota:"Mar, ríos y lagos; se registran pescándolos. Detalle por especie en la guía, apartado Pesca."},
+  {id:"fauna-perros-gatos", nombre:"Perros y gatos", total:34, nota:"Pueblos y ciudades, cerca de las casas; se registran interactuando con ellos.", jesus:"20/34 en mi partida ✅"},
+  {id:"fauna-mamiferos", nombre:"Mamíferos", total:18, nota:"Granjas, zoos y mar abierto: del caballo al manatí y la ballena."},
+  {id:"fauna-acuaticos", nombre:"Acuáticos", total:18, nota:"Sobre todo en el mar: tiburones, rayas, cangrejos y medusas; toca bucear o nadar."},
+  {id:"fauna-reptiles", nombre:"Reptiles y anfibios", total:6, nota:"Cerca del agua: ranas, sapo y tortugas en lagos, ríos, pantanos y playas."},
+  {id:"fauna-otros", nombre:"Otros", total:23, nota:"Variantes y mascotas especiales: mutados de Grassrivers, Karkinos, Dodo y compañía; varias por ubicar."}]},
  {id:"compendio-armas", icono:"🔫", titulo:"Compendio · Armas y equipo", totalJuego:208, requisito:"Opcional", nota:"Armas y variantes más equipamiento táctico.", items:[
   {id:"arm-fuego", nombre:"Armas de fuego", total:53, jesus:"16/53 en mi partida ✅"},
   {id:"arm-cuerpo", nombre:"Cuerpo a cuerpo", total:9},
@@ -1810,9 +1951,9 @@ window.VERIFICADOR = [
   {id:"mis-trucos-filtros", nombre:"Filtros de pantalla", total:16, nota:"Se desbloquean con coleccionables: cartas Flamingos, WAiNK, meditaciones, pesca…"}]}
 ];
 
-/* ===== Taxonomía del mapa (listado de Jesus, 17/12/2026) =====
+/* ===== Taxonomía del mapa (listado de ChechuLykaon YT, 17/12/2026) =====
    Grupos 1-5 con subcategorías. Totales marcados 🧪 por probar
-   hasta verificarlos en la partida de Jesus.
+   hasta verificarlos en la partida de ChechuLykaon YT.
    Corrección de slugs: payday-loan = préstamos rápidos (7) y
    gang-operation = operaciones ilegales (40); las casas de empeño y
    joyerías atracables van dentro de robos relámpago. */
@@ -1908,7 +2049,8 @@ var MAPA_TAXONOMIA = {
  "entrada-claraboya-nave":["otros","easter-eggs"],"efigies-valle-pelican":["otros","easter-eggs"],
  "meditacion-muelle-pantano":["otros","secretos"],"carteles-turistas-desaparecidos":["otros","easter-eggs"],
  "ruinas-molino-meditacion":["otros","secretos"],
- "bolsa-alijo-maletero":["otros","botin"], "saqueo-oficina-pantano":["otros","botin"], "robo-trailer-parque-trailers":["otros","botin"], "empenos-compramos-oro":["otros","tiendas-servicios"], "key-lento-medical-offices":["otros","tiendas-servicios"], "gasolinera-repostar-reparar":["otros","tiendas-servicios"], "barberia-grassrivers-watson-bay":["otros","tiendas-servicios"], "ron-stop-n-snack-cajero":["otros","tiendas-servicios"], "mercadillo-jardin-gorra":["otros","tiendas-servicios"], "bargain-world-moto-cross":["otros","tiendas-servicios"], "collares-personales-tienda":["otros","tiendas-servicios"], "club-final-chapter-no-refunds":["otros","tiendas-servicios"], "cajero-banco-tienda-rural":["otros","tiendas-servicios"], "astillero-jetsam-armeria-aguila":["otros","tiendas-servicios"], "armeria-pueblo-torre-kelly":["otros","tiendas-servicios"], "matricula-moto-zombie-bobber":["vehiculos","veh-talleres-mod"], "watkins-auto-parts":["vehiculos","veh-talleres-mod"], "burnout-we-buy-sell-gellhorn":["vehiculos","veh-talleres-mod"], "nagasaki-marine-hidroavion":["vehiculos","veh-destacados"], "aerodeslizador-pantano":["vehiculos","veh-destacados"], "pista-rapida-boone":["otros","actividades"], "granja-kyle-pilot-wanted":["otros","actividades"], "pista-aceleracion-stand-01":["otros","actividades"], "drones-top-fun-isla-draper":["otros","actividades"], "sentadillas-terraza-resistencia":["otros","actividades"], "rancho-caballos-corral":["otros","secretos"], "tanque-industrial-isla-draper":["otros","secretos"], "casa-teclado-stop-coche-rojo":["otros","secretos"]
+ "bolsa-alijo-maletero":["otros","botin"], "saqueo-oficina-pantano":["otros","botin"], "robo-trailer-parque-trailers":["otros","botin"], "empenos-compramos-oro":["otros","tiendas-servicios"], "key-lento-medical-offices":["otros","tiendas-servicios"], "gasolinera-repostar-reparar":["otros","tiendas-servicios"], "barberia-grassrivers-watson-bay":["otros","tiendas-servicios"], "ron-stop-n-snack-cajero":["otros","tiendas-servicios"], "mercadillo-jardin-gorra":["otros","tiendas-servicios"], "bargain-world-moto-cross":["otros","tiendas-servicios"], "collares-personales-tienda":["otros","tiendas-servicios"], "club-final-chapter-no-refunds":["otros","tiendas-servicios"], "cajero-banco-tienda-rural":["otros","tiendas-servicios"], "astillero-jetsam-armeria-aguila":["otros","tiendas-servicios"], "armeria-pueblo-torre-kelly":["otros","tiendas-servicios"], "matricula-moto-zombie-bobber":["vehiculos","veh-talleres-mod"], "watkins-auto-parts":["vehiculos","veh-talleres-mod"], "burnout-we-buy-sell-gellhorn":["vehiculos","veh-talleres-mod"], "nagasaki-marine-hidroavion":["vehiculos","veh-destacados"], "aerodeslizador-pantano":["vehiculos","veh-destacados"], "pista-rapida-boone":["otros","actividades"], "granja-kyle-pilot-wanted":["otros","actividades"], "pista-aceleracion-stand-01":["otros","actividades"], "drones-top-fun-isla-draper":["otros","actividades"], "sentadillas-terraza-resistencia":["otros","actividades"], "rancho-caballos-corral":["otros","secretos"], "tanque-industrial-isla-draper":["otros","secretos"], "casa-teclado-stop-coche-rojo":["otros","secretos"],
+ "caza-unica-oso-negro":["otros","animales"], "caza-unica-ciervo":["otros","animales"], "caza-unica-coyote":["otros","animales"], "caza-unica-cocodrilo":["otros","animales"], "caza-unica-caiman-golf":["otros","animales"], "caza-unica-pantera":["otros","animales"], "caza-unica-caiman-pantano":["otros","animales"], "caza-unica-zorro-blanco":["otros","animales"], "caza-unica-jabali":["otros","animales"]
 };
 window.DESCUBRIMIENTOS.forEach(function(d){
   var t = MAPA_TAXONOMIA[d.id];

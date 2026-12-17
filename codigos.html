@@ -309,6 +309,7 @@
       <h3>✅ Verificador desbloqueado, miembro de La cueva</h3>
       <p><span id="sesion-usuario"></span>Marca lo que vayas encontrando; tus marcas se guardan en tu navegador.</p>
       <p>✋ <strong>«Ya lo tengo hecho»</strong>: marca también lo que ya tienes hecho aunque no se haya visto en VOD. Cuenta en el progreso, en cian, distinto del ✅ verificado en VOD.</p>
+      <p>✋ <strong>Consolidar marcas</strong>: exporta o copia tus marcas y pásaselas a ChechuLykaon YT en el chat; las suyas se consolidan en la web en cian ✋ tal cual las pase, sin inventar ninguna. Importar aquí fusiona marcas sin borrar las que ya tengas.</p>
       <div class="fila">
         <button type="button" id="exportar-marcas">⬇️ Exportar mis marcas</button>
         <button type="button" id="copiar-marcas">📋 Copiar marcas para Chechu</button>
@@ -486,7 +487,7 @@
       if(filtroCat!=="todo"&&cat.grupo!==filtroCat) return false;
       if(soloPendientes&&!cat.items.some(function(it){return !marcas[it.id]&&!marcasJesus[it.id];})) return false;
       if(!busqCat) return true;
-      return (cat.titulo+" "+cat.items.map(function(i){return i.nombre;}).join(" ")).toLowerCase().indexOf(busqCat)>-1;
+      return (cat.titulo+" "+cat.items.map(function(i){return i.nombre+" "+(i.nota||"");}).join(" ")).toLowerCase().indexOf(busqCat)>-1;
     });
     var gruposOrden=(window.TAXONOMIA||[]).map(function(g){return g.id;});
     $("categorias").innerHTML=gruposOrden.filter(function(gid){
@@ -506,7 +507,7 @@
           esc(cat.requisito)+". "+esc(cat.nota)+'</p><div class="barra"><i style="width:'+(c.total?Math.round(c.hechos/c.total*100):0)+'%"></i></div></div>';
         var items=cat.items.filter(function(it){
           if(soloPendientes&&(marcas[it.id]||marcasJesus[it.id])) return false;
-          return !busqCat||(cat.titulo+" "+it.nombre).toLowerCase().indexOf(busqCat)>-1;
+          return !busqCat||(cat.titulo+" "+it.nombre+" "+(it.nota||"")).toLowerCase().indexOf(busqCat)>-1;
         }).map(function(it){
           var hecho=!!marcas[it.id], hechoJ=hechoJesus(it.id);
           return '<div class="item'+((hecho||hechoJ)?" hecho":"")+(hechoJ?" jesus-marcado":"")+'"><label>'+
@@ -842,11 +843,19 @@
   renderVerificador();
   renderMapa();
   aplicarTransform();
-  if(location.hash){
-    var idHash=location.hash.slice(1);
-    if(datos.some(function(d){return d.id===idHash;})) abrirFicha(idHash);
-    else { var el=$(idHash); if(el) setTimeout(function(){el.scrollIntoView();},50); }
+  function abrirHash(){
+    var idHash=decodeURIComponent((location.hash||"").slice(1));
+    if(!idHash) return;
+    if(datos.some(function(d){return d.id===idHash;})){ abrirFicha(idHash); return; }
+    var el=$(idHash);
+    if(el){
+      var n=el;
+      while(n){ if(n.tagName==="DETAILS") n.open=true; n=n.parentElement; }
+      setTimeout(function(){el.scrollIntoView();},50);
+    }
   }
+  window.addEventListener("hashchange",abrirHash);
+  abrirHash();
 })();
 </script>
 <script data-goatcounter="https://chechulykaon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

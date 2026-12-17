@@ -966,7 +966,8 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Oso negro único Unique Black Bear unico legendario",
-    "loc": "📍 Sur de Hamlet · borde del arbolado"
+    "loc": "📍 Sur de Hamlet · borde del arbolado",
+    "mapa": "caza-unica-oso-negro"
    },
    {
     "t": "Ciervo macho único",
@@ -974,7 +975,8 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Ciervo macho único Unique Buck unico legendario",
-    "loc": "📍 Costa al noreste de Grayson · junto al puente de acero"
+    "loc": "📍 Costa al noreste de Grayson · junto al puente de acero",
+    "mapa": "caza-unica-ciervo"
    },
    {
     "t": "Coyote único",
@@ -982,7 +984,8 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Coyote único Unique Coyote unico legendario",
-    "loc": "📍 Granjas al norte de Belville"
+    "loc": "📍 Granjas al norte de Belville",
+    "mapa": "caza-unica-coyote"
    },
    {
     "t": "Cocodrilo único",
@@ -990,7 +993,8 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Cocodrilo único Unique Crocodile unico legendario",
-    "loc": "📍 Isla entre Wetman Bay y Cottonmouth Lake · Grassrivers"
+    "loc": "📍 Isla entre Wetman Bay y Cottonmouth Lake · Grassrivers",
+    "mapa": "caza-unica-cocodrilo"
    },
    {
     "t": "Caimán de campo de golf único",
@@ -998,7 +1002,8 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Caimán de campo de golf único Unique Golf Course Alligator unico legendario",
-    "loc": "📍 Estanque del hoyo 4 · Leaf Links"
+    "loc": "📍 Estanque del hoyo 4 · Leaf Links",
+    "mapa": "caza-unica-caiman-golf"
    },
    {
     "t": "Pantera única",
@@ -1006,7 +1011,8 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Pantera única Unique Panther unico legendario",
-    "loc": "📍 Isla Belpoint, al oeste de Capri · en barco"
+    "loc": "📍 Isla Belpoint, al oeste de Capri · en barco",
+    "mapa": "caza-unica-pantera"
    },
    {
     "t": "Caimán del pantano único",
@@ -1014,7 +1020,8 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Caimán del pantano único Unique Swamp Alligator unico legendario",
-    "loc": "📍 Interior del pantano de Buckskin, al oeste de Vice City"
+    "loc": "📍 Interior del pantano de Buckskin, al oeste de Vice City",
+    "mapa": "caza-unica-caiman-pantano"
    },
    {
     "t": "Zorro blanco único",
@@ -1022,7 +1029,8 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Zorro blanco único Unique White Fox unico legendario",
-    "loc": "📍 Colinas de Howe Dairy · norte de Emerald Springs"
+    "loc": "📍 Colinas de Howe Dairy · norte de Emerald Springs",
+    "mapa": "caza-unica-zorro-blanco"
    },
    {
     "t": "Jabalí único",
@@ -1030,7 +1038,8 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Animales únicos (legendarios)",
     "busca": "caza cazar Jabalí único Unique Wild Boar unico legendario",
-    "loc": "📍 Wild Hog Point · antigua estación de radar, al oeste de Port Gellhorn"
+    "loc": "📍 Wild Hog Point · antigua estación de radar, al oeste de Port Gellhorn",
+    "mapa": "caza-unica-jabali"
    },
    {
     "t": "Caimán americano albino",

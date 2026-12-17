@@ -7,7 +7,7 @@ ese fichero: añadir un descubrimiento = añadir una entrada, sin reescribir HTM
 ## Flujo por VOD
 1. **VOD analizado** con la rutina habitual (audio, picos, hojas de contacto).
 2. **Descubrimiento candidato**: secreto/código/coleccionable/arma-vehículo que
-   aparezca en el gameplay de Jesus.
+   aparezca en el gameplay de ChechuLykaon YT.
 3. **Verificación en frames**: zona, código/pasos y recompensa deben constar en
    el material propio. Lo que no conste va «por probar» y no se afirma; si la
    zona no consta, `zona: null, x: null, y: null` y sale en «por ubicar» sin
@@ -29,7 +29,7 @@ ese fichero: añadir un descubrimiento = añadir una entrada, sin reescribir HTM
    sincronización) y verificar en vivo HTTP 200 con la entrada nueva.
 
 ## Mapa
-Base: mapa oficial de Leonida aportado por Jesus el 16/12/2026
+Base: mapa oficial de Leonida aportado por ChechuLykaon YT el 16/12/2026
 (`media/mapa-leonida.jpg`, optimizado para web; original de trabajo en
 `~/workspace/instagram/chechulykaonyt/assets/mapa-leonida-oficial.jpg`).
 Crédito visible en la página: «Mapa oficial de Leonida», sin logos añadidos
@@ -42,3 +42,12 @@ Watson Bay ≈ (42, 70). Hoja de comprobación visual de pines en
 
 ## Correcciones
 Si un parche cambia un código, se corrige la entrada con fecha.
+
+## Consolidación de marcas ✋
+1. ChechuLykaon YT marca «✋ Ya lo tengo hecho» en el verificador/fichas (miembro desbloqueado).
+2. Pulsa «Copiar marcas para Chechu» o «Exportar mis marcas» y pasa el texto/archivo en el chat.
+3. Al consolidar: las claves `marcasJesus` del JSON se vuelcan tal cual a la web en cian ✋
+   (campo `jesus` del ítem del verificador o marca de descubrimiento), sin inventar ni completar ninguna.
+   Las claves `desc-<id>` son descubrimientos del mapa; el resto, ítems del verificador.
+4. Importar en la web fusiona sin borrar marcas existentes. Nunca se consolidan marcas de terceros
+   como si fueran de ChechuLykaon YT.
