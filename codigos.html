@@ -42,7 +42,7 @@
   #resultados{margin-bottom:6px}
   #resultados button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;background:rgba(34,211,238,.08);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer;margin-bottom:6px}
   #resultados button:hover{border-color:var(--pink)}
-  .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0 14px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 14px}
   .tabs a{font-family:var(--font-title);letter-spacing:.4px;text-align:center;text-decoration:none;color:#fff;border:1px solid var(--line);background:rgba(7,3,26,.75);border-radius:10px;padding:9px 4px;font-size:15px;font-weight:400}
   .tabs a:hover{border-color:var(--pink);box-shadow:0 0 12px rgba(255,46,136,.45)}
   .panel h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#a5f3fc;margin:16px 2px 8px}
@@ -179,6 +179,15 @@
   .pin.jesus{background:rgba(34,211,238,.92);box-shadow:0 0 14px rgba(34,211,238,.9)}
   .puerta textarea{width:100%;min-height:76px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(7,3,26,.9);color:#fff;font-size:13px}
   .puerta .ok{color:#a7f3d0;font-weight:700}
+  .objetivos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .objetivo{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(7,3,26,.55)}
+  .objetivo.sin-pin{border-style:dashed;border-color:rgba(245,158,11,.65)}
+  .objetivo.con-pin{border-color:rgba(255,46,136,.65)}
+  .objetivo h3{font-size:16px;margin:4px 0}
+  .objetivo p{color:var(--muted);font-size:13px;line-height:1.5}
+  .objetivo .acciones{margin-top:10px}
+  .leyenda-colores{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .leyenda-colores span{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700}
   .tag{color:var(--muted);line-height:1.55;font-size:15px;text-align:center;margin:18px 0}
   .back{display:block;text-align:center;margin:14px 0 4px}
   footer{margin-top:26px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
@@ -214,13 +223,13 @@
   <aside class="panel" id="panel">
     <div class="brand">
       <img src="avatar.png" alt="@ChechuLykaonYT" decoding="async">
-      <div><h1>MAPA INTERACTIVO GTA VI</h1><p>@ChechuLykaonYT · probado en mi partida</p></div>
+      <div><h1>MAPA INTERACTIVO GTA VI</h1><p>@ChechuLykaonYT · guía pública + repositorio de mi partida</p></div>
     </div>
     <nav class="webs-nav" aria-label="Webs de ChechuLykaon YT"><a href="index.html">🏠 Inicio</a><a href="codigos.html" aria-current="page">🗺️ Mapa interactivo</a><a href="guia.html">📖 Guía</a><a href="radio-tv.html">📻📺 Radio y TV</a></nav><div class="perfil-chechu"><img src="avatar.png" alt="ChechuLykaon YT"><strong>ChechuLykaon YT</strong><span>GTA VI en español desde Vallekas</span><a class="seguir" href="https://www.instagram.com/chechulykaonyt/">📸 Seguirme en Instagram</a><a class="seguir" href="https://www.youtube.com/@ChechuLykaonYT?sub_confirmation=1">▶️ Suscribirse · plataforma roja</a><a class="seguir" href="https://www.tiktok.com/@chechulykaonyt">🎵 Seguirme en TikTok</a><a class="seguir" href="https://www.twitch.tv/chechulykaonyt">🟣 Seguirme · plataforma morada</a><a class="seguir" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a Discord</a><a href="index.html">Perfil y enlaces</a></div>
     <input class="buscador" id="buscador" type="search" placeholder="🔎 Busca un lugar, código o categoría…" aria-label="Buscar en el mapa">
     <div id="resultados"></div>
     <nav class="tabs">
-      <a href="#mapa">🗺️ Mapa</a><a href="#verificador">✔️ Verificador</a><a href="#descubrimientos">🔎 Descubrimientos</a>
+      <a href="#mapa">🗺️ Mapa</a><a href="#por-visitar">🎯 Por visitar</a><a href="#verificador">✔️ Verificador</a><a href="#descubrimientos">🔎 Descubrimientos</a>
     </nav>
     <h2>Tu progreso</h2>
     <div class="progreso">
@@ -252,7 +261,7 @@
   <section class="mapa-zona" id="mapa">
     <div class="mapa-cab">
       <h2>🗺️ MAPA INTERACTIVO GTA VI</h2>
-      <p>Pin rosa: probado en mi partida con zona verificada. Pin ámbar 🧪: localización aún por probar en mi partida. Arrastra para moverte, usa + / − o la rueda para acercar y toca un pin para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
+      <p><strong>Guía útil para todo el público y repositorio de mi partida:</strong> en «🎯 Por visitar» tienes a la vista todos los marcadores/objetivos por categoría con su total; aquí solo llevan pin los probados en mi gameplay, sin posiciones inventadas. Arrastra para moverte, usa + / − o la rueda y toca un pin para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
     </div>
     <div class="mapa-viewport" id="viewport">
       <button class="menu-movil" id="menu-movil" type="button">☰ Categorías</button>
@@ -265,13 +274,26 @@
         <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
         <button type="button" id="zoom-reset" aria-label="Restablecer vista">⌂</button>
       </div>
-      <div class="leyenda">📍 Pin rosa: probado en mi partida<br>🧪 Pin ámbar: zona de guías, por probar<br>✅ Pin verde: ya lo marcaste<br>✋ Pin cian: marcado por ChechuLykaon YT sin VOD<br>👁️ Activa u oculta categorías en el panel</div>
+      <div class="leyenda"><strong>Leyenda</strong><br>📍 Rosa: probado en mi partida, zona verificada<br>🧪 Ámbar: localización por probar<br>✅ Verde: ya lo marcaste<br>✋ Cian: marcado por ChechuLykaon YT sin VOD<br>🎯 Objetivo sin pin: en «Por visitar», aún por cazar<br>👁️ Activa u oculta categorías en el panel</div>
       <article class="ficha" id="ficha" hidden></article>
     </div>
   </section>
 </div>
 
 <div class="contenido">
+  <section class="bloque" id="por-visitar">
+    <h2>🎯 Por visitar: todos los marcadores y objetivos</h2>
+    <p class="nota"><strong>Guía pública:</strong> todas las categorías que hay que visitar en Leonida, con su total en el juego reescrito y marcado 🧪 por probar. <strong>Repositorio de mi partida:</strong> cuántos descubrimientos y pines propios llevo en cada una. Un objetivo sin pin no es un hueco: es lo siguiente por cazar en directo; el pin solo entra cuando lo pruebo en mi gameplay, nunca copiado ni inventado.</p>
+    <div class="leyenda-colores" aria-label="Leyenda de colores">
+      <span>📍 Rosa · probado, zona verificada</span><span>🧪 Ámbar · por probar</span><span>✅ Verde · ya lo marcaste</span><span>✋ Cian · marcado por ChechuLykaon YT</span><span>🎯 Borde discontinuo · objetivo sin pin aún</span>
+    </div>
+    <input class="buscador" id="buscador-objetivos" type="search" placeholder="🔎 Busca un objetivo: cajeros, flamencos, misiones…" aria-label="Buscar objetivos por visitar">
+    <div class="filters" id="filtros-objetivos-estado"></div>
+    <div class="filters" id="filtros-objetivos-grupo"></div>
+    <p class="nota" id="objetivos-cuenta"></p>
+    <div class="objetivos-grid" id="objetivos-grid"></div>
+  </section>
+
   <section class="bloque" id="verificador">
     <h2>✔️ Verificador por categorías</h2>
     <p class="nota">Totales y requisitos del 100 % reescritos con mis palabras y marcados 🧪 por probar hasta verificarlos en mi partida. <strong>Tu marca se guarda en tu navegador</strong> (nadie más la ve); mi progreso verificado va aparte, en verde ✅. Clasificación: 1 Robos · 2 Coleccionables · 3 Propiedades · 4 Vehículos · 5 Otros · 6 Progreso.</p>
@@ -839,7 +861,69 @@
     r.readAsText(f);
   });
 
+
+  /* ===== Por visitar: todos los objetivos/categorías a la vista ===== */
+  var taxonomiaCompleta=window.TAXONOMIA||[];
+  var filtroObjEstado="todos", filtroObjGrupo="todos", busqObj="";
+  function objetivos(){
+    var out=[];
+    taxonomiaCompleta.forEach(function(g){ g.subs.forEach(function(sub){
+      var propios=datos.filter(function(d){return d.sub===sub.id;});
+      var pines=propios.filter(function(d){return d.x!=null&&d.y!=null;});
+      var porProbar=propios.filter(function(d){return d.estado==="por-probar"||d.zonaPorProbar;});
+      out.push({grupo:g,sub:sub,propios:propios.length,pines:pines.length,porProbar:porProbar.length});
+    });});
+    return out;
+  }
+  function renderObjetivos(){
+    var estados=[["todos","🎯 Todos"],["con-pin","📍 Con pin propio"],["sin-pin","🧪 Sin pin aún · por visitar"],["por-probar","🧪 Con datos por probar"]];
+    $("filtros-objetivos-estado").innerHTML=estados.map(function(e){
+      return '<button type="button" data-obj-estado="'+e[0]+'" class="'+(filtroObjEstado===e[0]?"active":"")+'" aria-pressed="'+(filtroObjEstado===e[0])+'">'+e[1]+'</button>';
+    }).join("");
+    $("filtros-objetivos-grupo").innerHTML='<button type="button" data-obj-grupo="todos" class="'+(filtroObjGrupo==="todos"?"active":"")+'">Todas las familias</button>'+
+      taxonomiaCompleta.map(function(g){
+        return '<button type="button" data-obj-grupo="'+esc(g.id)+'" class="'+(filtroObjGrupo===g.id?"active":"")+'" aria-pressed="'+(filtroObjGrupo===g.id)+'">'+g.icono+" "+esc(g.titulo)+'</button>';
+      }).join("");
+    var lista=objetivos().filter(function(o){
+      if(filtroObjGrupo!=="todos"&&o.grupo.id!==filtroObjGrupo) return false;
+      if(filtroObjEstado==="con-pin"&&!o.pines) return false;
+      if(filtroObjEstado==="sin-pin"&&o.pines) return false;
+      if(filtroObjEstado==="por-probar"&&!(o.porProbar||!o.pines)) return false;
+      if(busqObj&&(o.sub.titulo+" "+o.grupo.titulo).toLowerCase().indexOf(busqObj)<0) return false;
+      return true;
+    });
+    var totalObjetivos=lista.reduce(function(a,o){return a+(o.sub.totalJuego||0);},0);
+    $("objetivos-cuenta").textContent=lista.length+" categorías a la vista · "+totalObjetivos+" marcadores/objetivos en total (🧪 por probar) · "+datos.length+" descubrimientos propios y "+datos.filter(function(d){return d.x!=null&&d.y!=null;}).length+" pines probados en mi partida.";
+    $("objetivos-grid").innerHTML=lista.length?lista.map(function(o){
+      var estado=o.pines?'📍 Con pin propio':'🎯 Objetivo por visitar, sin pin aún';
+      return '<article class="objetivo '+(o.pines?"con-pin":"sin-pin")+'">'+
+        '<span class="badge'+(o.pines?" vod":"")+'">'+estado+'</span>'+
+        (o.porProbar?'<span class="badge">🧪 '+o.porProbar+' por probar</span>':"")+
+        '<h3>'+o.sub.icono+" "+esc(o.sub.titulo)+'</h3>'+
+        '<p>'+o.grupo.icono+" "+esc(o.grupo.titulo)+(o.sub.totalJuego!=null?' · 🧪 <strong>'+o.sub.totalJuego+'</strong> en el juego, por probar':"")+'</p>'+
+        '<p>En mi partida: <strong>'+o.propios+'</strong> descubrimientos · <strong>'+o.pines+'</strong> pines</p>'+
+        '<div class="acciones">'+(o.grupo.id!=="progreso"?'<button type="button" data-obj-mapa="'+esc(o.sub.id)+'">🗺️ Ver en el mapa</button>':"")+
+        '<a class="back" style="margin:0" href="#verificador">✔️ Verificador</a></div></article>';
+    }).join(""):'<p class="nota">Sin objetivos con estos filtros.</p>';
+  }
+  $("filtros-objetivos-estado").addEventListener("click",function(e){
+    var b=e.target.closest("[data-obj-estado]"); if(!b) return;
+    filtroObjEstado=b.getAttribute("data-obj-estado"); renderObjetivos();
+  });
+  $("filtros-objetivos-grupo").addEventListener("click",function(e){
+    var b=e.target.closest("[data-obj-grupo]"); if(!b) return;
+    filtroObjGrupo=b.getAttribute("data-obj-grupo"); renderObjetivos();
+  });
+  $("buscador-objetivos").addEventListener("input",function(){busqObj=this.value.trim().toLowerCase();renderObjetivos();});
+  $("objetivos-grid").addEventListener("click",function(e){
+    var b=e.target.closest("[data-obj-mapa]"); if(!b) return;
+    var id=b.getAttribute("data-obj-mapa");
+    secciones.forEach(function(x){activas[x[0]]=(x[0]===id);});
+    renderMapa(); $("mapa").scrollIntoView({behavior:"smooth"});
+  });
+
   aplicarPuerta();
+  renderObjetivos();
   renderVerificador();
   renderMapa();
   aplicarTransform();
