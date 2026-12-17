@@ -85,6 +85,9 @@
   .ent-panel img.foto{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:0 0 10px;box-shadow:0 0 18px rgba(34,211,238,.25)}
   .ent-panel a.abrir{display:inline-block;margin-top:10px;font-family:var(--font-title);letter-spacing:.4px;color:#fff;text-decoration:none;background:linear-gradient(135deg,rgba(255,46,136,.85),rgba(168,85,247,.85));border:1px solid var(--pink);border-radius:999px;padding:8px 14px;font-size:15px;box-shadow:0 0 14px rgba(255,46,136,.45)}
   .ent-panel a.abrir:hover{box-shadow:0 0 20px rgba(255,46,136,.75)}
+  .ent-panel p.loc{margin-top:9px;color:#a5f3fc;font-size:13.5px;font-weight:700}
+  .ent-panel a.ver-mapa{display:inline-block;margin:8px 8px 0 0;font-family:var(--font-title);letter-spacing:.4px;color:#06202b;text-decoration:none;background:linear-gradient(135deg,#22d3ee,#2effaa);border:1px solid #22d3ee;border-radius:999px;padding:7px 13px;font-size:15px;box-shadow:0 0 14px rgba(34,211,238,.45)}
+  .ent-panel a.ver-mapa:hover{box-shadow:0 0 20px rgba(34,211,238,.8)}
   .grupo{font-family:var(--font-title);letter-spacing:.4px;color:var(--cyan);font-size:15px;text-transform:uppercase;margin:16px 4px 2px;text-shadow:0 0 12px rgba(34,211,238,.45)}
   [hidden]{display:none!important}
   .vacio{color:var(--muted);text-align:center;padding:26px 0}
@@ -164,16 +167,16 @@
     items:[
       {t:"📺 Televisión: Weazel, Megamundo y Visit Leonida", estado:"por-probar",
        d:"Los 3 canales de la tele de Leonida con sus programas y anuncios: Weazel News, Macca & Friends, las telenovelas de Megamundo y los espacios de Visit Leonida.",
-       enlace:"radio-tv.html#television", busca:"television tele canales weazel megamundo visit leonida programas anuncios telenovela"},
+       loc:"📍 En casa y pantallas de Leonida · sin punto fijo", enlace:"radio-tv.html#television", busca:"television tele canales weazel megamundo visit leonida programas anuncios telenovela"},
       {t:"📻 Radio y emisoras por género", estado:"por-probar",
        d:"24 emisoras con género, locutores y 344 canciones listadas: rap, reguetón, salsa, dub, rock, jazz, clásica y más, incluidas las ocultas y la local del Mud Club.",
-       enlace:"radio-tv.html#emisoras", busca:"radio emisoras canciones musica genero locutores playlist ocultas"},
+       loc:"📍 En cualquier vehículo o con auriculares · sin punto fijo", enlace:"radio-tv.html#emisoras", busca:"radio emisoras canciones musica genero locutores playlist ocultas"},
       {t:"🎙️ Tertulia y pódcasts", estado:"por-probar",
        d:"The Wipe, NSLV y WKTT: la radio hablada y satírica de Leonida, con sus programas y pódcasts.",
-       enlace:"radio-tv.html#tertulia", busca:"tertulia podcasts the wipe nslv wktt radio hablada satira"},
+       loc:"📍 En cualquier vehículo o con auriculares · sin punto fijo", enlace:"radio-tv.html#tertulia", busca:"tertulia podcasts the wipe nslv wktt radio hablada satira"},
       {t:"🎧 Cómo sintonizar y ajuste para directos", estado:"por-probar",
        d:"Cómo poner la radio en el vehículo y a pie con auriculares, y el ajuste para silenciar la música con licencia cuando emites en directo.",
-       enlace:"radio-tv.html#como", busca:"sintonizar auriculares vehiculo coche directo stream musica licencia copyright"}
+       loc:"📍 En cualquier vehículo o a pie con auriculares · sin punto fijo", enlace:"radio-tv.html#como", busca:"sintonizar auriculares vehiculo coche directo stream musica licencia copyright"}
     ]
   }]);
   var BLOQUES = [
@@ -201,10 +204,12 @@
           : '<span class="badge por-probar">🧪 Por probar</span>';
         var foto = it.imagen ? '<img class="foto" src="'+esc(it.imagen)+'" alt="'+esc(it.t)+'" loading="lazy">' : "";
         var pid = "ent-"+s.id+"-"+idx;
-        return cabGrupo + '<article class="entrada" data-estado="'+esc(it.estado)+'" data-busca="'+esc(norm(s.titulo+" "+(it.grupo||"")+" "+it.t+" "+it.d+" "+(it.busca||"")))+'">'
+        return cabGrupo + '<article class="entrada" data-estado="'+esc(it.estado)+'" data-busca="'+esc(norm(s.titulo+" "+(it.grupo||"")+" "+it.t+" "+it.d+" "+(it.loc||"")+" "+(it.busca||"")))+'">'
           + '<button class="ent-btn" type="button" aria-expanded="false" aria-controls="'+pid+'">'
           + '<span class="nom">'+esc(it.t)+"</span>"+badge+'<span class="chev" aria-hidden="true">▸</span></button>'
           + '<div class="ent-panel" id="'+pid+'" role="region" hidden>'+foto+"<p>"+esc(it.d)+"</p>"
+          + (it.loc ? '<p class="loc">'+esc(it.loc)+"</p>" : "")
+          + (it.mapa ? '<a class="ver-mapa" href="codigos.html#'+esc(it.mapa)+'">🗺️ Ver en el mapa</a>' : "")
           + (it.enlace ? '<a class="abrir" href="'+esc(it.enlace)+'">Abrir apartado →</a>' : "")
           + "</div></article>";
       }).join("");
