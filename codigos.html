@@ -51,6 +51,27 @@
   .cat-row .ojo{font-size:15px;opacity:.95}
   .cat-row.off{opacity:.42}
   .grupo-titulo{font-family:var(--font-title);font-size:16px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#f9a8d4;margin:14px 2px 7px}
+  details.grupo-menu{border:1px solid rgba(255,255,255,.09);border-radius:12px;margin-bottom:7px;background:rgba(7,3,26,.45)}
+  details.grupo-menu>summary{font-family:var(--font-title);font-size:16px;letter-spacing:.6px;text-transform:uppercase;color:#f9a8d4;padding:11px 12px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+  details.grupo-menu>summary::-webkit-details-marker{display:none}
+  details.grupo-menu>summary::after{content:"▸";margin-left:auto;color:var(--cyan)}
+  details.grupo-menu[open]>summary::after{content:"▾"}
+  details.grupo-menu>summary .cnt{color:#a5f3fc;font-size:13px}
+  details.grupo-menu .subs{padding:0 8px 8px}
+  details.grupo-menu .cat-row.sub{margin-left:0;width:100%}
+  details.grupo-verif-acordeon{border:1px solid rgba(255,255,255,.12);border-radius:14px;margin:12px 0;background:rgba(7,3,26,.35)}
+  details.grupo-verif-acordeon>summary{font-family:var(--font-title);font-size:19px;color:#f9a8d4;text-transform:uppercase;letter-spacing:.8px;padding:14px 16px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+  details.grupo-verif-acordeon>summary::-webkit-details-marker{display:none}
+  details.grupo-verif-acordeon>summary::after{content:"▸";margin-left:auto;color:var(--cyan)}
+  details.grupo-verif-acordeon[open]>summary::after{content:"▾"}
+  details.grupo-verif-acordeon>summary .cat-contador{font-size:14px}
+  details.grupo-verif-acordeon .grupo-cuerpo{padding:0 12px 12px}
+  details.porubicar-acordeon{border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(7,3,26,.45);margin-bottom:7px}
+  details.porubicar-acordeon>summary{padding:11px 12px;cursor:pointer;list-style:none;font-weight:700;font-size:14px}
+  details.porubicar-acordeon>summary::-webkit-details-marker{display:none}
+  details.porubicar-acordeon>summary::after{content:"▸";float:right;color:var(--cyan)}
+  details.porubicar-acordeon[open]>summary::after{content:"▾"}
+  details.porubicar-acordeon .porubicar{padding:0 12px 10px}
   .cat-row.sub{margin-left:14px;width:calc(100% - 14px);padding:8px 10px;font-size:13px}
   h3.subseccion{margin:18px 4px 8px;font-size:16px;color:#a5f3fc}
   .grupo-verif{font-family:var(--font-title);margin:22px 2px 4px;font-size:19px;color:#f9a8d4;text-transform:uppercase;letter-spacing:.8px}
@@ -189,9 +210,11 @@
       <button type="button" id="ocultar-encontrados">Ocultar encontrados</button>
     </div>
     <div id="menu-categorias" style="margin-top:8px"></div>
-    <h2>📍 Por ubicar</h2>
-    <p class="nota">Probados en mi partida, zona aún por confirmar en directo. Sin pin inventado:</p>
-    <ul class="porubicar" id="por-ubicar"></ul>
+    <details class="porubicar-acordeon" id="por-ubicar-acordeon">
+      <summary>📍 Por ubicar <span class="cnt" id="por-ubicar-cuenta" style="color:#a5f3fc"></span></summary>
+      <p class="nota" style="padding:0 12px">Probados en mi partida, zona aún por confirmar en directo. Sin pin inventado:</p>
+      <ul class="porubicar" id="por-ubicar"></ul>
+    </details>
     <div class="pie">
       <a href="guia.html">📖 Guía GTA VI por capítulos</a><br>
       <a href="index.html">← Todos mis enlaces</a><br>
@@ -390,6 +413,7 @@
 
   /* ===== Verificador por categorías ===== */
   var filtroCat="todo", busqCat="";
+  var gruposVerifAbiertos={}, catsAbiertas={};
   function cuentaCat(cat){return {
     hechos:cat.items.filter(function(it){return marcas[it.id]||marcasJesus[it.id];}).length,
     verificador:cat.items.filter(function(it){return marcas[it.id];}).length,
@@ -409,35 +433,43 @@
         enGrupo.reduce(function(a,x){return a+cuentaCat(x).hechos;},0)+"/"+enGrupo.reduce(function(a,x){return a+x.items.length;},0);
       return '<button data-cat="'+c.id+'"'+(filtroCat===c.id?' class="active"':'')+'>'+c.icono+" "+esc(c.titulo)+" ("+n+")</button>";
     }).join("");
-    $("categorias").innerHTML=categorias.filter(function(cat){
+    var catsFiltradas=categorias.filter(function(cat){
       if(filtroCat!=="todo"&&cat.grupo!==filtroCat) return false;
       if(!busqCat) return true;
       return (cat.titulo+" "+cat.items.map(function(i){return i.nombre;}).join(" ")).toLowerCase().indexOf(busqCat)>-1;
-    }).map(function(cat,idx,arr){
-      var cabGrupo="";
-      if(idx===0||arr[idx-1].grupo!==cat.grupo){
-        var g=(window.TAXONOMIA||[]).filter(function(x){return x.id===cat.grupo;})[0];
-        if(g) cabGrupo='<h3 class="grupo-verif">'+g.icono+" "+g.numero+". "+esc(g.titulo)+"</h3>";
-      }
-      var c=cuentaCat(cat);
-      var abierto=(filtroCat===cat.grupo||busqCat)?" open":"";
-      var cab='<summary>'+cat.icono+" "+esc(cat.titulo)+' · <span class="cat-contador">'+c.hechos+"/"+c.total+"</span></summary>"+
-        '<div class="cat-cab"><p class="nota">'+(cat.totalJuego!=null?"<strong>"+cat.totalJuego+"</strong> en el juego · ":"")+
-        esc(cat.requisito)+". "+esc(cat.nota)+'</p><div class="barra"><i style="width:'+(c.total?Math.round(c.hechos/c.total*100):0)+'%"></i></div></div>';
-      var items=cat.items.filter(function(it){return !busqCat||(cat.titulo+" "+it.nombre).toLowerCase().indexOf(busqCat)>-1;}).map(function(it){
-        var hecho=!!marcas[it.id], hechoJ=hechoJesus(it.id);
-        return '<div class="item'+((hecho||hechoJ)?" hecho":"")+(hechoJ?" jesus-marcado":"")+'"><label>'+
-          '<input type="checkbox" data-verifica="'+esc(it.id)+'"'+(hecho?" checked":"")+(desbloqueado?"":" disabled")+' aria-label="Marcar encontrado: '+esc(it.nombre)+'">'+
-          '<span class="nombre">'+esc(it.nombre)+'</span>'+
-          (it.total!=null?'<span class="total">🧪 '+it.total+"</span>":"")+"</label>"+
-          '<label style="margin:4px 0 0 32px;color:#a5f3fc;font-weight:700">'+
-          '<input type="checkbox" data-jesus="'+esc(it.id)+'"'+(hechoJ?" checked":"")+(desbloqueado?"":" disabled")+' style="accent-color:var(--cyan)" aria-label="Ya lo tengo hecho: '+esc(it.nombre)+'">'+
-          '<span>✋ Ya lo tengo hecho</span></label>'+
-          (hechoJ?'<div class="jesus-marca">✋ Marcado por Jesus (sin VOD)</div>':"")+
-          (it.nota?'<div class="detalle">'+esc(it.nota)+"</div>":"")+
-          (it.jesus?'<div class="jesus">✅ Verificado en VOD · Chechu: '+esc(it.jesus)+"</div>":"")+"</div>";
+    });
+    var gruposOrden=(window.TAXONOMIA||[]).map(function(g){return g.id;});
+    $("categorias").innerHTML=gruposOrden.filter(function(gid){
+      return catsFiltradas.some(function(c){return c.grupo===gid;});
+    }).map(function(gid){
+      var g=(window.TAXONOMIA||[]).filter(function(x){return x.id===gid;})[0];
+      var catsGrupo=catsFiltradas.filter(function(c){return c.grupo===gid;});
+      var totG=catsGrupo.reduce(function(a,c){return a+c.items.length;},0);
+      var hecG=catsGrupo.reduce(function(a,c){return a+cuentaCat(c).hechos;},0);
+      var grupoAbierto=(filtroCat===gid||busqCat||gruposVerifAbiertos[gid])?" open":"";
+      var cuerpo=catsGrupo.map(function(cat){
+        var c=cuentaCat(cat);
+        var abierto=(busqCat||catsAbiertas[cat.id])?" open":"";
+        var cab='<summary>'+cat.icono+" "+esc(cat.titulo)+' · <span class="cat-contador">'+c.hechos+"/"+c.total+"</span></summary>"+
+          '<div class="cat-cab"><p class="nota">'+(cat.totalJuego!=null?"<strong>"+cat.totalJuego+"</strong> en el juego · ":"")+
+          esc(cat.requisito)+". "+esc(cat.nota)+'</p><div class="barra"><i style="width:'+(c.total?Math.round(c.hechos/c.total*100):0)+'%"></i></div></div>';
+        var items=cat.items.filter(function(it){return !busqCat||(cat.titulo+" "+it.nombre).toLowerCase().indexOf(busqCat)>-1;}).map(function(it){
+          var hecho=!!marcas[it.id], hechoJ=hechoJesus(it.id);
+          return '<div class="item'+((hecho||hechoJ)?" hecho":"")+(hechoJ?" jesus-marcado":"")+'"><label>'+
+            '<input type="checkbox" data-verifica="'+esc(it.id)+'"'+(hecho?" checked":"")+(desbloqueado?"":" disabled")+' aria-label="Marcar encontrado: '+esc(it.nombre)+'">'+
+            '<span class="nombre">'+esc(it.nombre)+'</span>'+
+            (it.total!=null?'<span class="total">🧪 '+it.total+"</span>":"")+"</label>"+
+            '<label style="margin:4px 0 0 32px;color:#a5f3fc;font-weight:700">'+
+            '<input type="checkbox" data-jesus="'+esc(it.id)+'"'+(hechoJ?" checked":"")+(desbloqueado?"":" disabled")+' style="accent-color:var(--cyan)" aria-label="Ya lo tengo hecho: '+esc(it.nombre)+'">'+
+            '<span>✋ Ya lo tengo hecho</span></label>'+
+            (hechoJ?'<div class="jesus-marca">✋ Marcado por Jesus (sin VOD)</div>':"")+
+            (it.nota?'<div class="detalle">'+esc(it.nota)+"</div>":"")+
+            (it.jesus?'<div class="jesus">✅ Verificado en VOD · Chechu: '+esc(it.jesus)+"</div>":"")+"</div>";
+        }).join("");
+        return '<details class="categoria" id="cat-'+esc(cat.id)+'" data-cat-id="'+esc(cat.id)+'"'+abierto+">"+cab+'<div class="items">'+items+"</div></details>";
       }).join("");
-      return cabGrupo+'<details class="categoria" id="cat-'+esc(cat.id)+'"'+abierto+">"+cab+'<div class="items">'+items+"</div></details>";
+      return '<details class="grupo-verif-acordeon" data-grupo-verif="'+esc(gid)+'"'+grupoAbierto+"><summary>"+g.icono+" "+g.numero+". "+esc(g.titulo)+
+        ' <span class="cat-contador">'+hecG+"/"+totG+'</span></summary><div class="grupo-cuerpo">'+cuerpo+"</div></details>";
     }).join("")||'<p class="tag">Sin resultados para esa búsqueda.</p>';
     var mios=[];
     categorias.forEach(function(cat){cat.items.forEach(function(it){if(it.jesus)mios.push(it.jesus);});});
@@ -457,6 +489,11 @@
     if(e.target.checked) marcas[id]=true; else delete marcas[id];
     guardar(); renderVerificador(); renderPanelProgreso();
   });
+  $("categorias").addEventListener("toggle",function(e){
+    var d=e.target;
+    if(d.getAttribute("data-grupo-verif")) gruposVerifAbiertos[d.getAttribute("data-grupo-verif")]=d.open;
+    if(d.getAttribute("data-cat-id")) catsAbiertas[d.getAttribute("data-cat-id")]=d.open;
+  },true);
   $("filtros-verificador").addEventListener("click",function(e){
     if(e.target.tagName!=="BUTTON") return;
     filtroCat=e.target.getAttribute("data-cat"); renderVerificador();
@@ -476,6 +513,7 @@
     var sub=x[3].subs.filter(function(y){return y.id===x[0];})[0]; totalJuegoDe[x[0]]=sub?sub.totalJuego:null;});
   var activas={}; secciones.forEach(function(x){activas[x[0]]=true;});
   var ocultarEncontrados=false, busqueda="";
+  var gruposMenuAbiertos={};
   function encontrado(d){return !!marcas["desc-"+d.id]||!!marcasJesus["desc-"+d.id];}
   function jesusDesc(d){return !!marcasJesus["desc-"+d.id];}
   function visibles(){return datos.filter(function(d){
@@ -490,11 +528,14 @@
     $("panel-barra").style.width=(datos.length?Math.round(hechos/datos.length*100):0)+"%";
   }
   function renderMenu(){
+    var conResultados={};
+    if(busqueda) visibles().forEach(function(d){conResultados[d.grupo]=true;});
     $("menu-categorias").innerHTML=taxonomia.map(function(g){
       var enGrupo=datos.filter(function(d){return d.grupo===g.id;});
-      var cab='<div class="grupo-titulo">'+g.icono+" "+g.numero+". "+esc(g.titulo)+
-        ' <span class="cnt" style="color:#a5f3fc">'+enGrupo.filter(encontrado).length+"/"+enGrupo.length+"</span></div>";
-      return cab+g.subs.map(function(sub){
+      var abierto=(gruposMenuAbiertos[g.id]||conResultados[g.id])?" open":"";
+      var cab='<summary>'+g.icono+" "+g.numero+". "+esc(g.titulo)+
+        ' <span class="cnt">'+enGrupo.filter(encontrado).length+"/"+enGrupo.length+"</span></summary>";
+      var subs=g.subs.map(function(sub){
         var lista=datos.filter(function(d){return d.sub===sub.id;});
         var hechos=lista.filter(encontrado).length;
         var cuenta=hechos+"/"+lista.length+(sub.totalJuego!=null?' <span title="Total en el juego, por probar">🧪'+sub.totalJuego+"</span>":"");
@@ -503,6 +544,7 @@
           '<span class="cnt">'+cuenta+'</span>'+
           '<span class="ojo">'+(activas[sub.id]?"👁️":"🙈")+"</span></button>";
       }).join("");
+      return '<details class="grupo-menu" data-grupo-menu="'+esc(g.id)+'"'+abierto+">"+cab+'<div class="subs">'+subs+"</div></details>";
     }).join("");
     $("ocultar-encontrados").classList.toggle("active",ocultarEncontrados);
   }
@@ -547,6 +589,8 @@
       return '<button type="button" class="pin'+(jesusDesc(d)&&!marcas["desc-"+d.id]?" jesus":(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaPorProbar?" por-probar":"")))+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.sub]||"📍")+"</span></button>";
     }).join("");
     var sinZona=lista.filter(function(d){return d.x==null||d.y==null;});
+    $("por-ubicar-cuenta").textContent="("+sinZona.length+")";
+    if(busqueda&&sinZona.length) $("por-ubicar-acordeon").open=true;
     $("por-ubicar").innerHTML=sinZona.length?sinZona.map(function(d){
       return '<li><button type="button" data-abrir="'+esc(d.id)+'">'+(iconos[d.sub]||"📍")+" "+esc(d.titulo.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/,""))+"</button></li>";
     }).join(""):'<li style="color:var(--muted);font-size:13px">Nada por ubicar con estos filtros.</li>';
@@ -585,6 +629,10 @@
     if(e.target.checked) marcas["desc-"+id]=true; else delete marcas["desc-"+id];
     guardar(); renderMapa();
   });
+  $("menu-categorias").addEventListener("toggle",function(e){
+    var d=e.target;
+    if(d.getAttribute("data-grupo-menu")) gruposMenuAbiertos[d.getAttribute("data-grupo-menu")]=d.open;
+  },true);
   $("menu-categorias").addEventListener("click",function(e){
     var b=e.target.closest("[data-seccion]"); if(!b) return;
     activas[b.getAttribute("data-seccion")]=!activas[b.getAttribute("data-seccion")];
