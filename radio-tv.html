@@ -53,7 +53,7 @@
   summary::after{content:"▸";margin-left:auto;color:var(--acento-suave);font-size:18px;flex:none}
   details[open]>summary::after{content:"▾"}
   summary .logo{width:54px;height:54px;object-fit:contain;flex:none}
-  summary .logo-radio{width:54px;height:54px;object-fit:contain;flex:none;border-radius:12px;background:#1F151A}
+  summary .logo-radio{width:78px;height:54px;object-fit:contain;flex:none;border-radius:12px;background:#FDEFE3;padding:4px;box-sizing:border-box}
   summary h3{font-size:18px}
   summary small{display:block;font-family:var(--font-body);color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.45}
   .cuerpo{padding:0 16px 16px}
@@ -137,7 +137,7 @@
 
   <section id="radio">
     <h2>📻 Radio</h2>
-    <p class="intro" style="font-size:12px;margin-bottom:4px">Las insignias de cada emisora son recreaciones propias para esta guía, no logotipos oficiales.</p>
+    <p class="intro" style="font-size:12px;margin-bottom:4px">Logotipos de emisoras: Rockstar Games. Solo se muestran los publicados oficialmente por Rockstar; el resto de emisoras aún no tiene logotipo oficial publicado.</p>
     <p class="intro">Emisoras para cada plan: del dub de Radio On-U al metal de The Chamber 106.6, pasando por la salsa de Radio La Ola. Despliega cada emisora para ver locutores y canciones.</p>
     <div id="como"></div>
     <div id="emisoras"></div>
@@ -207,7 +207,7 @@
         }).join("")+'</ol>'
       : '<p class="nota">Sin lista de canciones recogida todavía.</p>';
     return '<details id="emisora-'+slug(e.nombre)+'" data-tipo="'+esc(e.tipo)+'" data-buscar="'+esc(norm(buscar))+'"><summary>'+
-      (e.logo ? '<img class="logo-radio" src="'+esc(e.logo)+'" alt="'+esc(e.logo_alt||("Insignia recreada de "+e.nombre))+'" loading="lazy" width="54" height="54">' : "")+
+      (e.logo ? '<img class="logo-radio" src="'+esc(e.logo)+'" alt="'+esc(e.logo_alt||("Logotipo oficial de "+e.nombre+" en GTA VI"))+'" loading="lazy" width="78" height="54">' : "")+
       '<span><h3>'+esc(e.nombre)+'</h3><small>'+esc(e.genero)+' · '+esc(e.canciones.length)+' canciones listadas</small></span>'+
       '</summary><div class="cuerpo"><p><strong>Locutores:</strong> '+esc(e.locutores)+'</p>'+
       '<p class="nota">🧪 Por probar en directo · '+esc(e.nota)+'</p>'+canciones+'</div></details>';
