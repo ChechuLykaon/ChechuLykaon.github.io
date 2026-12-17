@@ -140,6 +140,16 @@
   .puerta a.boton{background:rgba(34,211,238,.18);border-color:var(--cyan)}
   .puerta .error{color:#fda4af;font-weight:700}
   input[type=checkbox]:disabled{opacity:.35;cursor:not-allowed}
+  .badge.jesus{background:rgba(34,211,238,.16);border-color:rgba(34,211,238,.75);color:#a5f3fc}
+  .badge.vod{background:rgba(46,255,170,.14);border-color:rgba(46,255,170,.65);color:#a7f3d0}
+  label.verifica.jesus{color:#a5f3fc}
+  label.verifica.jesus input{accent-color:var(--cyan)}
+  .item.jesus-marcado{border-left:3px solid var(--cyan);padding-left:8px}
+  .item .jesus-marca{color:#a5f3fc;font-size:13px;font-weight:700;margin:3px 0 0 32px}
+  .card.jesus-marcado{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(34,211,238,.45)}
+  .pin.jesus{background:rgba(34,211,238,.92);box-shadow:0 0 14px rgba(34,211,238,.9)}
+  .puerta textarea{width:100%;min-height:76px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(7,3,26,.9);color:#fff;font-size:13px}
+  .puerta .ok{color:#a7f3d0;font-weight:700}
   .tag{color:var(--muted);line-height:1.55;font-size:15px;text-align:center;margin:18px 0}
   .back{display:block;text-align:center;margin:14px 0 4px}
   footer{margin-top:26px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
@@ -170,7 +180,7 @@
     <div class="progreso">
       <span class="cuenta" id="panel-cuenta"></span>
       <div class="barra"><i id="panel-barra" style="width:0%"></i></div>
-      <small>Marcas guardadas en tu navegador. El verificador es solo para miembros de La cueva; mi progreso verificado va en verde ✅.</small>
+      <small>Marcas guardadas en tu navegador. El verificador es solo para miembros de La cueva; mi progreso verificado en VOD va en verde ✅ y lo marcado por Jesus en cian ✋.</small>
     </div>
     <h2>Categorías</h2>
     <div class="acciones">
@@ -207,7 +217,7 @@
         <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
         <button type="button" id="zoom-reset" aria-label="Restablecer vista">⌂</button>
       </div>
-      <div class="leyenda">📍 Pin rosa: probado en mi partida<br>🧪 Pin ámbar: zona de guías, por probar<br>✅ Pin verde: ya lo marcaste<br>👁️ Activa u oculta categorías en el panel</div>
+      <div class="leyenda">📍 Pin rosa: probado en mi partida<br>🧪 Pin ámbar: zona de guías, por probar<br>✅ Pin verde: ya lo marcaste<br>✋ Pin cian: marcado por Jesus sin VOD<br>👁️ Activa u oculta categorías en el panel</div>
       <article class="ficha" id="ficha" hidden></article>
     </div>
   </section>
@@ -250,7 +260,21 @@
     <div class="puerta" id="puerta-abierta" hidden>
       <h3>✅ Verificador desbloqueado, miembro de La cueva</h3>
       <p><span id="sesion-usuario"></span>Marca lo que vayas encontrando; tus marcas se guardan en tu navegador.</p>
-      <div class="fila"><button type="button" id="cerrar-sesion">Cerrar sesión</button></div>
+      <p>✋ <strong>«Ya lo tengo hecho»</strong>: marca también lo que ya tienes hecho aunque no se haya visto en VOD. Cuenta en el progreso, en cian, distinto del ✅ verificado en VOD.</p>
+      <div class="fila">
+        <button type="button" id="exportar-marcas">⬇️ Exportar mis marcas</button>
+        <button type="button" id="copiar-marcas">📋 Copiar marcas para Chechu</button>
+        <button type="button" id="cerrar-sesion">Cerrar sesión</button>
+      </div>
+      <label for="importar-texto">Importar marcas (pega aquí el texto exportado)</label>
+      <textarea id="importar-texto" placeholder="Pega aquí tus marcas exportadas…"></textarea>
+      <div class="fila">
+        <button type="button" id="importar-marcas">⬆️ Importar marcas pegadas</button>
+        <label class="boton" for="importar-archivo" style="cursor:pointer">📂 Importar archivo</label>
+        <input id="importar-archivo" type="file" accept="application/json,.json,text/plain" hidden>
+      </div>
+      <p class="ok" id="marcas-ok" hidden></p>
+      <p class="error" id="marcas-error" hidden></p>
     </div>
     <div class="resumen" id="mi-progreso"></div>
     <div class="global">
@@ -280,6 +304,11 @@
   var marcas = {};
   try { marcas = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch(e){ marcas = {}; }
   function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(marcas)); } catch(e){} }
+  var CLAVE_JESUS = "chechulykaon-jesus-v1";
+  var marcasJesus = {};
+  try { marcasJesus = JSON.parse(localStorage.getItem(CLAVE_JESUS) || "{}"); } catch(e){ marcasJesus = {}; }
+  function guardarJesus(){ try { localStorage.setItem(CLAVE_JESUS, JSON.stringify(marcasJesus)); } catch(e){} }
+  function hechoJesus(id){ return !!marcasJesus[id]; }
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function $(id){return document.getElementById(id);}
 
@@ -361,11 +390,16 @@
 
   /* ===== Verificador por categorías ===== */
   var filtroCat="todo", busqCat="";
-  function cuentaCat(cat){return {hechos:cat.items.filter(function(it){return marcas[it.id];}).length,total:cat.items.length};}
+  function cuentaCat(cat){return {
+    hechos:cat.items.filter(function(it){return marcas[it.id]||marcasJesus[it.id];}).length,
+    verificador:cat.items.filter(function(it){return marcas[it.id];}).length,
+    jesus:cat.items.filter(function(it){return marcasJesus[it.id];}).length,
+    total:cat.items.length};}
   function renderVerificador(){
     var totalItems=0,totalHechos=0;
     categorias.forEach(function(c){totalItems+=c.items.length;totalHechos+=cuentaCat(c).hechos;});
-    $("global-cuenta").textContent="Tu progreso: "+totalHechos+" / "+totalItems+" apartados";
+    var totalJesus=categorias.reduce(function(a,c){return a+cuentaCat(c).jesus;},0);
+    $("global-cuenta").textContent="Tu progreso: "+totalHechos+" / "+totalItems+" apartados · ✋ "+totalJesus+" marcados por Jesus";
     $("global-barra").style.width=(totalItems?Math.round(totalHechos/totalItems*100):0)+"%";
     var gruposV=(window.TAXONOMIA||[]).map(function(g){return {id:g.id,icono:g.icono,titulo:g.numero+". "+g.titulo};});
     var chips=[{id:"todo",icono:"✔️",titulo:"Todas"}].concat(gruposV);
@@ -391,22 +425,35 @@
         '<div class="cat-cab"><p class="nota">'+(cat.totalJuego!=null?"<strong>"+cat.totalJuego+"</strong> en el juego · ":"")+
         esc(cat.requisito)+". "+esc(cat.nota)+'</p><div class="barra"><i style="width:'+(c.total?Math.round(c.hechos/c.total*100):0)+'%"></i></div></div>';
       var items=cat.items.filter(function(it){return !busqCat||(cat.titulo+" "+it.nombre).toLowerCase().indexOf(busqCat)>-1;}).map(function(it){
-        var hecho=!!marcas[it.id];
-        return '<div class="item'+(hecho?" hecho":"")+'"><label>'+
+        var hecho=!!marcas[it.id], hechoJ=hechoJesus(it.id);
+        return '<div class="item'+((hecho||hechoJ)?" hecho":"")+(hechoJ?" jesus-marcado":"")+'"><label>'+
           '<input type="checkbox" data-verifica="'+esc(it.id)+'"'+(hecho?" checked":"")+(desbloqueado?"":" disabled")+' aria-label="Marcar encontrado: '+esc(it.nombre)+'">'+
           '<span class="nombre">'+esc(it.nombre)+'</span>'+
           (it.total!=null?'<span class="total">🧪 '+it.total+"</span>":"")+"</label>"+
+          '<label style="margin:4px 0 0 32px;color:#a5f3fc;font-weight:700">'+
+          '<input type="checkbox" data-jesus="'+esc(it.id)+'"'+(hechoJ?" checked":"")+(desbloqueado?"":" disabled")+' style="accent-color:var(--cyan)" aria-label="Ya lo tengo hecho: '+esc(it.nombre)+'">'+
+          '<span>✋ Ya lo tengo hecho</span></label>'+
+          (hechoJ?'<div class="jesus-marca">✋ Marcado por Jesus (sin VOD)</div>':"")+
           (it.nota?'<div class="detalle">'+esc(it.nota)+"</div>":"")+
-          (it.jesus?'<div class="jesus">Chechu: '+esc(it.jesus)+"</div>":"")+"</div>";
+          (it.jesus?'<div class="jesus">✅ Verificado en VOD · Chechu: '+esc(it.jesus)+"</div>":"")+"</div>";
       }).join("");
       return cabGrupo+'<details class="categoria" id="cat-'+esc(cat.id)+'"'+abierto+">"+cab+'<div class="items">'+items+"</div></details>";
     }).join("")||'<p class="tag">Sin resultados para esa búsqueda.</p>';
     var mios=[];
     categorias.forEach(function(cat){cat.items.forEach(function(it){if(it.jesus)mios.push(it.jesus);});});
-    $("mi-progreso").innerHTML="<span>✅ Mi progreso verificado</span>"+mios.slice(0,8).map(function(m){return "<span>"+esc(m)+"</span>";}).join("");
+    var nJesus=Object.keys(marcasJesus).length;
+    $("mi-progreso").innerHTML="<span>✅ Mi progreso verificado en VOD</span>"+
+      (nJesus?'<span style="background:rgba(34,211,238,.14);border-color:rgba(34,211,238,.65);color:#a5f3fc">✋ '+nJesus+" marcados por Jesus</span>":"")+
+      mios.slice(0,8).map(function(m){return "<span>"+esc(m)+"</span>";}).join("");
   }
   $("categorias").addEventListener("change",function(e){
-    var id=e.target.getAttribute("data-verifica"); if(!id||!desbloqueado) return;
+    if(!desbloqueado) return;
+    var idJ=e.target.getAttribute("data-jesus");
+    if(idJ){
+      if(e.target.checked) marcasJesus[idJ]=true; else delete marcasJesus[idJ];
+      guardarJesus(); renderVerificador(); renderPanelProgreso(); return;
+    }
+    var id=e.target.getAttribute("data-verifica"); if(!id) return;
     if(e.target.checked) marcas[id]=true; else delete marcas[id];
     guardar(); renderVerificador(); renderPanelProgreso();
   });
@@ -417,7 +464,7 @@
   $("buscador-verificador").addEventListener("input",function(){busqCat=this.value.trim().toLowerCase();renderVerificador();});
   $("reiniciar").addEventListener("click",function(){
     if(!desbloqueado) return;
-    marcas={}; guardar(); refrescarTodo();
+    marcas={}; marcasJesus={}; guardar(); guardarJesus(); refrescarTodo();
   });
 
   /* ===== Mapa: menú de categorías, pines, ficha, zoom ===== */
@@ -429,7 +476,8 @@
     var sub=x[3].subs.filter(function(y){return y.id===x[0];})[0]; totalJuegoDe[x[0]]=sub?sub.totalJuego:null;});
   var activas={}; secciones.forEach(function(x){activas[x[0]]=true;});
   var ocultarEncontrados=false, busqueda="";
-  function encontrado(d){return !!marcas["desc-"+d.id];}
+  function encontrado(d){return !!marcas["desc-"+d.id]||!!marcasJesus["desc-"+d.id];}
+  function jesusDesc(d){return !!marcasJesus["desc-"+d.id];}
   function visibles(){return datos.filter(function(d){
     if(!activas[d.sub]) return false;
     if(ocultarEncontrados&&encontrado(d)) return false;
@@ -460,7 +508,8 @@
   }
   function fichaHTML(d,conCerrar){
     var h=(conCerrar?'<button class="cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">✕</button>':"")+
-      (d.estado==="por-probar"?'<span class="badge">🧪 Por probar en mi partida</span>':'<span class="badge">Probado en mi partida ✅</span>')+
+      (d.estado==="por-probar"?'<span class="badge">🧪 Por probar en mi partida</span>':'<span class="badge vod">✅ Verificado en VOD</span>')+
+      (jesusDesc(d)?'<span class="badge jesus">✋ Marcado por Jesus</span>':"")+
       (d.zonaPorProbar?'<span class="badge">🧪 Zona por probar</span>':"")+
       (d.subcategoria?'<span class="badge">'+esc(d.subcategoria)+"</span>":"")+
       "<h3>"+esc(d.titulo)+"</h3>";
@@ -476,8 +525,10 @@
     if(d.videoYoutube) vids.push('<a href="'+esc(d.videoYoutube)+'">Short en YouTube</a>');
     if(vids.length) h+="<p>🎬 Míralo en vídeo: "+vids.join(" · ")+"</p>";
     if(d.verificado) h+="<p><small>Verificado el "+esc(d.verificado)+" en mi gameplay.</small></p>";
-    h+='<label class="verifica"><input type="checkbox" data-verifica-desc="'+esc(d.id)+'"'+(encontrado(d)?" checked":"")+(desbloqueado?"":" disabled")+"> "+
+    h+='<label class="verifica"><input type="checkbox" data-verifica-desc="'+esc(d.id)+'"'+(marcas["desc-"+d.id]?" checked":"")+(desbloqueado?"":" disabled")+"> "+
       (desbloqueado?"✔️ Lo he encontrado":"🔒 Verificador solo para miembros de La cueva")+"</label>";
+    h+='<label class="verifica jesus"><input type="checkbox" data-jesus-desc="'+esc(d.id)+'"'+(jesusDesc(d)?" checked":"")+(desbloqueado?"":" disabled")+"> "+
+      (desbloqueado?"✋ Ya lo tengo hecho":"🔒 Solo para miembros de La cueva")+"</label>";
     return h;
   }
   var fichaId=null;
@@ -493,7 +544,7 @@
     renderMenu(); renderPanelProgreso();
     var lista=visibles();
     $("pines").innerHTML=lista.filter(function(d){return d.x!=null&&d.y!=null;}).map(function(d){
-      return '<button type="button" class="pin'+(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaPorProbar?" por-probar":""))+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.sub]||"📍")+"</span></button>";
+      return '<button type="button" class="pin'+(jesusDesc(d)&&!marcas["desc-"+d.id]?" jesus":(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaPorProbar?" por-probar":"")))+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.sub]||"📍")+"</span></button>";
     }).join("");
     var sinZona=lista.filter(function(d){return d.x==null||d.y==null;});
     $("por-ubicar").innerHTML=sinZona.length?sinZona.map(function(d){
@@ -516,15 +567,21 @@
         html+='<h3 class="subseccion">'+iconos[d.sub]+" "+esc(nombres[d.sub])+" · "+enSec.filter(encontrado).length+"/"+enSec.length+
           (totalJuegoDe[d.sub]!=null?' <span title="Total en el juego, por probar">🧪 '+totalJuegoDe[d.sub]+" en el juego</span>":"")+'</h3><div class="grid">';
       }
-      html+='<article class="card" id="'+esc(d.id)+'">'+fichaHTML(d,false)+"</article>";
+      html+='<article class="card'+(jesusDesc(d)?" jesus-marcado":"")+'" id="'+esc(d.id)+'">'+fichaHTML(d,false)+"</article>";
     });
     if(secActual) html+="</div>";
     $("tarjetas").innerHTML=html||'<p class="tag">Sin resultados con estos filtros.</p>';
     if(fichaId && datos.some(function(d){return d.id===fichaId;})) abrirFicha(fichaId);
   }
   document.addEventListener("change",function(e){
-    var id=e.target.getAttribute&&e.target.getAttribute("data-verifica-desc");
-    if(!id||!desbloqueado) return;
+    if(!desbloqueado||!e.target.getAttribute) return;
+    var idJ=e.target.getAttribute("data-jesus-desc");
+    if(idJ){
+      if(e.target.checked) marcasJesus["desc-"+idJ]=true; else delete marcasJesus["desc-"+idJ];
+      guardarJesus(); renderMapa(); renderVerificador(); return;
+    }
+    var id=e.target.getAttribute("data-verifica-desc");
+    if(!id) return;
     if(e.target.checked) marcas["desc-"+id]=true; else delete marcas["desc-"+id];
     guardar(); renderMapa();
   });
@@ -594,6 +651,59 @@
     $("viewport").addEventListener(ev,function(){arrastrando=null;});
   });
   window.addEventListener("resize",aplicarTransform);
+
+  /* ===== Exportar / importar marcas ===== */
+  function textoMarcas(){
+    return JSON.stringify({version:1,tipo:"chechulykaon-marcas",
+      fecha:new Date().toISOString(),marcas:marcas,marcasJesus:marcasJesus},null,2);
+  }
+  function avisoMarcas(ok,msg){
+    var a=$("marcas-ok"),b=$("marcas-error");
+    a.hidden=!ok; b.hidden=ok;
+    (ok?a:b).textContent=msg;
+  }
+  function importarMarcas(txt){
+    try{
+      var o=JSON.parse(txt);
+      var m=o.marcas||{}, j=o.marcasJesus||o.jesus||{};
+      var n=0;
+      Object.keys(m).forEach(function(k){if(m[k]){marcas[k]=true;n++;}});
+      Object.keys(j).forEach(function(k){if(j[k]){marcasJesus[k]=true;n++;}});
+      guardar(); guardarJesus(); refrescarTodo();
+      avisoMarcas(true,"✅ Marcas importadas: "+n+". Ya cuentan en tu progreso.");
+    }catch(e){ avisoMarcas(false,"Ese texto no son marcas válidas. Pega el texto exportado completo."); }
+  }
+  $("exportar-marcas").addEventListener("click",function(){
+    var blob=new Blob([textoMarcas()],{type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="marcas-chechulykaon.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    avisoMarcas(true,"⬇️ Archivo de marcas descargado. Pásaselo a Chechu para consolidarlo en la web.");
+  });
+  $("copiar-marcas").addEventListener("click",function(){
+    var txt=textoMarcas();
+    function hecho(){avisoMarcas(true,"📋 Marcas copiadas. Pégalas en el chat para que Chechu las consolide en la web.");}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(hecho).catch(function(){
+        $("importar-texto").value=txt; $("importar-texto").select();
+        avisoMarcas(true,"📋 Marcas en el cuadro de abajo: cópialas y pégalas en el chat.");
+      });
+    }else{
+      $("importar-texto").value=txt; $("importar-texto").select();
+      avisoMarcas(true,"📋 Marcas en el cuadro de abajo: cópialas y pégalas en el chat.");
+    }
+  });
+  $("importar-marcas").addEventListener("click",function(){
+    importarMarcas($("importar-texto").value.trim());
+  });
+  $("importar-archivo").addEventListener("change",function(){
+    var f=this.files&&this.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){importarMarcas(String(r.result||""));};
+    r.readAsText(f);
+  });
 
   aplicarPuerta();
   renderVerificador();
