@@ -1,5 +1,6 @@
 // Actividades de Leonida para la guía de ChechuLykaonYT: carreras, gimnasios, campos de tiro,
-// pesca, caza y meditación reescritos con nuestras palabras. Todo
+// pesca, caza, meditación,
+// golf y drones reescritos con nuestras palabras. Todo
 // «por-probar» hasta verificarlo en directo en la partida de Chechu.
 window.ACTIVIDADES = [
  {
@@ -1060,6 +1061,365 @@ window.ACTIVIDADES = [
     "estado": "por-probar",
     "grupo": "Gellhorn",
     "busca": "meditacion meditar Aprende a meditar en compañía Learn to Meditate Together Gellhorn"
+   }
+  ]
+ },
+ {
+  "id": "golf",
+  "icono": "⛳",
+  "titulo": "Golf y minigolf",
+  "resumen": "5 campos · 🧪 Por probar",
+  "intro": "Los 5 campos de Leonida: Leaf Links y Mount Hailes de golf clásico, y los minigolfs Dino Golf, Frontier Adventure y King Gator.",
+  "items": [
+   {
+    "t": "ℹ️ Cómo funciona",
+    "d": "Leonida tiene 2 campos de golf de verdad y 3 minigolfs de 18 hoyos. Los desafíos van con los minigolfs King Gator y Frontier Adventure Golf: completar sus 18 hoyos en menos de 30 minutos acabando 3 bajo par o mejor («Principiante en golf»), jugar ambos campos en un mismo día a par o menos («Profesional del golf») y encadenar dos hoyos en uno seguidos en un partido en cualquiera de los dos («Doble hoyo en uno»).",
+    "estado": "por-probar",
+    "busca": "golf minigolf como funciona desafios hoyo en uno par king gator frontier"
+   },
+   {
+    "t": "Club de golf Leaf Links",
+    "d": "Campo de golf clásico de 9 hoyos con par total de 35, en Leaf Links (Condado de Vice-Dale).",
+    "estado": "por-probar",
+    "grupo": "Leaf Links, Condado de Vice-Dale",
+    "busca": "golf minigolf Club de golf Leaf Links Leaf Links, Condado de Vice-Dale hoyos par"
+   },
+   {
+    "t": "Club de campo Mount Hailes",
+    "d": "Campo de golf completo de 18 hoyos con par total de 70, en Waning Sands (Condado de Leonard).",
+    "estado": "por-probar",
+    "grupo": "Waning Sands, Condado de Leonard",
+    "busca": "golf minigolf Club de campo Mount Hailes Waning Sands, Condado de Leonard hoyos par"
+   },
+   {
+    "t": "Desafío de Dino Golf (minigolf)",
+    "d": "Minigolf de 18 hoyos en Frogswater (Condado de Kelly), de Big Boned (hoyo 1) a Great Glacier (hoyo 18). Ojo: según jugadores, el campo queda abandonado tras terminar la historia, así que juégalo antes por si acaso.",
+    "estado": "por-probar",
+    "grupo": "Frogswater, Condado de Kelly",
+    "busca": "golf minigolf Desafío de Dino Golf (minigolf) Frogswater, Condado de Kelly hoyos par"
+   },
+   {
+    "t": "Frontier Adventure Golf (minigolf)",
+    "d": "Minigolf de 18 hoyos en Waning Sands (Condado de Leonard), de High Noon (hoyo 1) a The Gambler (hoyo 18). Uno de los dos campos de los desafíos de golf.",
+    "estado": "por-probar",
+    "grupo": "Waning Sands, Condado de Leonard",
+    "busca": "golf minigolf Frontier Adventure Golf (minigolf) Waning Sands, Condado de Leonard hoyos par"
+   },
+   {
+    "t": "King Gator Adventure Golf (minigolf)",
+    "d": "Minigolf de 18 hoyos en el Pantano de Buckskin (Condado de Kelly), de Pink Flamingos (hoyo 1) a King Gator (hoyo 18). Uno de los dos campos de los desafíos de golf.",
+    "estado": "por-probar",
+    "grupo": "Pantano de Buckskin, Condado de Kelly",
+    "busca": "golf minigolf King Gator Adventure Golf (minigolf) Pantano de Buckskin, Condado de Kelly hoyos par"
+   }
+  ]
+ },
+ {
+  "id": "drones",
+  "icono": "🚁",
+  "titulo": "Carreras de drones Top Fun",
+  "resumen": "42 carreras en 14 series · 🧪 Por probar",
+  "intro": "Las 42 contrarrelojes de drones Top Fun, en series de 3 por zona, con tiempo objetivo y recompensa de cada una.",
+  "items": [
+   {
+    "t": "ℹ️ Cómo funciona",
+    "d": "Las carreras de drones Top Fun son contrarrelojes aéreas en series de 3 por zona: la 1ª paga 750 $, la 2ª 1.500 $ y la 3ª 3.000 $, cada una con su tiempo objetivo. Según jugadores, la 3ª de cada serie se desbloquea superando el tiempo objetivo en la 1ª y la 2ª, y completarla una vez, con cualquier tiempo, cuenta para el 100 % (por probar en directo).",
+    "estado": "por-probar",
+    "busca": "drones dron top fun como funciona contrarreloj tiempo objetivo recompensa 100% desbloqueo"
+   },
+   {
+    "t": "Balsero 1/3 · Navitrak",
+    "d": "Contrarreloj de drones Top Fun en Balsero (Vice City), carrera 1 de 3 de su serie. Tiempo objetivo: 1:29. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Vice City · Balsero",
+    "busca": "drones dron top fun Navitrak Balsero Vice City"
+   },
+   {
+    "t": "Balsero 2/3 · Apollo Aggregates",
+    "d": "Contrarreloj de drones Top Fun en Balsero (Vice City), carrera 2 de 3 de su serie. Tiempo objetivo: 1:27. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Vice City · Balsero",
+    "busca": "drones dron top fun Apollo Aggregates Balsero Vice City"
+   },
+   {
+    "t": "Balsero 3/3 · Mercadillo Tisha-Wocka",
+    "d": "Contrarreloj de drones Top Fun en Balsero (Vice City), carrera 3 de 3 de su serie. Tiempo objetivo: 1:08. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Vice City · Balsero",
+    "busca": "drones dron top fun Mercadillo Tisha-Wocka Balsero Vice City"
+   },
+   {
+    "t": "Centro 1/3 · Museo de Arte del Futuro de Leonida",
+    "d": "Contrarreloj de drones Top Fun en Centro (Vice City), carrera 1 de 3 de su serie. Tiempo objetivo: 1:47. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Vice City · Centro",
+    "busca": "drones dron top fun Museo de Arte del Futuro de Leonida Centro Vice City"
+   },
+   {
+    "t": "Centro 2/3 · Mercado de Shoreline",
+    "d": "Contrarreloj de drones Top Fun en Centro (Vice City), carrera 2 de 3 de su serie. Tiempo objetivo: 2:01. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Vice City · Centro",
+    "busca": "drones dron top fun Mercado de Shoreline Centro Vice City"
+   },
+   {
+    "t": "Centro 3/3 · Wildland Zoo",
+    "d": "Contrarreloj de drones Top Fun en Centro (Vice City), carrera 3 de 3 de su serie. Tiempo objetivo: 1:30. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Vice City · Centro",
+    "busca": "drones dron top fun Wildland Zoo Centro Vice City"
+   },
+   {
+    "t": "Vice Beach · Isla Washington 1/3 · Leaf Links",
+    "d": "Contrarreloj de drones Top Fun en Vice Beach · Isla Washington (Vice Beach), carrera 1 de 3 de su serie. Tiempo objetivo: 1:30. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Vice Beach · Vice Beach · Isla Washington",
+    "busca": "drones dron top fun Leaf Links Vice Beach · Isla Washington Vice Beach"
+   },
+   {
+    "t": "Vice Beach · Isla Washington 2/3 · Hotel Vice Regal",
+    "d": "Contrarreloj de drones Top Fun en Vice Beach · Isla Washington (Vice Beach), carrera 2 de 3 de su serie. Tiempo objetivo: 1:41. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Vice Beach · Vice Beach · Isla Washington",
+    "busca": "drones dron top fun Hotel Vice Regal Vice Beach · Isla Washington Vice Beach"
+   },
+   {
+    "t": "Vice Beach · Isla Washington 3/3 · Centro médico St. Vitus",
+    "d": "Contrarreloj de drones Top Fun en Vice Beach · Isla Washington (Vice Beach), carrera 3 de 3 de su serie. Tiempo objetivo: 2:00. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Vice Beach · Vice Beach · Isla Washington",
+    "busca": "drones dron top fun Centro médico St. Vitus Vice Beach · Isla Washington Vice Beach"
+   },
+   {
+    "t": "Isla Dalton 1/3 · Avarice Petroleum",
+    "d": "Contrarreloj de drones Top Fun en Isla Dalton (Vice Beach), carrera 1 de 3 de su serie. Tiempo objetivo: 1:53. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Vice Beach · Isla Dalton",
+    "busca": "drones dron top fun Avarice Petroleum Isla Dalton Vice Beach"
+   },
+   {
+    "t": "Isla Dalton 2/3 · The Jamaica",
+    "d": "Contrarreloj de drones Top Fun en Isla Dalton (Vice Beach), carrera 2 de 3 de su serie. Tiempo objetivo: 1:16. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Vice Beach · Isla Dalton",
+    "busca": "drones dron top fun The Jamaica Isla Dalton Vice Beach"
+   },
+   {
+    "t": "Isla Dalton 3/3 · Torres Ivory",
+    "d": "Contrarreloj de drones Top Fun en Isla Dalton (Vice Beach), carrera 3 de 3 de su serie. Tiempo objetivo: 1:42. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Vice Beach · Isla Dalton",
+    "busca": "drones dron top fun Torres Ivory Isla Dalton Vice Beach"
+   },
+   {
+    "t": "Hamlet 1/3 · Deep Roots",
+    "d": "Contrarreloj de drones Top Fun en Hamlet (Resto de Vice-Dale County), carrera 1 de 3 de su serie. Tiempo objetivo: 1:31. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Resto de Vice-Dale County · Hamlet",
+    "busca": "drones dron top fun Deep Roots Hamlet Resto de Vice-Dale County"
+   },
+   {
+    "t": "Hamlet 2/3 · Central eléctrica sur",
+    "d": "Contrarreloj de drones Top Fun en Hamlet (Resto de Vice-Dale County), carrera 2 de 3 de su serie. Tiempo objetivo: 1:26. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Resto de Vice-Dale County · Hamlet",
+    "busca": "drones dron top fun Central eléctrica sur Hamlet Resto de Vice-Dale County"
+   },
+   {
+    "t": "Hamlet 3/3 · Central eléctrica norte",
+    "d": "Contrarreloj de drones Top Fun en Hamlet (Resto de Vice-Dale County), carrera 3 de 3 de su serie. Tiempo objetivo: 2:04. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Resto de Vice-Dale County · Hamlet",
+    "busca": "drones dron top fun Central eléctrica norte Hamlet Resto de Vice-Dale County"
+   },
+   {
+    "t": "Capri 1/3 · Estación de tren de Capri",
+    "d": "Contrarreloj de drones Top Fun en Capri (Mariana County), carrera 1 de 3 de su serie. Tiempo objetivo: 1:50. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Mariana County · Capri",
+    "busca": "drones dron top fun Estación de tren de Capri Capri Mariana County"
+   },
+   {
+    "t": "Capri 2/3 · Ravella Drive",
+    "d": "Contrarreloj de drones Top Fun en Capri (Mariana County), carrera 2 de 3 de su serie. Tiempo objetivo: 1:51. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Mariana County · Capri",
+    "busca": "drones dron top fun Ravella Drive Capri Mariana County"
+   },
+   {
+    "t": "Capri 3/3 · Lago Capri",
+    "d": "Contrarreloj de drones Top Fun en Capri (Mariana County), carrera 3 de 3 de su serie. Tiempo objetivo: 2:01. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Mariana County · Capri",
+    "busca": "drones dron top fun Lago Capri Capri Mariana County"
+   },
+   {
+    "t": "Watson Bay 1/3 · Pista de carreras de Leonida RC",
+    "d": "Contrarreloj de drones Top Fun en Watson Bay (Mariana County), carrera 1 de 3 de su serie. Tiempo objetivo: 1:27. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Mariana County · Watson Bay",
+    "busca": "drones dron top fun Pista de carreras de Leonida RC Watson Bay Mariana County"
+   },
+   {
+    "t": "Watson Bay 2/3 · Watson Bay",
+    "d": "Contrarreloj de drones Top Fun en Watson Bay (Mariana County), carrera 2 de 3 de su serie. Tiempo objetivo: 1:34. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Mariana County · Watson Bay",
+    "busca": "drones dron top fun Watson Bay Watson Bay Mariana County"
+   },
+   {
+    "t": "Watson Bay 3/3 · Parque zoológico Marshland",
+    "d": "Contrarreloj de drones Top Fun en Watson Bay (Mariana County), carrera 3 de 3 de su serie. Tiempo objetivo: 1:17. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Mariana County · Watson Bay",
+    "busca": "drones dron top fun Parque zoológico Marshland Watson Bay Mariana County"
+   },
+   {
+    "t": "Isla Draper 1/3 · Terminal de la Isla Draper",
+    "d": "Contrarreloj de drones Top Fun en Isla Draper (Kelly County), carrera 1 de 3 de su serie. Tiempo objetivo: 1:49. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Isla Draper",
+    "busca": "drones dron top fun Terminal de la Isla Draper Isla Draper Kelly County"
+   },
+   {
+    "t": "Isla Draper 2/3 · Refinería Draper este",
+    "d": "Contrarreloj de drones Top Fun en Isla Draper (Kelly County), carrera 2 de 3 de su serie. Tiempo objetivo: 1:44. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Isla Draper",
+    "busca": "drones dron top fun Refinería Draper este Isla Draper Kelly County"
+   },
+   {
+    "t": "Isla Draper 3/3 · Refinería Draper oeste",
+    "d": "Contrarreloj de drones Top Fun en Isla Draper (Kelly County), carrera 3 de 3 de su serie. Tiempo objetivo: 1:51. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Isla Draper",
+    "busca": "drones dron top fun Refinería Draper oeste Isla Draper Kelly County"
+   },
+   {
+    "t": "Port Gellhorn 1/3 · Cañón de Manifest",
+    "d": "Contrarreloj de drones Top Fun en Port Gellhorn (Kelly County), carrera 1 de 3 de su serie. Tiempo objetivo: 1:28. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Port Gellhorn",
+    "busca": "drones dron top fun Cañón de Manifest Port Gellhorn Kelly County"
+   },
+   {
+    "t": "Port Gellhorn 2/3 · Huerto Red Apple",
+    "d": "Contrarreloj de drones Top Fun en Port Gellhorn (Kelly County), carrera 2 de 3 de su serie. Tiempo objetivo: 1:12. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Port Gellhorn",
+    "busca": "drones dron top fun Huerto Red Apple Port Gellhorn Kelly County"
+   },
+   {
+    "t": "Port Gellhorn 3/3 · Port Gellhorn",
+    "d": "Contrarreloj de drones Top Fun en Port Gellhorn (Kelly County), carrera 3 de 3 de su serie. Tiempo objetivo: 1:39. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Port Gellhorn",
+    "busca": "drones dron top fun Port Gellhorn Port Gellhorn Kelly County"
+   },
+   {
+    "t": "Ambrosía 1/3 · Puerto deportivo Captain O'Malley",
+    "d": "Contrarreloj de drones Top Fun en Ambrosía (Kelly County), carrera 1 de 3 de su serie. Tiempo objetivo: 2:03. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Ambrosía",
+    "busca": "drones dron top fun Puerto deportivo Captain O'Malley Ambrosía Kelly County"
+   },
+   {
+    "t": "Ambrosía 2/3 · Allied Crystal",
+    "d": "Contrarreloj de drones Top Fun en Ambrosía (Kelly County), carrera 2 de 3 de su serie. Tiempo objetivo: 2:02. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Ambrosía",
+    "busca": "drones dron top fun Allied Crystal Ambrosía Kelly County"
+   },
+   {
+    "t": "Ambrosía 3/3 · Waste Transfer Services",
+    "d": "Contrarreloj de drones Top Fun en Ambrosía (Kelly County), carrera 3 de 3 de su serie. Tiempo objetivo: 1:55. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Ambrosía",
+    "busca": "drones dron top fun Waste Transfer Services Ambrosía Kelly County"
+   },
+   {
+    "t": "Pantano de Buckskin 1/3 · Kowaachobee Village",
+    "d": "Contrarreloj de drones Top Fun en Pantano de Buckskin (Kelly County), carrera 1 de 3 de su serie. Tiempo objetivo: 1:24. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Pantano de Buckskin",
+    "busca": "drones dron top fun Kowaachobee Village Pantano de Buckskin Kelly County"
+   },
+   {
+    "t": "Pantano de Buckskin 2/3 · Swampy Sal's Safari Park",
+    "d": "Contrarreloj de drones Top Fun en Pantano de Buckskin (Kelly County), carrera 2 de 3 de su serie. Tiempo objetivo: 1:40. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Pantano de Buckskin",
+    "busca": "drones dron top fun Swampy Sal's Safari Park Pantano de Buckskin Kelly County"
+   },
+   {
+    "t": "Pantano de Buckskin 3/3 · Camp Moonflower",
+    "d": "Contrarreloj de drones Top Fun en Pantano de Buckskin (Kelly County), carrera 3 de 3 de su serie. Tiempo objetivo: 1:48. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Kelly County · Pantano de Buckskin",
+    "busca": "drones dron top fun Camp Moonflower Pantano de Buckskin Kelly County"
+   },
+   {
+    "t": "Waning Sands 1/3 · Hot Skidz",
+    "d": "Contrarreloj de drones Top Fun en Waning Sands (Leonard County), carrera 1 de 3 de su serie. Tiempo objetivo: 1:39. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Leonard County · Waning Sands",
+    "busca": "drones dron top fun Hot Skidz Waning Sands Leonard County"
+   },
+   {
+    "t": "Waning Sands 2/3 · Thundergolf",
+    "d": "Contrarreloj de drones Top Fun en Waning Sands (Leonard County), carrera 2 de 3 de su serie. Tiempo objetivo: 1:57. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Leonard County · Waning Sands",
+    "busca": "drones dron top fun Thundergolf Waning Sands Leonard County"
+   },
+   {
+    "t": "Waning Sands 3/3 · Centro comercial Evergreen",
+    "d": "Contrarreloj de drones Top Fun en Waning Sands (Leonard County), carrera 3 de 3 de su serie. Tiempo objetivo: 1:52. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Leonard County · Waning Sands",
+    "busca": "drones dron top fun Centro comercial Evergreen Waning Sands Leonard County"
+   },
+   {
+    "t": "Moreau 1/3 · Pozo minero abandonado",
+    "d": "Contrarreloj de drones Top Fun en Moreau (Lummox County), carrera 1 de 3 de su serie. Tiempo objetivo: 1:03. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Lummox County · Moreau",
+    "busca": "drones dron top fun Pozo minero abandonado Moreau Lummox County"
+   },
+   {
+    "t": "Moreau 2/3 · Arroyo Adler",
+    "d": "Contrarreloj de drones Top Fun en Moreau (Lummox County), carrera 2 de 3 de su serie. Tiempo objetivo: 1:21. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Lummox County · Moreau",
+    "busca": "drones dron top fun Arroyo Adler Moreau Lummox County"
+   },
+   {
+    "t": "Moreau 3/3 · Mina de oro MacAlister",
+    "d": "Contrarreloj de drones Top Fun en Moreau (Lummox County), carrera 3 de 3 de su serie. Tiempo objetivo: 0:59. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Lummox County · Moreau",
+    "busca": "drones dron top fun Mina de oro MacAlister Moreau Lummox County"
+   },
+   {
+    "t": "Millport 1/3 · Millport",
+    "d": "Contrarreloj de drones Top Fun en Millport (Lummox County), carrera 1 de 3 de su serie. Tiempo objetivo: 1:31. Recompensa: 750 $.",
+    "estado": "por-probar",
+    "grupo": "Lummox County · Millport",
+    "busca": "drones dron top fun Millport Millport Lummox County"
+   },
+   {
+    "t": "Millport 2/3 · Explotación forestal Rushwood",
+    "d": "Contrarreloj de drones Top Fun en Millport (Lummox County), carrera 2 de 3 de su serie. Tiempo objetivo: 2:08. Recompensa: 1.500 $.",
+    "estado": "por-probar",
+    "grupo": "Lummox County · Millport",
+    "busca": "drones dron top fun Explotación forestal Rushwood Millport Lummox County"
+   },
+   {
+    "t": "Millport 3/3 · Resort Tallaloko Lakeside",
+    "d": "Contrarreloj de drones Top Fun en Millport (Lummox County), carrera 3 de 3 de su serie. Tiempo objetivo: 2:05. Recompensa: 3.000 $. Se desbloquea superando el tiempo objetivo en la 1ª y la 2ª de la serie, y completarla una vez contaría para el 100 % (por probar).",
+    "estado": "por-probar",
+    "grupo": "Lummox County · Millport",
+    "busca": "drones dron top fun Resort Tallaloko Lakeside Millport Lummox County"
    }
   ]
  }
