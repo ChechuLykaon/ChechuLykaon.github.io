@@ -3,53 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa y compendio · ChechuLykaonYT</title>
-<meta name="description" content="Mapa de Leonida y compendio GTA VI por categorías con verificador: cromos, WAiNK, arte urbano, tesoros, vehículos, fauna y más, probado en la partida de ChechuLykaonYT.">
+<title>Mapa interactivo de Leonida · ChechuLykaonYT</title>
+<meta name="description" content="Mapa interactivo de Leonida por categorías: coleccionables, códigos, vehículos, armas y secretos probados en la partida de ChechuLykaonYT, con verificador para miembros de La cueva.">
 <style>
-  :root{--pink:#ff2e88;--cyan:#22d3ee;--violet:#a855f7;--card:rgba(16,8,42,.82);--line:rgba(34,211,238,.35);--muted:#c9d4ff;--text:#f4f7ff;--ok:#2effaa}
+  :root{--pink:#ff2e88;--cyan:#22d3ee;--violet:#a855f7;--ok:#2effaa;--panel:rgba(10,5,34,.92);--panel2:rgba(18,8,48,.88);--line:rgba(34,211,238,.32);--muted:#c9d4ff;--text:#f4f7ff}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:28px 16px 40px;background:
-    radial-gradient(600px 320px at 85% -5%,rgba(255,46,136,.38),transparent 60%),
-    radial-gradient(560px 320px at 5% 8%,rgba(34,211,238,.30),transparent 60%),
-    radial-gradient(700px 420px at 50% 110%,rgba(168,85,247,.32),transparent 65%),
-    linear-gradient(180deg,#050218 0%,#12062e 45%,#03182b 100%);background-attachment:fixed}
-  main{width:100%;max-width:640px}
-  .hero{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 26px rgba(255,46,136,.35)}
-  .hero img{width:100%;height:auto;display:block}
-  .hero figcaption{font-size:11px;color:var(--muted);text-align:center;padding:6px;background:rgba(7,3,26,.75)}
-  .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:3px solid var(--pink);box-shadow:0 0 0 3px rgba(34,211,238,.75),0 0 34px rgba(255,46,136,.7);display:block;margin:-48px auto 12px;position:relative}
-  h1{font-family:"Arial Black",Impact,system-ui,sans-serif;font-size:26px;letter-spacing:1.5px;text-transform:uppercase;text-align:center;text-shadow:0 0 6px rgba(255,46,136,.95),3px 3px 0 rgba(34,211,238,.85)}
-  .tag{color:var(--muted);line-height:1.55;font-size:15px;text-align:center;margin:10px 0 18px}
-  nav.indice{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
-  nav.indice a{color:#fff;text-decoration:none;border:1px solid var(--line);background:rgba(7,3,26,.75);border-radius:999px;padding:8px 14px;font-size:14px}
-  nav.indice a:hover{border-color:var(--pink);box-shadow:0 0 14px rgba(255,46,136,.5)}
-  section.bloque{background:linear-gradient(150deg,rgba(255,46,136,.08),var(--card) 40%,rgba(34,211,238,.08));border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
-  section.bloque>h2{font-size:20px;margin-bottom:6px;text-shadow:0 0 14px rgba(34,211,238,.55)}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:
+    radial-gradient(700px 380px at 88% -5%,rgba(255,46,136,.35),transparent 60%),
+    radial-gradient(640px 380px at 2% 10%,rgba(34,211,238,.28),transparent 60%),
+    linear-gradient(180deg,#050218,#12062e 45%,#03182b);background-attachment:fixed;min-height:100vh}
+  a{color:#7dd3fc}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+  /* ===== App: panel lateral + mapa protagonista ===== */
+  .app{display:grid;grid-template-columns:348px 1fr;min-height:100vh}
+  aside.panel{background:var(--panel);border-right:1px solid var(--line);padding:16px 14px 20px;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin}
+  .brand{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+  .brand img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:2px solid var(--pink);box-shadow:0 0 0 2px rgba(34,211,238,.7),0 0 20px rgba(255,46,136,.65)}
+  .brand h1{font-family:"Arial Black",Impact,system-ui,sans-serif;font-size:17px;letter-spacing:1px;text-transform:uppercase;line-height:1.25;text-shadow:0 0 6px rgba(255,46,136,.9),2px 2px 0 rgba(34,211,238,.8)}
+  .brand p{color:var(--muted);font-size:12px;margin-top:2px}
+  .buscador{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(7,3,26,.9);color:#fff;font-size:15px;margin:12px 0 8px}
+  #resultados{margin-bottom:6px}
+  #resultados button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;background:rgba(34,211,238,.08);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer;margin-bottom:6px}
+  #resultados button:hover{border-color:var(--pink)}
+  .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0 14px}
+  .tabs a{text-align:center;text-decoration:none;color:#fff;border:1px solid var(--line);background:rgba(7,3,26,.75);border-radius:10px;padding:9px 4px;font-size:13px;font-weight:700}
+  .tabs a:hover{border-color:var(--pink);box-shadow:0 0 12px rgba(255,46,136,.45)}
+  .panel h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#a5f3fc;margin:16px 2px 8px}
+  .progreso{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .progreso .cuenta{font-weight:800;font-size:15px}
+  .barra{height:8px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:8px;overflow:hidden}
+  .barra i{display:block;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .25s}
+  .progreso small{color:var(--muted);display:block;margin-top:7px;line-height:1.45}
+  .cat-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(7,3,26,.6);border:1px solid rgba(255,255,255,.09);color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer;margin-bottom:7px}
+  .cat-row:hover{border-color:var(--cyan)}
+  .cat-row .ico{font-size:18px;width:24px;text-align:center}
+  .cat-row .nom{flex:1;font-weight:600}
+  .cat-row .cnt{color:#a5f3fc;font-weight:800;font-size:13px;white-space:nowrap}
+  .cat-row .ojo{font-size:15px;opacity:.95}
+  .cat-row.off{opacity:.42}
+  .cat-row.off .nom{text-decoration:line-through}
+  .acciones{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+  .acciones button{background:rgba(7,3,26,.75);border:1px solid var(--line);color:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+  .acciones button.active{background:rgba(255,46,136,.32);border-color:var(--pink)}
+  .porubicar{list-style:none}
+  .porubicar li{margin-bottom:6px}
+  .porubicar button{width:100%;text-align:left;background:none;border:none;color:#dbeafe;font-size:13px;cursor:pointer;padding:4px 2px;line-height:1.4}
+  .porubicar button:hover{color:#fff;text-decoration:underline}
+  .panel .pie{color:#9fb0dd;font-size:12px;line-height:1.7;margin-top:18px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+  /* ===== Mapa ===== */
+  .mapa-zona{position:relative;min-height:100vh;display:flex;flex-direction:column}
+  .mapa-cab{padding:14px 18px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .mapa-cab h2{font-size:20px;text-shadow:0 0 14px rgba(255,46,136,.6)}
+  .mapa-cab p{color:var(--muted);font-size:13px;width:100%}
+  .mapa-viewport{position:relative;flex:1;margin:0 14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a1a33;min-height:520px;touch-action:none;cursor:grab}
+  .mapa-viewport:active{cursor:grabbing}
+  .mapa-stage{position:absolute;left:50%;top:0;width:min(760px,100%);transform-origin:0 0;will-change:transform}
+  .mapa-stage img.mapa{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+  .pin{position:absolute;transform:translate(-50%,-100%);width:34px;height:34px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.94);border:2px solid #fff;box-shadow:0 0 14px rgba(255,46,136,.9);cursor:pointer;padding:0}
+  .pin span{display:block;rotate:45deg;font-size:15px;line-height:30px;text-align:center}
+  .pin.encontrado{background:rgba(46,255,170,.9);box-shadow:0 0 14px rgba(46,255,170,.8)}
+  .pin:hover{z-index:5;filter:brightness(1.2)}
+  .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:6}
+  .zoom button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+  .zoom button:hover{border-color:var(--pink)}
+  .leyenda{position:absolute;left:12px;bottom:12px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--muted);line-height:1.6;max-width:260px}
+  .menu-movil{display:none}
+  /* Ficha / popup */
+  .ficha{position:absolute;right:12px;bottom:12px;z-index:7;width:min(380px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;background:var(--panel);border:1px solid var(--pink);border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+  .ficha[hidden]{display:none}
+  .ficha .cerrar{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(7,3,26,.9);color:#fff;font-size:16px;cursor:pointer}
+  .badge{display:inline-block;background:rgba(46,255,170,.14);border:1px solid rgba(46,255,170,.65);color:#a7f3d0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:0 6px 6px 0}
+  .ficha h3{font-size:18px;margin:4px 34px 6px 0}
+  .ficha p{color:#e8edff;font-size:14px;line-height:1.6;margin:6px 0}
+  .ficha img.foto,.ficha video.clip{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:10px 0;background:#000}
+  .code{font-family:"Arial Black",Impact,monospace;font-size:30px;letter-spacing:7px;text-align:center;color:#a5f3fc;background:rgba(2,6,23,.72);border:1px solid var(--cyan);border-radius:12px;padding:10px;margin:12px 0;text-shadow:0 0 18px rgba(34,211,238,.8)}
+  label.verifica{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);cursor:pointer;font-size:15px;font-weight:700}
+  label.verifica input{width:24px;height:24px;accent-color:var(--pink);cursor:pointer;flex:0 0 auto}
+  /* ===== Secciones bajo el mapa ===== */
+  .contenido{max-width:1060px;margin:0 auto;padding:8px 16px 44px}
+  section.bloque{background:linear-gradient(150deg,rgba(255,46,136,.08),rgba(16,8,42,.82) 40%,rgba(34,211,238,.08));border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+  section.bloque>h2{font-size:21px;margin-bottom:6px;text-shadow:0 0 14px rgba(34,211,238,.55)}
   .nota{color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:12px}
-  .nota a{color:#7dd3fc}
-  .buscador{width:100%;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(7,3,26,.85);color:#fff;font-size:15px;margin-bottom:10px}
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
   .filters button{background:rgba(7,3,26,.75);border:1px solid var(--line);color:#fff;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
-  .filters button.active{background:rgba(255,46,136,.32);border-color:var(--pink);box-shadow:0 0 14px rgba(255,46,136,.5)}
-  .mapbox{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-  .mapbox img.mapa{width:100%;height:auto;display:block}
-  .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,46,136,.92);border:2px solid #fff;font-size:14px;line-height:26px;text-align:center;text-decoration:none;box-shadow:0 0 14px rgba(255,46,136,.9)}
-  .mapcredit{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
-  .porubicar li{font-size:14px;line-height:1.7;margin-left:18px}
-  .porubicar a{color:#7dd3fc}
+  .filters button.active{background:rgba(255,46,136,.32);border-color:var(--pink)}
   .resumen{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
   .resumen span{background:rgba(46,255,170,.12);border:1px solid rgba(46,255,170,.55);color:#a7f3d0;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
   .global{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
   .global .cuenta{font-weight:800;font-size:17px;color:#a5f3fc}
-  .global .barra{flex:1;min-width:140px}
+  .global .barra{flex:1;min-width:140px;margin-top:0}
   button.reiniciar{background:rgba(255,46,136,.18);border:1px solid var(--pink);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
+  button.reiniciar:disabled{opacity:.4;cursor:not-allowed}
   details.categoria{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:rgba(7,3,26,.55)}
   details.categoria summary{cursor:pointer;padding:13px 15px;font-weight:700;font-size:15px;list-style:none}
   details.categoria summary::-webkit-details-marker{display:none}
   details.categoria summary::after{content:"▸";float:right;color:var(--cyan)}
   details.categoria[open] summary::after{content:"▾"}
-  .cat-cab{padding:0 15px 6px}
-  .cat-cab .nota{margin-bottom:4px}
+  .cat-cab{padding:0 15px 6px}.cat-cab .nota{margin-bottom:4px}
   .cat-contador{color:#a5f3fc;font-weight:800}
   .items{padding:0 15px 13px}
   .item{padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}
@@ -60,22 +111,12 @@
   .item .total{color:#a5f3fc;font-weight:700;white-space:nowrap}
   .item .detalle{color:var(--muted);font-size:13px;line-height:1.5;margin:3px 0 0 32px}
   .item .jesus{color:#a7f3d0;font-size:13px;font-weight:700;margin:3px 0 0 32px}
-  .barra{height:8px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:6px}
-  .barra i{display:block;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .25s}
-  h2.seccion{margin:28px 4px 2px;font-size:20px;text-shadow:0 0 14px rgba(255,46,136,.6)}
-  .card{background:linear-gradient(150deg,rgba(255,46,136,.08),var(--card) 40%,rgba(34,211,238,.08));border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;scroll-margin-top:16px}
-  .card h3{font-size:18px;margin:6px 0 4px}
-  .badge{display:inline-block;background:rgba(46,255,170,.14);border:1px solid rgba(46,255,170,.65);color:#a7f3d0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:0 6px 6px 0}
-  .card p{color:#e8edff;font-size:15px;line-height:1.6;margin:6px 0}
-  .card a{color:#7dd3fc}
+  h2.seccion{margin:26px 4px 2px;font-size:20px;text-shadow:0 0 14px rgba(255,46,136,.6)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .card{background:linear-gradient(150deg,rgba(255,46,136,.08),rgba(16,8,42,.82) 40%,rgba(34,211,238,.08));border:1px solid var(--line);border-radius:16px;padding:18px;scroll-margin-top:16px}
+  .card h3{font-size:17px;margin:6px 0 4px}
+  .card p{color:#e8edff;font-size:14px;line-height:1.6;margin:6px 0}
   .card img.foto,.card video.clip{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:10px 0;background:#000}
-  .code{font-family:"Arial Black",Impact,monospace;font-size:32px;letter-spacing:7px;text-align:center;color:#a5f3fc;background:rgba(2,6,23,.72);border:1px solid var(--cyan);border-radius:12px;padding:12px;margin:12px 0;text-shadow:0 0 18px rgba(34,211,238,.8)}
-  .card label.verifica{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);cursor:pointer;font-size:15px;font-weight:700}
-  .card label.verifica input{width:24px;height:24px;accent-color:var(--pink);cursor:pointer}
-  .back{display:block;text-align:center;margin:16px 0 4px;color:#7dd3fc}
-  footer{margin-top:28px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
-  footer a{color:#7dd3fc}
-  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
   .puerta{border:1px solid var(--pink);background:rgba(255,46,136,.10);border-radius:14px;padding:16px;margin:12px 0}
   .puerta h3{font-size:17px;margin-bottom:6px}
   .puerta p{color:var(--muted);font-size:14px;line-height:1.55;margin:6px 0}
@@ -86,36 +127,83 @@
   .puerta a.boton{background:rgba(34,211,238,.18);border-color:var(--cyan)}
   .puerta .error{color:#fda4af;font-weight:700}
   input[type=checkbox]:disabled{opacity:.35;cursor:not-allowed}
-  button.reiniciar:disabled{opacity:.4;cursor:not-allowed}
+  .tag{color:var(--muted);line-height:1.55;font-size:15px;text-align:center;margin:18px 0}
+  .back{display:block;text-align:center;margin:14px 0 4px}
+  footer{margin-top:26px;color:#9fb0dd;font-size:13px;line-height:1.7;text-align:center}
+  @media (max-width:860px){
+    .app{grid-template-columns:1fr}
+    aside.panel{position:fixed;inset:0 auto 0 0;width:min(330px,88vw);z-index:40;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 60px rgba(0,0,0,.7)}
+    aside.panel.abierto{transform:none}
+    .menu-movil{display:block;position:absolute;left:12px;top:12px;z-index:8;background:var(--panel);border:1px solid var(--pink);color:#fff;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:800;cursor:pointer}
+    .mapa-viewport{margin:0 8px;min-height:72vh}
+    .leyenda{display:none}
+    .ficha{left:12px;right:12px;width:auto}
+  }
 </style>
 </head>
 <body>
-<main>
-  <figure class="hero"><img src="media/arte-hero-codigos.jpg" alt="Jason y Lucía preparados para la acción"><figcaption>Arte oficial de GTA VI</figcaption></figure>
-  <img class="avatar" src="avatar.png" alt="@ChechuLykaonYT">
-  <h1>🗺️ Mapa y compendio</h1>
-  <p class="tag">Leonida por categorías, sin mezclar: cada apartado con su contador y su verificador. Marca con un clic lo que vayas encontrando y sigue tu progreso junto al mío.</p>
-  <nav class="indice">
-    <a href="#mapa">🗺️ Mapa</a><a href="#verificador">✔️ Verificador</a><a href="#descubrimientos">🔑 Descubrimientos</a>
-  </nav>
-
-  <section class="bloque" id="mapa">
-    <h2>🗺️ Mapa de descubrimientos</h2>
-    <p class="nota">Cada pin es algo probado en mi partida con zona verificada. Lo que aún no sé ubicar va en la lista de abajo, sin inventar posición. Busca o filtra por apartado:</p>
-    <input class="buscador" id="buscador" type="search" placeholder="🔎 Busca por nombre, zona o apartado…" aria-label="Buscar en el mapa">
-    <div class="filters" id="filtros"></div>
-    <div class="mapbox">
-      <img class="mapa" src="media/mapa-leonida.jpg" alt="Mapa oficial de Leonida con los descubrimientos de ChechuLykaonYT marcados" loading="lazy">
-      <div id="pines"></div>
+<div class="app">
+  <aside class="panel" id="panel">
+    <div class="brand">
+      <img src="avatar.png" alt="@ChechuLykaonYT">
+      <div><h1>Mapa de Leonida</h1><p>@ChechuLykaonYT · probado en mi partida</p></div>
     </div>
-    <p class="mapcredit">Mapa oficial de Leonida</p>
-    <div id="por-ubicar"></div>
-  </section>
+    <input class="buscador" id="buscador" type="search" placeholder="🔎 Busca un lugar, código o categoría…" aria-label="Buscar en el mapa">
+    <div id="resultados"></div>
+    <nav class="tabs">
+      <a href="#mapa">🗺️ Mapa</a><a href="#verificador">✔️ Verificador</a><a href="#descubrimientos">🔑 Fichas</a>
+    </nav>
+    <h2>Tu progreso</h2>
+    <div class="progreso">
+      <span class="cuenta" id="panel-cuenta"></span>
+      <div class="barra"><i id="panel-barra" style="width:0%"></i></div>
+      <small>Marcas guardadas en tu navegador. El verificador es solo para miembros de La cueva; mi progreso verificado va en verde ✅.</small>
+    </div>
+    <h2>Categorías</h2>
+    <div class="acciones">
+      <button type="button" id="mostrar-todo">Mostrar todo</button>
+      <button type="button" id="ocultar-todo">Ocultar todo</button>
+      <button type="button" id="ocultar-encontrados">Ocultar encontrados</button>
+    </div>
+    <div id="menu-categorias" style="margin-top:8px"></div>
+    <h2>📍 Por ubicar</h2>
+    <p class="nota">Probados en mi partida, zona aún por confirmar en directo. Sin pin inventado:</p>
+    <ul class="porubicar" id="por-ubicar"></ul>
+    <div class="pie">
+      <a href="guia.html">📖 Guía GTA VI por capítulos</a><br>
+      <a href="index.html">← Todos mis enlaces</a><br>
+      Cultura urbana: <a href="https://www.instagram.com/funkmamma/">@funkmamma</a><br>
+      Audiovisual: <a href="https://www.instagram.com/cs_audiovisual_madrid/">@cs_audiovisual_madrid</a><br>
+      Hecho con cariño desde Vallekas disfrutando del mundo paralelo de Leonida
+    </div>
+  </aside>
 
+  <section class="mapa-zona" id="mapa">
+    <div class="mapa-cab">
+      <h2>🗺️ Mapa interactivo de Leonida</h2>
+      <p>Cada pin es algo probado en mi partida con zona verificada. Arrastra para moverte, usa + / − o la rueda para acercar y toca un pin para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
+    </div>
+    <div class="mapa-viewport" id="viewport">
+      <button class="menu-movil" id="menu-movil" type="button">☰ Categorías</button>
+      <div class="mapa-stage" id="stage">
+        <img class="mapa" src="media/mapa-leonida.jpg" alt="Mapa oficial de Leonida con los descubrimientos de ChechuLykaonYT marcados" draggable="false">
+        <div id="pines"></div>
+      </div>
+      <div class="zoom">
+        <button type="button" id="zoom-mas" aria-label="Acercar">+</button>
+        <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
+        <button type="button" id="zoom-reset" aria-label="Restablecer vista">⌂</button>
+      </div>
+      <div class="leyenda">📍 Pin rosa: por encontrar<br>✅ Pin verde: ya lo marcaste<br>👁️ Activa u oculta categorías en el panel</div>
+      <article class="ficha" id="ficha" hidden></article>
+    </div>
+  </section>
+</div>
+
+<div class="contenido">
   <section class="bloque" id="verificador">
     <h2>✔️ Verificador por categorías</h2>
-    <p class="nota">Totales y requisitos del 100 % según la guía de coleccionables que manejo, reescritos con mis palabras y marcados 🧪 por probar hasta verificarlos en mi partida. <strong>Tu marca se guarda en tu navegador</strong> (nadie más la ve); mi progreso verificado va aparte, en verde ✅. Referencias externas: <a href="https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/coleccionables">Vandal</a> y <a href="https://leonidaverse.com/es">Leonidaverse</a>.</p>
-
+    <p class="nota">Totales y requisitos del 100 % según las guías que manejo, reescritos con mis palabras y marcados 🧪 por probar hasta verificarlos en mi partida. <strong>Tu marca se guarda en tu navegador</strong> (nadie más la ve); mi progreso verificado va aparte, en verde ✅. Referencias externas: <a href="https://vandal.elespanol.com/guias/guia-grand-theft-auto-vi-trucos-consejos-y-secretos/coleccionables">Vandal</a> y <a href="https://leonidaverse.com/es">Leonidaverse</a>.</p>
     <div class="puerta" id="puerta-miembros">
       <h3>🔒 Verificador solo para miembros de La cueva de ChechuLykaon</h3>
       <p>El mapa y mi progreso se ven sin iniciar sesión, pero marcar lo encontrado es solo para miembros del Discord. Entra con tu cuenta de Discord y comprobamos tu membresía en La cueva al momento.</p>
@@ -124,13 +212,13 @@
       <p class="error" id="discord-error" hidden></p>
       <details>
         <summary>¿Problemas con el login? Código de miembros (respaldo)</summary>
-      <form id="form-codigo">
-        <label for="codigo-miembro">Código de miembros</label>
-        <input id="codigo-miembro" type="text" autocomplete="off" placeholder="Pégalo aquí">
-        <div class="fila"><button type="submit">Desbloquear verificador</button>
-        <a class="boton" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a La cueva</a></div>
-        <p class="error" id="codigo-error" hidden>Ese código no es. Revísalo en #webs-y-guías del Discord.</p>
-      </form>
+        <form id="form-codigo">
+          <label for="codigo-miembro">Código de miembros</label>
+          <input id="codigo-miembro" type="text" autocomplete="off" placeholder="Pégalo aquí">
+          <div class="fila"><button type="submit">Desbloquear verificador</button>
+          <a class="boton" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a La cueva</a></div>
+          <p class="error" id="codigo-error" hidden>Ese código no es. Revísalo en #webs-y-guías del Discord.</p>
+        </form>
       </details>
       <form id="form-registro">
         <h3 style="margin-top:16px">📝 ¿Aún no eres miembro? Regístrate y entra</h3>
@@ -164,16 +252,12 @@
 
   <div id="descubrimientos"></div>
   <div id="tarjetas"></div>
-
   <p class="tag">Cada semana añado lo que vaya probando en directo. Si un parche cambia un código, lo corrijo aquí con fecha.</p>
   <a class="back" href="guia.html">📖 Guía GTA VI por capítulos</a>
   <a class="back" href="index.html">← Todos mis enlaces</a>
-  <footer>
-    Cultura urbana: <a href="https://www.instagram.com/funkmamma/">@funkmamma</a><br>
-    Audiovisual: <a href="https://www.instagram.com/cs_audiovisual_madrid/">@cs_audiovisual_madrid</a><br>
-    Hecho con cariño desde Vallekas disfrutando del mundo paralelo de Leonida
-  </footer>
-</main>
+  <footer>Hecho con cariño desde Vallekas disfrutando del mundo paralelo de Leonida</footer>
+</div>
+
 <script src="datos.js"></script>
 <script>
 (function(){
@@ -184,7 +268,9 @@
   try { marcas = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch(e){ marcas = {}; }
   function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(marcas)); } catch(e){} }
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  /* Puerta de miembros: solo el hash del código vive en la web; el código está en Discord */
+  function $(id){return document.getElementById(id);}
+
+  /* ===== Puerta de miembros: login Discord + código de respaldo ===== */
   var HASH_MIEMBRO = "c7cea53495f7d45d469cd235ae450e01352f6632b7797b25b0fe6a0db9d09da9";
   var CLAVE_MIEMBRO = "chechulykaon-miembro-v1";
   var desbloqueado = false;
@@ -195,251 +281,294 @@
     });
   }
   function aplicarPuerta(){
-    document.getElementById("puerta-miembros").hidden = desbloqueado;
-    document.getElementById("puerta-abierta").hidden = !desbloqueado;
-    document.getElementById("reiniciar").disabled = !desbloqueado;
+    $("puerta-miembros").hidden = desbloqueado;
+    $("puerta-abierta").hidden = !desbloqueado;
+    $("reiniciar").disabled = !desbloqueado;
   }
-  /* Login Discord OAuth2 (implicit, cliente estático): comprueba membresía en La cueva */
   var DISCORD_CLIENT_ID = "1582086588555599915";
   var DISCORD_GUILD_ID = "1140453529258033253";
   var CLAVE_SESION = "chechulykaon-discord-sesion-v1";
-  function errorDiscord(msg){
-    var el = document.getElementById("discord-error");
-    el.textContent = msg; el.hidden = false;
-  }
+  function errorDiscord(msg){ var el=$("discord-error"); el.textContent=msg; el.hidden=false; }
   (function prepararLogin(){
     var estado = Math.random().toString(36).slice(2) + Date.now().toString(36);
     try { sessionStorage.setItem("chechulykaon-oauth-state", estado); } catch(e){}
-    var url = "https://discord.com/oauth2/authorize?client_id=" + DISCORD_CLIENT_ID
+    $("login-discord").href = "https://discord.com/oauth2/authorize?client_id=" + DISCORD_CLIENT_ID
       + "&response_type=token&redirect_uri=" + encodeURIComponent("https://chechulykaon.github.io/codigos.html")
       + "&scope=" + encodeURIComponent("identify guilds") + "&state=" + estado;
-    document.getElementById("login-discord").href = url;
   })();
   function sesionGuardada(){
-    try {
-      var s = JSON.parse(localStorage.getItem(CLAVE_SESION) || "null");
-      if(s && s.miembro && s.expira > Date.now()) return s;
-    } catch(e){}
+    try { var s=JSON.parse(localStorage.getItem(CLAVE_SESION)||"null"); if(s&&s.miembro&&s.expira>Date.now()) return s; } catch(e){}
     return null;
   }
   function aplicarSesion(){
     var s = sesionGuardada();
-    if(s){
-      desbloqueado = true;
-      document.getElementById("sesion-usuario").textContent = "Hola, " + s.nombre + ". ";
-    }
+    if(s){ desbloqueado=true; $("sesion-usuario").textContent="Hola, "+s.nombre+". "; }
   }
+  function refrescarTodo(){ aplicarPuerta(); renderVerificador(); renderMapa(); }
   function procesarRetornoDiscord(){
-    if(!location.hash || location.hash.indexOf("access_token=") === -1) return;
+    if(!location.hash || location.hash.indexOf("access_token=")===-1) return;
     var params = new URLSearchParams(location.hash.slice(1));
-    var token = params.get("access_token");
-    var estado = params.get("state");
-    var esperado = null;
+    var token = params.get("access_token"), estado = params.get("state"), esperado=null;
     try { esperado = sessionStorage.getItem("chechulykaon-oauth-state"); } catch(e){}
-    history.replaceState(null, "", location.pathname + location.search + "#verificador");
-    if(!token || (esperado && estado !== esperado)){
-      errorDiscord("El login con Discord no se pudo validar. Inténtalo de nuevo.");
-      return;
-    }
-    var cab = {headers: {"Authorization": "Bearer " + token}};
+    history.replaceState(null,"",location.pathname+location.search+"#verificador");
+    if(!token || (esperado && estado!==esperado)){ errorDiscord("El login con Discord no se pudo validar. Inténtalo de nuevo."); return; }
+    var cab = {headers:{"Authorization":"Bearer "+token}};
     Promise.all([
-      fetch("https://discord.com/api/users/@me", cab).then(function(r){ return r.json(); }),
-      fetch("https://discord.com/api/users/@me/guilds", cab).then(function(r){ return r.json(); })
+      fetch("https://discord.com/api/users/@me",cab).then(function(r){return r.json();}),
+      fetch("https://discord.com/api/users/@me/guilds",cab).then(function(r){return r.json();})
     ]).then(function(res){
-      var usuario = res[0], servidores = res[1];
-      var esMiembro = Array.isArray(servidores) && servidores.some(function(g){ return g.id === DISCORD_GUILD_ID; });
+      var usuario=res[0], servidores=res[1];
+      var esMiembro = Array.isArray(servidores) && servidores.some(function(g){return g.id===DISCORD_GUILD_ID;});
       if(esMiembro){
-        var nombre = usuario.global_name || usuario.username || "miembro";
-        try { localStorage.setItem(CLAVE_SESION, JSON.stringify({
-          miembro: true, nombre: nombre,
-          expira: Date.now() + (parseInt(params.get("expires_in") || "604800", 10) * 1000)
-        })); } catch(e){}
-        aplicarSesion(); aplicarPuerta(); renderVerificador(); render();
-      } else {
-        errorDiscord("Tu cuenta de Discord aún no está en La cueva. Únete con el botón de abajo y vuelve a entrar.");
-      }
-    }).catch(function(){
-      errorDiscord("Discord no respondió al comprobar tu membresía. Inténtalo de nuevo en un momento.");
-    });
+        try { localStorage.setItem(CLAVE_SESION, JSON.stringify({miembro:true,
+          nombre:usuario.global_name||usuario.username||"miembro",
+          expira:Date.now()+(parseInt(params.get("expires_in")||"604800",10)*1000)})); } catch(e){}
+        aplicarSesion(); refrescarTodo();
+      } else errorDiscord("Tu cuenta de Discord aún no está en La cueva. Únete con el botón de abajo y vuelve a entrar.");
+    }).catch(function(){ errorDiscord("Discord no respondió al comprobar tu membresía. Inténtalo de nuevo en un momento."); });
   }
-  document.getElementById("cerrar-sesion").addEventListener("click", function(){
-    try { localStorage.removeItem(CLAVE_SESION); localStorage.removeItem(CLAVE_MIEMBRO); } catch(e){}
-    desbloqueado = false;
-    document.getElementById("sesion-usuario").textContent = "";
-    aplicarPuerta(); renderVerificador(); render();
+  $("cerrar-sesion").addEventListener("click",function(){
+    try{localStorage.removeItem(CLAVE_SESION);localStorage.removeItem(CLAVE_MIEMBRO);}catch(e){}
+    desbloqueado=false; $("sesion-usuario").textContent=""; refrescarTodo();
   });
-  aplicarSesion();
-  procesarRetornoDiscord();
-  document.getElementById("form-codigo").addEventListener("submit", function(e){
+  aplicarSesion(); procesarRetornoDiscord();
+  $("form-codigo").addEventListener("submit",function(e){
     e.preventDefault();
-    var valor = document.getElementById("codigo-miembro").value.trim().toLowerCase();
-    sha256(valor).then(function(h){
-      if(h === HASH_MIEMBRO){
-        desbloqueado = true;
-        try { localStorage.setItem(CLAVE_MIEMBRO, h); } catch(err){}
-        aplicarPuerta(); renderVerificador(); render();
-      } else {
-        document.getElementById("codigo-error").hidden = false;
-      }
+    sha256($("codigo-miembro").value.trim().toLowerCase()).then(function(h){
+      if(h===HASH_MIEMBRO){ desbloqueado=true; try{localStorage.setItem(CLAVE_MIEMBRO,h);}catch(err){} refrescarTodo(); }
+      else $("codigo-error").hidden=false;
     });
   });
-  document.getElementById("form-registro").addEventListener("submit", function(e){
+  $("form-registro").addEventListener("submit",function(e){
     e.preventDefault();
-    try { localStorage.setItem("chechulykaon-registro-v1", JSON.stringify({
-      nombre: document.getElementById("reg-nombre").value.trim(),
-      plataforma: document.getElementById("reg-plataforma").value
-    })); } catch(err){}
-    location.href = "https://discord.com/invite/fPKGUQjU2H";
+    try{localStorage.setItem("chechulykaon-registro-v1",JSON.stringify({
+      nombre:$("reg-nombre").value.trim(),plataforma:$("reg-plataforma").value}));}catch(err){}
+    location.href="https://discord.com/invite/fPKGUQjU2H";
   });
 
-  /* ---------- Verificador por categorías ---------- */
-  var filtroCat = "todo", busqCat = "";
-  function cuentaCat(cat){
-    var hechos = cat.items.filter(function(it){return marcas[it.id];}).length;
-    return {hechos:hechos, total:cat.items.length};
-  }
-  function renderFiltrosVerificador(){
-    var chips = [{id:"todo",icono:"✔️",titulo:"Todas"}].concat(categorias);
-    document.getElementById("filtros-verificador").innerHTML = chips.map(function(c){
-      var n = c.id==="todo"
-        ? categorias.reduce(function(a,x){return a+cuentaCat(x).hechos;},0)+"/"+categorias.reduce(function(a,x){return a+x.items.length;},0)
-        : cuentaCat(c).hechos+"/"+c.items.length;
+  /* ===== Verificador por categorías ===== */
+  var filtroCat="todo", busqCat="";
+  function cuentaCat(cat){return {hechos:cat.items.filter(function(it){return marcas[it.id];}).length,total:cat.items.length};}
+  function renderVerificador(){
+    var totalItems=0,totalHechos=0;
+    categorias.forEach(function(c){totalItems+=c.items.length;totalHechos+=cuentaCat(c).hechos;});
+    $("global-cuenta").textContent="Tu progreso: "+totalHechos+" / "+totalItems+" apartados";
+    $("global-barra").style.width=(totalItems?Math.round(totalHechos/totalItems*100):0)+"%";
+    var chips=[{id:"todo",icono:"✔️",titulo:"Todas"}].concat(categorias);
+    $("filtros-verificador").innerHTML=chips.map(function(c){
+      var n=c.id==="todo"?totalHechos+"/"+totalItems:cuentaCat(c).hechos+"/"+c.items.length;
       return '<button data-cat="'+c.id+'"'+(filtroCat===c.id?' class="active"':'')+'>'+c.icono+" "+esc(c.titulo)+" ("+n+")</button>";
     }).join("");
-  }
-  function renderVerificador(){
-    var totalItems = 0, totalHechos = 0;
-    categorias.forEach(function(c){ totalItems += c.items.length; totalHechos += cuentaCat(c).hechos; });
-    document.getElementById("global-cuenta").textContent = "Tu progreso: "+totalHechos+" / "+totalItems+" apartados";
-    document.getElementById("global-barra").style.width = (totalItems?Math.round(totalHechos/totalItems*100):0)+"%";
-    renderFiltrosVerificador();
-    document.getElementById("categorias").innerHTML = categorias.filter(function(cat){
-      if(filtroCat!=="todo" && cat.id!==filtroCat) return false;
+    $("categorias").innerHTML=categorias.filter(function(cat){
+      if(filtroCat!=="todo"&&cat.id!==filtroCat) return false;
       if(!busqCat) return true;
-      var txt = (cat.titulo+" "+cat.items.map(function(i){return i.nombre;}).join(" ")).toLowerCase();
-      return txt.indexOf(busqCat)>-1;
+      return (cat.titulo+" "+cat.items.map(function(i){return i.nombre;}).join(" ")).toLowerCase().indexOf(busqCat)>-1;
     }).map(function(cat){
-      var c = cuentaCat(cat);
-      var abierto = (filtroCat===cat.id || busqCat) ? " open" : "";
-      var cab = '<summary>'+cat.icono+" "+esc(cat.titulo)+' · <span class="cat-contador">'+c.hechos+"/"+c.total+"</span></summary>" +
-        '<div class="cat-cab"><p class="nota">' +
-        (cat.totalJuego!=null ? "<strong>"+cat.totalJuego+"</strong> en el juego · " : "") +
+      var c=cuentaCat(cat);
+      var abierto=(filtroCat===cat.id||busqCat)?" open":"";
+      var cab='<summary>'+cat.icono+" "+esc(cat.titulo)+' · <span class="cat-contador">'+c.hechos+"/"+c.total+"</span></summary>"+
+        '<div class="cat-cab"><p class="nota">'+(cat.totalJuego!=null?"<strong>"+cat.totalJuego+"</strong> en el juego · ":"")+
         esc(cat.requisito)+". "+esc(cat.nota)+'</p><div class="barra"><i style="width:'+(c.total?Math.round(c.hechos/c.total*100):0)+'%"></i></div></div>';
-      var items = cat.items.filter(function(it){
-        return !busqCat || (cat.titulo+" "+it.nombre).toLowerCase().indexOf(busqCat)>-1;
-      }).map(function(it){
-        var hecho = !!marcas[it.id];
-        return '<div class="item'+(hecho?" hecho":"")+'"><label>' +
-          '<input type="checkbox" data-verifica="'+esc(it.id)+'"'+(hecho?" checked":"")+(desbloqueado?"":" disabled")+' aria-label="Marcar encontrado: '+esc(it.nombre)+'">' +
-          '<span class="nombre">'+esc(it.nombre)+'</span>' +
-          (it.total!=null?'<span class="total">🧪 '+it.total+"</span>":"") +
-          "</label>" +
-          (it.nota?'<div class="detalle">'+esc(it.nota)+"</div>":"") +
-          (it.jesus?'<div class="jesus">Chechu: '+esc(it.jesus)+"</div>":"") +
-          "</div>";
+      var items=cat.items.filter(function(it){return !busqCat||(cat.titulo+" "+it.nombre).toLowerCase().indexOf(busqCat)>-1;}).map(function(it){
+        var hecho=!!marcas[it.id];
+        return '<div class="item'+(hecho?" hecho":"")+'"><label>'+
+          '<input type="checkbox" data-verifica="'+esc(it.id)+'"'+(hecho?" checked":"")+(desbloqueado?"":" disabled")+' aria-label="Marcar encontrado: '+esc(it.nombre)+'">'+
+          '<span class="nombre">'+esc(it.nombre)+'</span>'+
+          (it.total!=null?'<span class="total">🧪 '+it.total+"</span>":"")+"</label>"+
+          (it.nota?'<div class="detalle">'+esc(it.nota)+"</div>":"")+
+          (it.jesus?'<div class="jesus">Chechu: '+esc(it.jesus)+"</div>":"")+"</div>";
       }).join("");
       return '<details class="categoria" id="cat-'+esc(cat.id)+'"'+abierto+">"+cab+'<div class="items">'+items+"</div></details>";
-    }).join("") || '<p class="tag">Sin resultados para esa búsqueda.</p>';
-    // Resumen del progreso verificado de Jesus, aparte de las marcas del visitante
-    var mios = [];
-    categorias.forEach(function(cat){ cat.items.forEach(function(it){ if(it.jesus) mios.push(it.jesus); }); });
-    document.getElementById("mi-progreso").innerHTML = "<span>✅ Mi progreso verificado</span>" +
-      mios.slice(0,8).map(function(m){return "<span>"+esc(m)+"</span>";}).join("");
+    }).join("")||'<p class="tag">Sin resultados para esa búsqueda.</p>';
+    var mios=[];
+    categorias.forEach(function(cat){cat.items.forEach(function(it){if(it.jesus)mios.push(it.jesus);});});
+    $("mi-progreso").innerHTML="<span>✅ Mi progreso verificado</span>"+mios.slice(0,8).map(function(m){return "<span>"+esc(m)+"</span>";}).join("");
   }
-  document.getElementById("categorias").addEventListener("change", function(e){
-    var id = e.target.getAttribute("data-verifica");
-    if(!id || !desbloqueado) return;
-    if(e.target.checked) marcas[id] = true; else delete marcas[id];
-    guardar(); renderVerificador();
+  $("categorias").addEventListener("change",function(e){
+    var id=e.target.getAttribute("data-verifica"); if(!id||!desbloqueado) return;
+    if(e.target.checked) marcas[id]=true; else delete marcas[id];
+    guardar(); renderVerificador(); renderPanelProgreso();
   });
-  document.getElementById("filtros-verificador").addEventListener("click", function(e){
+  $("filtros-verificador").addEventListener("click",function(e){
     if(e.target.tagName!=="BUTTON") return;
-    filtroCat = e.target.getAttribute("data-cat"); renderVerificador();
+    filtroCat=e.target.getAttribute("data-cat"); renderVerificador();
   });
-  document.getElementById("buscador-verificador").addEventListener("input", function(){
-    busqCat = this.value.trim().toLowerCase(); renderVerificador();
-  });
-  document.getElementById("reiniciar").addEventListener("click", function(){
+  $("buscador-verificador").addEventListener("input",function(){busqCat=this.value.trim().toLowerCase();renderVerificador();});
+  $("reiniciar").addEventListener("click",function(){
     if(!desbloqueado) return;
-    marcas = {}; guardar(); renderVerificador(); render();
+    marcas={}; guardar(); refrescarTodo();
   });
 
-  /* ---------- Mapa y descubrimientos ---------- */
-  var secciones = [
-    ["todo","🗺️ Todo"],["cajas-codigos","🔐 Cajas y códigos"],["coleccionables","🃏 Coleccionables"],
-    ["vehiculos","🚐 Vehículos"],["armas","🔫 Armas"],["tiendas-servicios","🏪 Tiendas y servicios"],
-    ["actividades-negocios","🏋️ Actividades"],["secretos-guinos","👀 Secretos y guiños"],["botin-dinero","💵 Botín"]];
-  var iconos = {}; secciones.forEach(function(x){iconos[x[0]]=x[1].split(" ")[0];});
-  var filtro = "todo", busqueda = "";
-  function renderFiltros(){
-    document.getElementById("filtros").innerHTML = secciones.map(function(x){
-      var lista = x[0]==="todo" ? datos : datos.filter(function(d){return d.seccion===x[0];});
-      var hechos = lista.filter(function(d){return marcas["desc-"+d.id];}).length;
-      return '<button data-cat="'+x[0]+'"'+(filtro===x[0]?' class="active"':'')+'>'+x[1]+" ("+hechos+"/"+lista.length+")</button>";
-    }).join("");
-  }
+  /* ===== Mapa: menú de categorías, pines, ficha, zoom ===== */
+  var secciones=[
+    ["cajas-codigos","🔐","Cajas y códigos"],["coleccionables","🃏","Coleccionables"],
+    ["vehiculos","🚐","Vehículos"],["armas","🔫","Armas"],
+    ["tiendas-servicios","🏪","Tiendas y servicios"],["actividades-negocios","🏋️","Actividades"],
+    ["secretos-guinos","👀","Secretos y guiños"],["botin-dinero","💵","Botín y dinero"]];
+  var iconos={},nombres={};
+  secciones.forEach(function(x){iconos[x[0]]=x[1];nombres[x[0]]=x[2];});
+  var activas={}; secciones.forEach(function(x){activas[x[0]]=true;});
+  var ocultarEncontrados=false, busqueda="";
+  function encontrado(d){return !!marcas["desc-"+d.id];}
   function visibles(){return datos.filter(function(d){
-    var txt = (d.titulo+" "+(d.zona||"")+" "+(d.subcategoria||"")+" "+(d.donde||"")).toLowerCase();
-    return (filtro==="todo"||d.seccion===filtro) && (!busqueda || txt.indexOf(busqueda)>-1);
+    if(!activas[d.seccion]) return false;
+    if(ocultarEncontrados&&encontrado(d)) return false;
+    if(!busqueda) return true;
+    return (d.titulo+" "+(d.zona||"")+" "+(d.subcategoria||"")+" "+(d.donde||"")+" "+(nombres[d.seccion]||"")).toLowerCase().indexOf(busqueda)>-1;
   });}
-  function render(){
-    renderFiltros();
-    var lista = visibles();
-    document.getElementById("pines").innerHTML = lista.filter(function(d){return d.x!=null&&d.y!=null;}).map(function(d){
-      return '<a class="pin" style="left:'+d.x+'%;top:'+d.y+'%" href="#'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'">'+(iconos[d.seccion]||"📍")+'</a>';
-    }).join("");
-    var sinZona = lista.filter(function(d){return d.x==null||d.y==null;});
-    document.getElementById("por-ubicar").innerHTML = sinZona.length ?
-      '<h3 style="margin:14px 0 4px;font-size:15px">📍 Por ubicar ('+sinZona.length+')</h3><ul class="porubicar">' +
-      sinZona.map(function(d){return '<li>'+(iconos[d.seccion]||"📍")+' <a href="#'+esc(d.id)+'">'+esc(d.titulo)+'</a></li>';}).join("") + "</ul>" : "";
-    var orden = secciones.slice(1).map(function(x){return x[0];});
-    lista = lista.slice().sort(function(a,b){return orden.indexOf(a.seccion)-orden.indexOf(b.seccion);});
-    var secActual = "";
-    document.getElementById("tarjetas").innerHTML = lista.length ? lista.map(function(d){
-      var cab = "";
-      if(d.seccion!==secActual){ secActual=d.seccion;
-        var et = secciones.filter(function(x){return x[0]===d.seccion;})[0];
-        var enSec = datos.filter(function(x){return x.seccion===d.seccion;});
-        var hechosSec = enSec.filter(function(x){return marcas["desc-"+x.id];}).length;
-        cab = '<h2 class="seccion">'+(et?et[1]:d.seccion)+" · "+hechosSec+"/"+enSec.length+"</h2>";
-      }
-      var h = cab + '<article class="card" id="'+esc(d.id)+'"><span class="badge">Probado en mi partida ✅</span>' +
-        (d.subcategoria?'<span class="badge">'+esc(d.subcategoria)+'</span>':'') + '<h3>'+esc(d.titulo)+'</h3>';
-      if(d.imagen) h += '<img class="foto" src="'+esc(d.imagen)+'" alt="'+esc(d.titulo)+'" loading="lazy">';
-      if(d.clip) h += '<video class="clip" controls preload="none" playsinline'+(d.imagen?' poster="'+esc(d.imagen)+'"':'')+' src="'+esc(d.clip)+'"></video>';
-      if(d.zona) h += "<p><strong>Zona:</strong> "+esc(d.zona)+"</p>";
-      if(d.donde) h += "<p><strong>Dónde:</strong> "+esc(d.donde)+"</p>";
-      if(d.codigo) h += '<div class="code">'+esc(d.codigo)+"</div>";
-      if(d.recompensa) h += "<p><strong>Recompensa:</strong> "+esc(d.recompensa)+"</p>";
-      if(d.como) h += "<p><strong>Cómo:</strong> "+esc(d.como)+"</p>";
-      var vids = [];
-      if(d.videoInstagram) vids.push('<a href="'+esc(d.videoInstagram)+'">reel en Instagram</a>');
-      if(d.videoYoutube) vids.push('<a href="'+esc(d.videoYoutube)+'">Short en YouTube</a>');
-      if(vids.length) h += "<p>🎬 Míralo en vídeo: "+vids.join(" · ")+"</p>";
-      if(d.verificado) h += "<p><small>Verificado el "+esc(d.verificado)+" en mi gameplay.</small></p>";
-      h += '<label class="verifica"><input type="checkbox" data-verifica-desc="'+esc(d.id)+'"'+(marcas["desc-"+d.id]?" checked":"")+(desbloqueado?"":" disabled")+'> '+(desbloqueado?"✔️ Lo he encontrado":"🔒 Verificador solo para miembros de La cueva")+'</label>';
-      return h + "</article>";
-    }).join("") : '<p class="tag">Sin resultados para esa búsqueda.</p>';
+  function renderPanelProgreso(){
+    var hechos=datos.filter(encontrado).length;
+    $("panel-cuenta").textContent="Descubrimientos: "+hechos+" / "+datos.length+" encontrados";
+    $("panel-barra").style.width=(datos.length?Math.round(hechos/datos.length*100):0)+"%";
   }
-  document.getElementById("tarjetas").addEventListener("change", function(e){
-    var id = e.target.getAttribute("data-verifica-desc");
-    if(!id || !desbloqueado) return;
-    if(e.target.checked) marcas["desc-"+id] = true; else delete marcas["desc-"+id];
-    guardar(); render();
+  function renderMenu(){
+    $("menu-categorias").innerHTML=secciones.map(function(x){
+      var lista=datos.filter(function(d){return d.seccion===x[0];});
+      var hechos=lista.filter(encontrado).length;
+      return '<button type="button" class="cat-row'+(activas[x[0]]?"":" off")+'" data-seccion="'+x[0]+'" aria-pressed="'+!!activas[x[0]]+'">'+
+        '<span class="ico">'+x[1]+'</span><span class="nom">'+x[2]+'</span>'+
+        '<span class="cnt">'+hechos+"/"+lista.length+'</span>'+
+        '<span class="ojo">'+(activas[x[0]]?"👁️":"🙈")+"</span></button>";
+    }).join("");
+    $("ocultar-encontrados").classList.toggle("active",ocultarEncontrados);
+  }
+  function fichaHTML(d,conCerrar){
+    var h=(conCerrar?'<button class="cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">✕</button>':"")+
+      '<span class="badge">Probado en mi partida ✅</span>'+
+      (d.subcategoria?'<span class="badge">'+esc(d.subcategoria)+"</span>":"")+
+      "<h3>"+esc(d.titulo)+"</h3>";
+    if(d.imagen) h+='<img class="foto" src="'+esc(d.imagen)+'" alt="'+esc(d.titulo)+'" loading="lazy">';
+    if(d.clip) h+='<video class="clip" controls preload="none" playsinline'+(d.imagen?' poster="'+esc(d.imagen)+'"':"")+' src="'+esc(d.clip)+'"></video>';
+    if(d.zona) h+="<p><strong>Zona:</strong> "+esc(d.zona)+"</p>";
+    if(d.donde) h+="<p><strong>Dónde:</strong> "+esc(d.donde)+"</p>";
+    if(d.codigo) h+='<div class="code">'+esc(d.codigo)+"</div>";
+    if(d.recompensa) h+="<p><strong>Recompensa:</strong> "+esc(d.recompensa)+"</p>";
+    if(d.como) h+="<p><strong>Cómo:</strong> "+esc(d.como)+"</p>";
+    var vids=[];
+    if(d.videoInstagram) vids.push('<a href="'+esc(d.videoInstagram)+'">reel en Instagram</a>');
+    if(d.videoYoutube) vids.push('<a href="'+esc(d.videoYoutube)+'">Short en YouTube</a>');
+    if(vids.length) h+="<p>🎬 Míralo en vídeo: "+vids.join(" · ")+"</p>";
+    if(d.verificado) h+="<p><small>Verificado el "+esc(d.verificado)+" en mi gameplay.</small></p>";
+    h+='<label class="verifica"><input type="checkbox" data-verifica-desc="'+esc(d.id)+'"'+(encontrado(d)?" checked":"")+(desbloqueado?"":" disabled")+"> "+
+      (desbloqueado?"✔️ Lo he encontrado":"🔒 Verificador solo para miembros de La cueva")+"</label>";
+    return h;
+  }
+  var fichaId=null;
+  function abrirFicha(id){
+    var d=datos.filter(function(x){return x.id===id;})[0]; if(!d) return;
+    fichaId=id;
+    var f=$("ficha"); f.innerHTML=fichaHTML(d,true); f.hidden=false;
+    $("ficha-cerrar").addEventListener("click",cerrarFicha);
+    if(history.replaceState) history.replaceState(null,"","#"+id);
+  }
+  function cerrarFicha(){ fichaId=null; $("ficha").hidden=true; $("ficha").innerHTML=""; }
+  function renderMapa(){
+    renderMenu(); renderPanelProgreso();
+    var lista=visibles();
+    $("pines").innerHTML=lista.filter(function(d){return d.x!=null&&d.y!=null;}).map(function(d){
+      return '<button type="button" class="pin'+(encontrado(d)?" encontrado":"")+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.seccion]||"📍")+"</span></button>";
+    }).join("");
+    var sinZona=lista.filter(function(d){return d.x==null||d.y==null;});
+    $("por-ubicar").innerHTML=sinZona.length?sinZona.map(function(d){
+      return '<li><button type="button" data-abrir="'+esc(d.id)+'">'+(iconos[d.seccion]||"📍")+" "+esc(d.titulo.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/,""))+"</button></li>";
+    }).join(""):'<li style="color:var(--muted);font-size:13px">Nada por ubicar con estos filtros.</li>';
+    var orden=secciones.map(function(x){return x[0];});
+    var ordenada=lista.slice().sort(function(a,b){return orden.indexOf(a.seccion)-orden.indexOf(b.seccion);});
+    var secActual="",html="";
+    ordenada.forEach(function(d){
+      if(d.seccion!==secActual){
+        if(secActual) html+="</div>";
+        secActual=d.seccion;
+        var enSec=datos.filter(function(x){return x.seccion===d.seccion;});
+        html+='<h2 class="seccion">'+iconos[d.seccion]+" "+nombres[d.seccion]+" · "+enSec.filter(encontrado).length+"/"+enSec.length+'</h2><div class="grid">';
+      }
+      html+='<article class="card" id="'+esc(d.id)+'">'+fichaHTML(d,false)+"</article>";
+    });
+    if(secActual) html+="</div>";
+    $("tarjetas").innerHTML=html||'<p class="tag">Sin resultados con estos filtros.</p>';
+    if(fichaId && datos.some(function(d){return d.id===fichaId;})) abrirFicha(fichaId);
+  }
+  document.addEventListener("change",function(e){
+    var id=e.target.getAttribute&&e.target.getAttribute("data-verifica-desc");
+    if(!id||!desbloqueado) return;
+    if(e.target.checked) marcas["desc-"+id]=true; else delete marcas["desc-"+id];
+    guardar(); renderMapa();
   });
-  document.getElementById("filtros").addEventListener("click", function(e){
-    if(e.target.tagName!=="BUTTON") return;
-    filtro = e.target.getAttribute("data-cat"); render();
+  $("menu-categorias").addEventListener("click",function(e){
+    var b=e.target.closest("[data-seccion]"); if(!b) return;
+    activas[b.getAttribute("data-seccion")]=!activas[b.getAttribute("data-seccion")];
+    renderMapa();
   });
-  document.getElementById("buscador").addEventListener("input", function(){
-    busqueda = this.value.trim().toLowerCase(); render();
+  $("mostrar-todo").addEventListener("click",function(){secciones.forEach(function(x){activas[x[0]]=true;});renderMapa();});
+  $("ocultar-todo").addEventListener("click",function(){secciones.forEach(function(x){activas[x[0]]=false;});renderMapa();});
+  $("ocultar-encontrados").addEventListener("click",function(){ocultarEncontrados=!ocultarEncontrados;renderMapa();});
+  $("pines").addEventListener("click",function(e){
+    var b=e.target.closest("[data-pin]"); if(b) abrirFicha(b.getAttribute("data-pin"));
   });
+  $("por-ubicar").addEventListener("click",function(e){
+    var b=e.target.closest("[data-abrir]"); if(!b) return;
+    abrirFicha(b.getAttribute("data-abrir"));
+    $("mapa").scrollIntoView({behavior:"smooth"});
+    $("panel").classList.remove("abierto");
+  });
+  $("buscador").addEventListener("input",function(){
+    busqueda=this.value.trim().toLowerCase(); renderMapa();
+    var res=busqueda?visibles().slice(0,8):[];
+    $("resultados").innerHTML=res.map(function(d){
+      return '<button type="button" data-abrir="'+esc(d.id)+'">'+(iconos[d.seccion]||"📍")+"<span>"+esc(d.titulo)+"</span></button>";
+    }).join("");
+  });
+  $("resultados").addEventListener("click",function(e){
+    var b=e.target.closest("[data-abrir]"); if(!b) return;
+    abrirFicha(b.getAttribute("data-abrir"));
+    $("mapa").scrollIntoView({behavior:"smooth"});
+    $("panel").classList.remove("abierto");
+  });
+  $("menu-movil").addEventListener("click",function(){$("panel").classList.toggle("abierto");});
+
+  /* Zoom y desplazamiento del mapa */
+  var escala=1,tx=0,ty=0;
+  function aplicarTransform(){
+    var vp=$("viewport"),stage=$("stage");
+    var ancho=stage.offsetWidth;
+    tx=Math.min(vp.clientWidth*0.35,Math.max(vp.clientWidth-ancho*escala-vp.clientWidth*0.35,tx));
+    ty=Math.min(vp.clientHeight*0.35,Math.max(vp.clientHeight-stage.offsetHeight*escala-vp.clientHeight*0.35,ty));
+    stage.style.transform="translate(calc(-50% + "+tx+"px),"+ty+"px) scale("+escala+")";
+  }
+  function zoom(factor){
+    escala=Math.min(4,Math.max(0.7,escala*factor)); aplicarTransform();
+  }
+  $("zoom-mas").addEventListener("click",function(){zoom(1.3);});
+  $("zoom-menos").addEventListener("click",function(){zoom(1/1.3);});
+  $("zoom-reset").addEventListener("click",function(){escala=1;tx=0;ty=0;aplicarTransform();});
+  $("viewport").addEventListener("wheel",function(e){
+    e.preventDefault(); zoom(e.deltaY<0?1.12:1/1.12);
+  },{passive:false});
+  var arrastrando=null;
+  $("viewport").addEventListener("pointerdown",function(e){
+    if(e.target.closest("button,.ficha")) return;
+    arrastrando={x:e.clientX,y:e.clientY,tx:tx,ty:ty};
+    $("viewport").setPointerCapture(e.pointerId);
+  });
+  $("viewport").addEventListener("pointermove",function(e){
+    if(!arrastrando) return;
+    tx=arrastrando.tx+(e.clientX-arrastrando.x);
+    ty=arrastrando.ty+(e.clientY-arrastrando.y);
+    aplicarTransform();
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    $("viewport").addEventListener(ev,function(){arrastrando=null;});
+  });
+  window.addEventListener("resize",aplicarTransform);
+
   aplicarPuerta();
   renderVerificador();
-  render();
+  renderMapa();
+  aplicarTransform();
   if(location.hash){
-    var el = document.getElementById(location.hash.slice(1));
-    if(el) setTimeout(function(){el.scrollIntoView();},50);
+    var idHash=location.hash.slice(1);
+    if(datos.some(function(d){return d.id===idHash;})) abrirFicha(idHash);
+    else { var el=$(idHash); if(el) setTimeout(function(){el.scrollIntoView();},50); }
   }
 })();
 </script>
