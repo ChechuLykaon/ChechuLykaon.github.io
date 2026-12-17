@@ -44,6 +44,19 @@
   .hero{margin:0 0 22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 26px rgba(255,46,136,.35),0 0 44px rgba(34,211,238,.20)}
   .hero img{width:100%;height:auto;display:block}
   .hero figcaption{font-size:11px;color:var(--muted);text-align:center;padding:6px 8px;background:rgba(7,3,26,.72)}
+
+  /* Navegación común entre webs + perfil ChechuLykaon YT */
+  .webs-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto;max-width:860px;position:relative;z-index:5}
+  .webs-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 13px;border-radius:999px;border:1px solid rgba(34,211,238,.55);background:rgba(16,8,42,.82);box-shadow:0 0 14px rgba(34,211,238,.16)}
+  .webs-nav a:hover{border-color:#ff2e88;box-shadow:0 0 18px rgba(255,46,136,.45)}
+  .webs-nav a[aria-current="page"]{background:linear-gradient(135deg,#ff2e88,#a855f7);border-color:#fff}
+  .perfil-chechu{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:0 auto 16px;color:#c9d4ff;font-size:13px;text-align:center}
+  .perfil-chechu img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #ff2e88}
+  .perfil-chechu strong{color:#fff;font-size:15px}
+  .perfil-chechu a{color:#7dd3fc;text-decoration:none;font-weight:700}
+  .perfil-chechu a:hover{color:#fda4af}
+  aside.panel .webs-nav{justify-content:flex-start;margin:12px 0}
+  aside.panel .perfil-chechu{justify-content:flex-start;text-align:left;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -52,15 +65,16 @@
   <img class="avatar" src="avatar.png" alt="@ChechuLykaonYT">
   <h1>@ChechuLykaonYT</h1>
   <p class="tag">🌴 GTA VI en español: directos, guías, secretos y fails recorriendo Leonida.</p>
+  <nav class="webs-nav" aria-label="Webs de ChechuLykaon YT"><a href="index.html" aria-current="page">🏠 Inicio</a><a href="codigos.html">🗺️ Mapa interactivo</a><a href="guia.html">📖 Guía</a><a href="radio-tv.html">📻📺 Radio y TV</a></nav>
 
   <a class="link live" href="https://www.twitch.tv/chechulykaonyt">🔴 Directos en Twitch<small>chechulykaonyt · casi cada noche</small></a>
   <a class="link" href="https://www.youtube.com/@ChechuLykaonYT">▶️ YouTube<small>Shorts diarios, guías y recopilatorios</small></a>
   <a class="link" href="https://www.tiktok.com/@chechulykaonyt">🎵 TikTok<small>@chechulykaonyt · clips y directos</small></a>
   <a class="link" href="https://www.instagram.com/chechulykaonyt/">📸 Instagram<small>@chechulykaonyt · reels y stories de directo</small></a>
   <a class="link" href="https://discord.com/invite/fPKGUQjU2H">💬 Discord · La cueva de ChechuLykaon<small>Comunidad, guías, retos y avisos de directo</small></a>
-  <a class="link" href="codigos.html">🔑 Códigos y secretos<small>Probados en mi partida · cajas fuertes y botines</small></a>
-  <a class="link" href="guia.html">📖 Guía GTA VI por capítulos<small>Dinero, perdibles, coleccionables, códigos y 100%</small></a>
-  <a class="link" href="radio-tv.html">📺 Radio y TV de Leonida<small>Canales, programas, emisoras y canciones</small></a>
+  <a class="link" href="codigos.html">🗺️ Mapa interactivo GTA VI<small>97 descubrimientos · 37 pines · códigos y secretos</small></a>
+  <a class="link" href="guia.html">📖 Guía-repositorio GTA VI<small>Capítulos, actividades, coleccionables, dinero y 100%</small></a>
+  <a class="link" href="radio-tv.html">📻📺 Radio y TV de Leonida<small>24 emisoras · 344 canciones listadas · 3 canales</small></a>
 
   <footer>
     Cultura urbana: <a href="https://www.instagram.com/funkmamma/">@funkmamma</a><br>
