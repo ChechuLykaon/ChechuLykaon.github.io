@@ -98,7 +98,9 @@
   .mapa-cab{padding:14px 18px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
   .mapa-cab h2{font-size:20px;text-shadow:0 0 14px rgba(248,149,168,.6)}
   .mapa-cab p{color:var(--muted);font-size:13px;width:100%}
-  .mapa-viewport{position:relative;flex:1;margin:0 14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#241820;min-height:520px;touch-action:none;overscroll-behavior:none;cursor:grab}
+  .mapa-viewport{position:relative;flex:1;margin:0 14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#241820;min-height:min(78dvh,860px);height:calc(100dvh - 190px);touch-action:none;overscroll-behavior:none;cursor:grab;outline:none}
+  .mapa-viewport:focus-visible{box-shadow:0 0 0 3px var(--pink)}
+  .mapa-viewport:fullscreen{margin:0;border:0;border-radius:0;height:100dvh;min-height:100dvh;background:#241820}
   .mapa-viewport:active{cursor:grabbing}
   .mapa-stage{position:absolute;left:50%;top:0;width:min(760px,100%);transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-select:none}
   .mapa-stage img.mapa{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
@@ -107,6 +109,15 @@
   .pin.encontrado{background:rgba(46,255,170,.9);box-shadow:0 0 14px rgba(46,255,170,.8)}
   .pin.por-probar{background:rgba(245,158,11,.92);border-style:dashed;box-shadow:0 0 14px rgba(245,158,11,.85)}
   .pin:hover{z-index:5;filter:brightness(1.2)}
+  .pin .etiqueta{display:none;position:absolute;left:130%;top:50%;transform:translateY(-50%) rotate(45deg);transform-origin:left center;background:rgba(31,21,26,.92);border:1px solid var(--pink);color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none}
+  .mapa-stage.etiquetas .pin .etiqueta{display:block}
+  .cluster{position:absolute;transform:translate(-50%,-50%);width:var(--pin-tam,40px);height:var(--pin-tam,40px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7ACB2,#D83B4C 70%);border:3px solid #fff;box-shadow:0 0 18px rgba(216,59,76,.85);color:#fff;font-weight:800;cursor:pointer;padding:0;touch-action:none;z-index:4}
+  .cluster span{display:block;font-size:calc(var(--pin-tam,40px)*.42);line-height:calc(var(--pin-tam,40px)*.92);text-align:center}
+  .cluster:hover{filter:brightness(1.15);z-index:6}
+  .nivel-zoom{position:absolute;right:12px;bottom:12px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;color:var(--muted);pointer-events:none}
+  .minimapa{position:absolute;left:12px;top:64px;z-index:6;width:92px;border:1px solid var(--pink);border-radius:10px;overflow:hidden;background:#241820;box-shadow:0 6px 20px rgba(0,0,0,.5);pointer-events:none}
+  .minimapa img{width:100%;height:auto;display:block;opacity:.85}
+  .minimapa .marco{position:absolute;border:2px solid #fff;box-shadow:0 0 0 1px rgba(216,59,76,.9),inset 0 0 12px rgba(248,149,168,.35);border-radius:3px}
   .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:6}
   .zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
   .zoom button:hover{border-color:var(--pink)}
@@ -264,9 +275,9 @@
   <section class="mapa-zona" id="mapa">
     <div class="mapa-cab">
       <h2>🗺️ MAPA INTERACTIVO GTA VI</h2>
-      <p><strong>Guía útil para todo el público y repositorio de mi partida:</strong> en «🎯 Por visitar» tienes a la vista todos los marcadores/objetivos por categoría con su total; aquí solo llevan pin los probados en mi gameplay, sin posiciones inventadas. Navega como en un mapa de verdad: arrastra para recorrerlo, pellizca con dos dedos o usa +/− · doble toque para acercar, ⌂ para volver a la vista general, y toca un pin para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
+      <p><strong>Guía útil para todo el público y repositorio de mi partida:</strong> en «🎯 Por visitar» tienes a la vista todos los marcadores/objetivos por categoría con su total; aquí solo llevan pin los probados en mi gameplay, sin posiciones inventadas. Mapa adaptativo como un mapa de verdad: se ajusta solo a tu pantalla, agrupa los pines al alejar y muestra sus nombres al acercar. Arrastra para recorrerlo, pellizca con dos dedos o usa +/− · doble toque para acercar, ⛶ pantalla completa, ⌂ vista general, y toca un pin o un grupo para ver su ficha con clip propio. Mapa oficial de Leonida.</p>
     </div>
-    <div class="mapa-viewport" id="viewport">
+    <div class="mapa-viewport" id="viewport" tabindex="0" role="application" aria-label="Mapa navegable de Leonida: arrastra, pellizca o usa las flechas y las teclas más y menos">
       <button class="menu-movil" id="menu-movil" type="button">☰ Categorías</button>
       <div class="mapa-stage" id="stage">
         <img class="mapa" src="media/mapa-leonida.jpg" width="1400" height="1916" alt="Mapa oficial de Leonida con los descubrimientos de ChechuLykaonYT marcados" draggable="false" decoding="async" fetchpriority="high">
@@ -276,7 +287,10 @@
         <button type="button" id="zoom-mas" aria-label="Acercar">+</button>
         <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
         <button type="button" id="zoom-reset" aria-label="Restablecer vista">⌂</button>
+        <button type="button" id="zoom-full" aria-label="Pantalla completa">⛶</button>
       </div>
+      <div class="minimapa" aria-hidden="true"><img src="media/mapa-leonida.jpg" alt="" draggable="false"><div class="marco" id="minimapa-marco"></div></div>
+      <div class="nivel-zoom" id="nivel-zoom">100%</div>
       <div class="ayuda-mapa">🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar</div>
       <div class="leyenda"><strong>Leyenda</strong><br>🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar · ⌂ vista general<br>📍 Rosa: probado en mi partida, zona verificada<br>🧪 Ámbar: localización por probar<br>✅ Verde: ya lo marcaste<br>✋ Cian: marcado por ChechuLykaon YT sin VOD<br>🎯 Objetivo sin pin: en «Por visitar», aún por cazar<br>👁️ Activa u oculta categorías en el panel</div>
       <article class="ficha" id="ficha" hidden></article>
@@ -669,12 +683,35 @@
     if(history.replaceState) history.replaceState(null,"","#"+id);
   }
   function cerrarFicha(){ fichaId=null; $("ficha").hidden=true; $("ficha").innerHTML=""; }
+  function pinHTML(d){
+    return '<button type="button" class="pin'+(jesusDesc(d)&&!marcas["desc-"+d.id]?" jesus":(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaPorProbar?" por-probar":"")))+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.sub]||"📍")+'</span><span class="etiqueta">'+esc(d.titulo.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/,""))+"</span></button>";
+  }
   function renderMapa(){
     renderMenu(); renderPanelProgreso();
     var lista=visibles();
-    $("pines").innerHTML=lista.filter(function(d){return d.x!=null&&d.y!=null;}).map(function(d){
-      return '<button type="button" class="pin'+(jesusDesc(d)&&!marcas["desc-"+d.id]?" jesus":(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaPorProbar?" por-probar":"")))+'" style="left:'+d.x+"%;top:"+d.y+'%" data-pin="'+esc(d.id)+'" title="'+esc(d.titulo)+'" aria-label="'+esc(d.titulo)+'"><span>'+(iconos[d.sub]||"📍")+"</span></button>";
-    }).join("");
+    var conPin=lista.filter(function(d){return d.x!=null&&d.y!=null;});
+    /* Adaptativo: al alejar, los pines cercanos se agrupan en burbujas
+       con contador (tocarlas acerca); al acercar se separan solos. */
+    var escalaActual=(typeof escala!=="undefined"?escala:1);
+    var celda=escalaActual<1.15?7:(escalaActual<1.7?4.5:0);
+    var htmlPines="";
+    if(celda){
+      var grupos={};
+      conPin.forEach(function(d){
+        var k=Math.floor(d.x/celda)+"-"+Math.floor(d.y/celda);
+        (grupos[k]=grupos[k]||[]).push(d);
+      });
+      Object.keys(grupos).forEach(function(k){
+        var g=grupos[k];
+        if(g.length===1){ htmlPines+=pinHTML(g[0]); return; }
+        var cx=g.reduce(function(a,d){return a+d.x;},0)/g.length;
+        var cy=g.reduce(function(a,d){return a+d.y;},0)/g.length;
+        htmlPines+='<button type="button" class="cluster" style="left:'+cx+"%;top:"+cy+'%" data-cluster-x="'+cx+'" data-cluster-y="'+cy+'" title="'+g.length+' descubrimientos: toca para acercar" aria-label="Grupo de '+g.length+' descubrimientos, toca para acercar"><span>'+g.length+"</span></button>";
+      });
+    }else{
+      htmlPines=conPin.map(pinHTML).join("");
+    }
+    $("pines").innerHTML=htmlPines;
     var sinZona=lista.filter(function(d){return d.x==null||d.y==null;});
     $("por-ubicar-cuenta").textContent="("+sinZona.length+")";
     if(busqueda&&sinZona.length) $("por-ubicar-acordeon").open=true;
@@ -754,6 +791,8 @@
   $("solo-pendientes").addEventListener("click",alternarPendientes);
   $("solo-pendientes-verificador").addEventListener("click",alternarPendientes);
   $("pines").addEventListener("click",function(e){
+    var c=e.target.closest("[data-cluster-x]");
+    if(c){ centrarEn(parseFloat(c.getAttribute("data-cluster-x")),parseFloat(c.getAttribute("data-cluster-y")),Math.max(2.1,escala*1.9)); return; }
     var b=e.target.closest("[data-pin]"); if(b) abrirFicha(b.getAttribute("data-pin"));
   });
   $("por-ubicar").addEventListener("click",function(e){
@@ -783,6 +822,24 @@
      así que el origen del mapa en el viewport es ox=(vpW-ancho)/2+tx, oy=ty. */
   var escala=1,tx=0,ty=0;
   var ESCALA_MIN=0.7;
+  var RATIO_MAPA=1916/1400; /* alto/ancho de media/mapa-leonida.jpg */
+  var bucketCluster=-1;
+  /* Adaptativo: el stage se dimensiona para que el mapa entero quepa
+     en la pantalla sea cual sea su tamaño/orientación; el zoom escala
+     desde ahí. En pantallas anchas manda el alto, en móvil el ancho. */
+  function ajustarStage(){
+    var vp=$("viewport"),stage=$("stage");
+    if(!vp.clientWidth||!vp.clientHeight) return;
+    var anchoFit=Math.min(vp.clientWidth,vp.clientHeight/RATIO_MAPA);
+    stage.style.width=anchoFit+"px";
+  }
+  function centrarEn(xPct,yPct,escalaDestino){
+    var vp=$("viewport"),stage=$("stage");
+    var ancho=stage.offsetWidth,alto=stage.offsetHeight;
+    var esc=Math.min(maxEscala(),Math.max(ESCALA_MIN,escalaDestino));
+    var ox=vp.clientWidth/2-(xPct/100*ancho*esc);
+    animarA({escala:esc,tx:ox-(vp.clientWidth-ancho)/2,ty:vp.clientHeight/2-(yPct/100*alto*esc)},340);
+  }
   var reduceMotion=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
   function maxEscala(){
     /* media/mapa-leonida.jpg: 1400 px nativos. Tope ~2x el nativo
@@ -815,6 +872,21 @@
        tamaño visible entre 36 y 54 px sea cual sea el zoom. */
     var pinVisible=Math.min(54,Math.max(36,34*Math.pow(escala,0.35)));
     stage.style.setProperty("--pin-tam",(pinVisible/escala)+"px");
+    /* Adaptativo por nivel de zoom: etiquetas al acercar, clusters al
+       alejar (re-render solo al cruzar de nivel), indicador y minimapa. */
+    stage.classList.toggle("etiquetas",escala>=2.1);
+    var nz=$("nivel-zoom"); if(nz) nz.textContent=Math.round(escala*100)+"%";
+    var marco=$("minimapa-marco");
+    if(marco&&ancho&&alto){
+      var ox2=(vp.clientWidth-ancho)/2+tx;
+      var izq=Math.max(0,Math.min(100,-ox2/(ancho*escala)*100));
+      var arr=Math.max(0,Math.min(100,-ty/(alto*escala)*100));
+      marco.style.left=izq+"%"; marco.style.top=arr+"%";
+      marco.style.width=Math.min(100-izq,vp.clientWidth/(ancho*escala)*100)+"%";
+      marco.style.height=Math.min(100-arr,vp.clientHeight/(alto*escala)*100)+"%";
+    }
+    var bucket=escala<1.15?0:(escala<1.7?1:2);
+    if(bucket!==bucketCluster){ bucketCluster=bucket; renderMapa(); }
   }
   function zoomEnPunto(factor,ax,ay){
     /* ax,ay en coordenadas del viewport: ese punto del mapa no se mueve. */
@@ -852,7 +924,11 @@
     var ox=(vp.clientWidth-ancho)/2+tx;
     animarA({escala:nueva,tx:(ax-(ax-ox)*ratio)-(vp.clientWidth-ancho)/2,ty:ay-(ay-ty)*ratio},260);
   }
-  function vistaGeneral(){animarA({escala:1,tx:0,ty:0},300);}
+  function vistaGeneral(){
+    ajustarStage();
+    var vp=$("viewport"),alto=$("stage").offsetHeight;
+    animarA({escala:1,tx:0,ty:Math.max(0,(vp.clientHeight-alto)/2)},300);
+  }
   function lanzarInercia(vx,vy){
     if(reduceMotion) return;
     var ultimo=performance.now();
@@ -874,6 +950,24 @@
     var vp=$("viewport");zoomAnimado(1/1.35,vp.clientWidth/2,vp.clientHeight/2);
   });
   $("zoom-reset").addEventListener("click",vistaGeneral);
+  $("zoom-full").addEventListener("click",function(){
+    var vp=$("viewport");
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(vp.requestFullscreen) vp.requestFullscreen();
+  });
+  document.addEventListener("fullscreenchange",function(){
+    setTimeout(function(){ajustarStage();aplicarTransform();},60);
+  });
+  $("viewport").addEventListener("keydown",function(e){
+    var vp=$("viewport"),paso=90;
+    if(e.key==="+"||e.key==="="){zoomAnimado(1.35,vp.clientWidth/2,vp.clientHeight/2);e.preventDefault();}
+    else if(e.key==="-"||e.key==="_"){zoomAnimado(1/1.35,vp.clientWidth/2,vp.clientHeight/2);e.preventDefault();}
+    else if(e.key==="0"){vistaGeneral();e.preventDefault();}
+    else if(e.key==="ArrowLeft"){tx+=paso;aplicarTransform();e.preventDefault();}
+    else if(e.key==="ArrowRight"){tx-=paso;aplicarTransform();e.preventDefault();}
+    else if(e.key==="ArrowUp"){ty+=paso;aplicarTransform();e.preventDefault();}
+    else if(e.key==="ArrowDown"){ty-=paso;aplicarTransform();e.preventDefault();}
+  });
   function puntoEnViewport(clientX,clientY){
     var r=$("viewport").getBoundingClientRect();
     return {x:clientX-r.left,y:clientY-r.top};
@@ -993,9 +1087,18 @@
   $("viewport").addEventListener("click",function(e){
     if(performance.now()<suprimirClicHasta){e.preventDefault();e.stopPropagation();}
   },true);
-  window.addEventListener("resize",aplicarTransform);
+  var resizeT=null;
+  window.addEventListener("resize",function(){
+    clearTimeout(resizeT);
+    resizeT=setTimeout(function(){ajustarStage();aplicarTransform();},80);
+  });
+  window.addEventListener("orientationchange",function(){
+    setTimeout(function(){ajustarStage();aplicarTransform();},160);
+  });
   var imgMapa=$("stage").querySelector("img.mapa");
-  if(imgMapa&&!imgMapa.complete) imgMapa.addEventListener("load",aplicarTransform);
+  if(imgMapa&&!imgMapa.complete) imgMapa.addEventListener("load",function(){ajustarStage();aplicarTransform();});
+  ajustarStage();
+  ty=Math.max(0,($("viewport").clientHeight-$("stage").offsetHeight)/2);
   aplicarTransform();
 
   /* ===== Exportar / importar marcas ===== */
