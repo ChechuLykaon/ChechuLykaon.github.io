@@ -1,0 +1,15 @@
+{
+  "name": "MAPA INTERACTIVO GTA VI · ChechuLykaonYT",
+  "short_name": "Mapa GTA VI",
+  "description": "Mapa interactivo de Leonida: descubrimientos, códigos, guía y radio/TV. Información pública, verificador para LA CUEVA DE CHECHULYKAON.",
+  "lang": "es",
+  "start_url": "codigos.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1F151A",
+  "theme_color": "#1F151A",
+  "icons": [
+    { "src": "avatar.png", "sizes": "800x800", "type": "image/png", "purpose": "any" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
