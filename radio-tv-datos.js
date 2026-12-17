@@ -153,6 +153,8 @@ window.RADIO_TV = {
  "emisoras": [
   {
    "nombre": "AfroBank FM",
+   "logo": "media/radio-logos/afrobank-fm.svg",
+   "logo_alt": "Insignia recreada de AfroBank FM, emisora de radio de Leonida en GTA VI",
    "genero": "Afrobeats, amapiano, 3-step",
    "locutores": "Burna Boy (Burna), Palms Trax (Palmsy)",
    "tipo": "musical",
@@ -286,6 +288,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Back Country Radio",
+   "logo": "media/radio-logos/back-country-radio.svg",
+   "logo_alt": "Insignia recreada de Back Country Radio, emisora de radio de Leonida en GTA VI",
    "genero": "Country clásico y outlaw",
    "locutores": "Morgan Wallen (MW), Lana Del Rey (Delta Dawne), Jeremy Dufrene",
    "tipo": "musical",
@@ -387,6 +391,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "CircoLoco Records Radio",
+   "logo": "media/radio-logos/circoloco-records-radio.svg",
+   "logo_alt": "Insignia recreada de CircoLoco Records Radio, emisora de radio de Leonida en GTA VI",
    "genero": "House, techno y dance",
    "locutores": "Seth Troxler (DJ Seth), Antonio Carbonaro (DJ Antonio)",
    "tipo": "musical",
@@ -504,6 +510,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Cocoteo FM",
+   "logo": "media/radio-logos/cocoteo-fm.svg",
+   "logo_alt": "Insignia recreada de Cocoteo FM, emisora de radio de Leonida en GTA VI",
    "genero": "Reguetón, dembow, bachata",
    "locutores": "Bad Bunny (El Martillo), RaiNao (La Gata)",
    "tipo": "musical",
@@ -633,6 +641,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Dirty South Classics",
+   "logo": "media/radio-logos/dirty-south-classics.svg",
+   "logo_alt": "Insignia recreada de Dirty South Classics, emisora de radio de Leonida en GTA VI",
    "genero": "Rap sureño clásico",
    "locutores": "Trick Daddy, Trina, Gucci Mane (The Tap In)",
    "tipo": "musical",
@@ -746,6 +756,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Emotion 98.3",
+   "logo": "media/radio-logos/emotion-98-3.svg",
+   "logo_alt": "Insignia recreada de Emotion 98.3, emisora de radio de Leonida en GTA VI",
    "genero": "Soft rock y baladas",
    "locutores": "Doug Stanhope (Doug Van Dyke)",
    "tipo": "musical",
@@ -887,6 +899,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Flash FM",
+   "logo": "media/radio-logos/flash-fm.svg",
+   "logo_alt": "Insignia recreada de Flash FM, emisora de radio de Leonida en GTA VI",
    "genero": "Pop y dance",
    "locutores": "Robyn, Alex Consani",
    "tipo": "musical",
@@ -1028,6 +1042,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Gloriana Blues Radio",
+   "logo": "media/radio-logos/gloriana-blues-radio.svg",
+   "logo_alt": "Insignia recreada de Gloriana Blues Radio, emisora de radio de Leonida en GTA VI",
    "genero": "Blues clásico",
    "locutores": "Buddy Guy (DJ Buddy), Keith Richards (DJ Keith)",
    "tipo": "musical",
@@ -1085,6 +1101,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Honey FM",
+   "logo": "media/radio-logos/honey-fm.svg",
+   "logo_alt": "Insignia recreada de Honey FM, emisora de radio de Leonida en GTA VI",
    "genero": "R&B y soul (años 90)",
    "locutores": "Chilli, T-Boz, Craig Robinson (Liquid Wilson)",
    "tipo": "musical",
@@ -1222,6 +1240,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Kaleidoscope FM",
+   "logo": "media/radio-logos/kaleidoscope-fm.svg",
+   "logo_alt": "Insignia recreada de Kaleidoscope FM, emisora de radio de Leonida en GTA VI",
    "genero": "Pop internacional",
    "locutores": "Jeremy Irons (DJ Dicky)",
    "tipo": "musical",
@@ -1230,6 +1250,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Leonida Jazz Radio",
+   "logo": "media/radio-logos/leonida-jazz-radio.svg",
+   "logo_alt": "Insignia recreada de Leonida Jazz Radio, emisora de radio de Leonida en GTA VI",
    "genero": "Jazz fusion",
    "locutores": "Randy Brecker, Stanley Clarke, Yussef Dayes",
    "tipo": "musical",
@@ -1238,6 +1260,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Radio La Ola",
+   "logo": "media/radio-logos/radio-la-ola.svg",
+   "logo_alt": "Insignia recreada de Radio La Ola, emisora de radio de Leonida en GTA VI",
    "genero": "Salsa y clásicos latinos",
    "locutores": "Gloria Estefan, Emilio Estefan",
    "tipo": "musical",
@@ -1347,6 +1371,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Radio On-U",
+   "logo": "media/radio-logos/radio-on-u.svg",
+   "logo_alt": "Insignia recreada de Radio On-U, emisora de radio de Leonida en GTA VI",
    "genero": "Dub y reggae",
    "locutores": "Adrian Sherwood",
    "tipo": "musical",
@@ -1420,6 +1446,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Stockyard FM",
+   "logo": "media/radio-logos/stockyard-fm.svg",
+   "logo_alt": "Insignia recreada de Stockyard FM, emisora de radio de Leonida en GTA VI",
    "genero": "Indie y house",
    "locutores": "The Dare (Harrison), PinkPantheress (Victoria)",
    "tipo": "musical",
@@ -1553,6 +1581,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Symphony FM",
+   "logo": "media/radio-logos/symphony-fm.svg",
+   "logo_alt": "Insignia recreada de Symphony FM, emisora de radio de Leonida en GTA VI",
    "genero": "Música clásica",
    "locutores": "Yuja Wang",
    "tipo": "musical",
@@ -1626,6 +1656,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "The Chamber 106.6",
+   "logo": "media/radio-logos/the-chamber-106-6.svg",
+   "logo_alt": "Insignia recreada de The Chamber 106.6, emisora de radio de Leonida en GTA VI",
    "genero": "Heavy metal",
    "locutores": "Kerry King, Tom Araya, Brian Posehn",
    "tipo": "musical",
@@ -1671,6 +1703,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "The Vault Radio (Oculta)",
+   "logo": "media/radio-logos/the-vault-radio.svg",
+   "logo_alt": "Insignia recreada de The Vault Radio, emisora de radio de Leonida en GTA VI",
    "genero": "Dance y electrónica",
    "locutores": "DJ Pretzel (escanear 1 póster en The Vault)",
    "tipo": "oculta/desbloqueable",
@@ -1679,6 +1713,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Thrillbilly Mud Club (Local)",
+   "logo": "media/radio-logos/thrillbilly-mud-club.svg",
+   "logo_alt": "Insignia recreada de Thrillbilly Mud Club, emisora de radio de Leonida en GTA VI",
    "genero": "Rock y metal",
    "locutores": "Solo suena en los alrededores del Mud Club",
    "tipo": "local",
@@ -1687,6 +1723,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "V-Rock",
+   "logo": "media/radio-logos/v-rock.svg",
+   "logo_alt": "Insignia recreada de V-Rock, emisora de radio de Leonida en GTA VI",
    "genero": "Rock clásico y hard rock",
    "locutores": "Lindsey Buckingham (The Buck), Michael McDonald",
    "tipo": "musical",
@@ -1695,6 +1733,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "VCRR",
+   "logo": "media/radio-logos/vcrr.svg",
+   "logo_alt": "Insignia recreada de VCRR, emisora de radio de Leonida en GTA VI",
    "genero": "Rap actual y trap",
    "locutores": "JT, DJ Stevie J, Charlamagne tha God e Ivy Rivera",
    "tipo": "musical",
@@ -1703,6 +1743,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Vice City FM",
+   "logo": "media/radio-logos/vice-city-fm.svg",
+   "logo_alt": "Insignia recreada de Vice City FM, emisora de radio de Leonida en GTA VI",
    "genero": "Pop y new wave de los 80",
    "locutores": "\"Weird Al\" Yankovic (DJ Al), Brigitte Nielsen",
    "tipo": "musical",
@@ -1711,6 +1753,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "Worldwide FM",
+   "logo": "media/radio-logos/worldwide-fm.svg",
+   "logo_alt": "Insignia recreada de Worldwide FM, emisora de radio de Leonida en GTA VI",
    "genero": "Jazz, soul y club global",
    "locutores": "Gilles Peterson",
    "tipo": "musical",
@@ -1719,6 +1763,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "The Sniper of La Perle (Oculta)",
+   "logo": "media/radio-logos/the-sniper-of-la-perle.svg",
+   "logo_alt": "Insignia recreada de The Sniper of La Perle, emisora de radio de Leonida en GTA VI",
    "genero": "Kompa haitiano / caribeño",
    "locutores": "Kodak Black (escanear 4 pósteres en La Perle/Crosstown)",
    "tipo": "oculta/desbloqueable",
@@ -1727,6 +1773,8 @@ window.RADIO_TV = {
   },
   {
    "nombre": "The Wipe / WKTT",
+   "logo": "media/radio-logos/the-wipe-wktt.svg",
+   "logo_alt": "Insignia recreada de The Wipe / WKTT, emisora de radio de Leonida en GTA VI",
    "genero": "Tertulia y sátira (Talk)",
    "locutores": "Programas de debate sin música",
    "tipo": "tertulia",
