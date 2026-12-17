@@ -548,7 +548,26 @@ window.VERIFICADOR = [
   {id:"tia-actividades", nombre:"Actividades y negocios", total:null, jesus:"gimnasio DYNAMO, Killtelligence ✅"},
   {id:"tia-secretos", nombre:"Secretos y guiños", total:null, jesus:"carteles Spire Theatre ✅"},
   {id:"tia-botin", nombre:"Botín escondido", total:null, jesus:"cartera 185 $ en tejado ✅"}]},
- {id:"misiones-trucos", icono:"🎬", titulo:"Misiones y trucos", totalJuego:null, requisito:"—", nota:"Historia y trucos de mando PS5, por probar en mi partida.", items:[
-  {id:"mis-historia", nombre:"Misiones e historia", total:null},
-  {id:"mis-trucos", nombre:"Trucos de mando PS5 probados", total:null}]}
+ {id:"desafios", icono:"🏅", titulo:"Desafíos", totalJuego:80, requisito:"100 %: 70 de 80", nota:"8 familias de 10 desafíos; completar familias desbloquea vehículos. Por probar (corroborado en guía externa).", items:[
+  {id:"des-supervivencia", nombre:"Supervivencia", total:10},
+  {id:"des-combate", nombre:"Combate", total:10},
+  {id:"des-forma-fisica", nombre:"Forma física", total:10},
+  {id:"des-compras", nombre:"Compras", total:10},
+  {id:"des-exploracion", nombre:"Exploración", total:10},
+  {id:"des-vehiculos", nombre:"Vehículos", total:10},
+  {id:"des-deportes", nombre:"Deportes", total:10},
+  {id:"des-crimen", nombre:"Crimen", total:10}]},
+ {id:"ruta-100", icono:"💯", titulo:"Ruta al 100 %", totalJuego:null, requisito:"Lista en Progreso > Estadísticas tras la historia", nota:"Requisitos corroborados en guía externa, por probar en mi partida. Nada se pierde: todo se puede completar en modo libre tras los créditos.", items:[
+  {id:"cien-criminal", nombre:"Criminal: 39 operaciones de bandas, 22 bancos, 8 cámaras acorazadas, 34/35 Smash 'n' Grab, 50/91 tiendas, 7 Payday Loans", total:null},
+  {id:"cien-dinero", nombre:"Dinero: colocar 100.000 $ en drogas y 100.000 $ en joyas, blanquear 250.000 $, vender 200.000 $ en vehículos", total:null},
+  {id:"cien-actividades", nombre:"Actividades: 30/40 carreras, 42 oros de galería, 42 contrarrelojes con dron, 4 videojuegos, billar, minigolf, 90 canastas, 15 encargos de Bret", total:null},
+  {id:"cien-descubrimientos", nombre:"Descubrimientos: 200/277 modelos base, 50/66 armas estándar, 100/255 animales", total:null},
+  {id:"cien-trofeos", nombre:"Trofeos PS5", total:55, nota:"28 ocultos; el platino pide el 100 %."}]},
+ {id:"misiones-trucos", icono:"🎬", titulo:"Misiones y trucos", totalJuego:null, requisito:"Trucos tras los créditos", nota:"Historia sin spoilers y trucos de mando PS5, por probar en mi partida. Usar un truco desactiva trofeos y guardado hasta reiniciar.", items:[
+  {id:"mis-historia", nombre:"Misiones principales (prólogo + 5 capítulos)", total:91},
+  {id:"mis-trucos-jugador", nombre:"Trucos de jugador", total:10, nota:"Teléfono + L1/R1 + cruceta; cada truco con su condición de desbloqueo."},
+  {id:"mis-trucos-combate", nombre:"Trucos de combate", total:11},
+  {id:"mis-trucos-vehiculos", nombre:"Trucos de vehículos", total:21, nota:"Muchos se desbloquean con los desafíos por familia."},
+  {id:"mis-trucos-entorno", nombre:"Trucos de entorno (hora y clima)", total:3, nota:"Relojes coleccionables desbloquean adelantar/detener la hora."},
+  {id:"mis-trucos-filtros", nombre:"Filtros de pantalla", total:16, nota:"Se desbloquean con coleccionables: cartas Flamingos, WAiNK, meditaciones, pesca…"}]}
 ];
