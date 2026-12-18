@@ -472,6 +472,7 @@
         <button type="button" id="capa-detalle" aria-pressed="true" title="Mostrar u ocultar la cartografía recreada de Leonida">🗺️ Detalle</button>
         <button type="button" id="capa-objetivos" aria-pressed="true" title="Mostrar u ocultar los 7.008 objetivos">🎯 Objetivos</button>
         <button type="button" id="capa-lugares" aria-pressed="true" title="Mostrar u ocultar lugares con nombre">🏛️ Lugares</button>
+        <button type="button" id="capa-descubrimientos" aria-pressed="true" title="Mostrar u ocultar los descubrimientos en el mapa">📍 Descubrimientos</button>
         <button type="button" id="capa-oscuro" aria-pressed="false" title="Modo oscuro del mapa">🌙 Oscuro</button>
       </div>
       <div class="zoom">
@@ -2213,6 +2214,8 @@
     ["detalle-arena","arena","#e6d3a3","#8a7a52"]];
   /* callejero recreado: red de líneas por clase (eje + casing), no cintas */
   var DETALLE_VIAS=[
+    ["detalle-vias-urbanas","viasUrbanas","#ffffff","#d8d2c2",3.0,
+     ["interpolate",["linear"],["zoom"],3,0.55,4.2,1.15,5.5,1.9,7,2.7]],
     ["detalle-vias-menores","viasMenores","#f7f5ee","#c9c4b4",3.6,
      ["interpolate",["linear"],["zoom"],3.6,0.7,5,1.5,7,2.5]],
     ["detalle-carreteras","carreteras","#ffe9b8","#b39b5e",2.6,
@@ -2362,15 +2365,17 @@
       mapa3d.addLayer({id:"objetivos",type:"circle",source:"objetivos",
         paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,1.1,4,2,6,3.4],
         "circle-color":["get","color"],
-        "circle-opacity":["interpolate",["linear"],["zoom"],2,0.35,4,0.65,6,0.8],
+        "circle-opacity":["interpolate",["linear"],["zoom"],2,0.55,4,0.7,6,0.85],
         "circle-stroke-width":0.6,"circle-stroke-color":"rgba(0,0,0,.45)"}});
       /* 696 landmarks gta6map */
       mapa3d.addSource("landmarks",{type:"geojson",data:{type:"FeatureCollection",
         features:(window.LANDMARKS_GTA6MAP||[]).map(function(l,i){return{type:"Feature",
           geometry:{type:"Point",coordinates:mundoALngLat(l[1],l[2])},properties:{i:i,nombre:String(l[0]||"").split(",")[0]}};})}});
-      mapa3d.addLayer({id:"landmarks",type:"circle",source:"landmarks",minzoom:3.4,
-        paint:{"circle-radius":4,"circle-color":"#fff","circle-stroke-width":1.6,"circle-stroke-color":"#1F151A"}});
-      mapa3d.addLayer({id:"landmarks-etiqueta",type:"symbol",source:"landmarks",minzoom:4.7,
+      mapa3d.addLayer({id:"landmarks",type:"circle",source:"landmarks",minzoom:2.5,
+        paint:{"circle-radius":["interpolate",["linear"],["zoom"],2.5,2.4,3.6,3.4,5,4.4],
+        "circle-color":"#fff","circle-opacity":0.95,
+        "circle-stroke-width":1.3,"circle-stroke-color":"#1F151A"}});
+      mapa3d.addLayer({id:"landmarks-etiqueta",type:"symbol",source:"landmarks",minzoom:3.7,
         layout:{"text-field":["get","nombre"],"text-size":11.5,"text-offset":[0,0.9],
         "text-anchor":"top","text-max-width":12,"text-allow-overlap":false,
         "text-pitch-alignment":"map","text-rotation-alignment":"map"},
@@ -2387,9 +2392,9 @@
         cluster:true,clusterRadius:46,clusterMaxZoom:3.9});
       mapa3d.addLayer({id:"pines-cluster",type:"circle",source:"pines",
         filter:["has","point_count"],
-        paint:{"circle-radius":["step",["get","point_count"],17,5,21,10,26],
+        paint:{"circle-radius":["step",["get","point_count"],19,5,23,10,28],
         "circle-color":"#D83B4C","circle-opacity":0.94,
-        "circle-stroke-width":2.4,"circle-stroke-color":"#fff",
+        "circle-stroke-width":2.9,"circle-stroke-color":"#fff",
         "circle-pitch-alignment":"map"}});
       mapa3d.addLayer({id:"pines-cluster-cuenta",type:"symbol",source:"pines",
         filter:["has","point_count"],
@@ -2410,7 +2415,7 @@
       mapa3d.on("mouseenter","pines-cluster",function(){mapa3d.getCanvas().style.cursor="pointer";});
       mapa3d.on("mouseleave","pines-cluster",function(){mapa3d.getCanvas().style.cursor="";});
       mapa3d.addLayer({id:"pines",type:"circle",source:"pines",filter:["!",["has","point_count"]],
-        paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,7,5,13,7,17],
+        paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,8.5,5,14,7,18],
         "circle-color":["get","color"],"circle-opacity":0.95,
         "circle-stroke-width":2.2,"circle-stroke-color":"#fff",
         "circle-pitch-alignment":"map"}});
@@ -2458,13 +2463,15 @@
   }
   /* Capas rápidas + modo oscuro (filtro sobre los mismos tiles libres;
      no hay satélite de Leonida: es un mundo ficticio). */
-  var capasMapa={detalle:true,objetivos:true,lugares:true,oscuro:false};
+  var capasMapa={detalle:true,objetivos:true,lugares:true,descubrimientos:true,oscuro:false};
   function aplicarCapasMapa(){
     if(!mapa3d||!mapa3d.getLayer) return;
     var vis=function(id,on){if(mapa3d.getLayer(id))mapa3d.setLayoutProperty(id,"visibility",on?"visible":"none");};
     DETALLE_IDS.forEach(function(id){vis(id,capasMapa.detalle);});
     vis("objetivos",capasMapa.objetivos);
     vis("landmarks",capasMapa.lugares); vis("landmarks-etiqueta",capasMapa.lugares);
+    ["pines-cluster","pines-cluster-cuenta","pines","pines-icono","pines-etiqueta"]
+      .forEach(function(id){vis(id,capasMapa.descubrimientos);});
     if(mapa3d.setPaintProperty){try{
       DETALLE_CAPAS.forEach(function(capa){
         if(mapa3d.getLayer(capa[0]))
@@ -2483,7 +2490,7 @@
       mapa3d.setPaintProperty("base","raster-contrast",capasMapa.oscuro?0.12:0);}catch(e){}
     }
   }
-  [["capa-detalle","detalle"],["capa-objetivos","objetivos"],["capa-lugares","lugares"],["capa-oscuro","oscuro"]]
+  [["capa-detalle","detalle"],["capa-objetivos","objetivos"],["capa-lugares","lugares"],["capa-descubrimientos","descubrimientos"],["capa-oscuro","oscuro"]]
   .forEach(function(par){
     var b=$(par[0]); if(!b) return;
     b.addEventListener("click",function(){
