@@ -109,6 +109,19 @@
   @media (max-width:640px){.badge{font-size:11.5px}.kpi b{font-size:24px}.pc-num{font-size:28px}.panel-comunidad .cifra{font-size:34px}}
 </style>
 <style id="ux-final">:focus-visible{outline:3px solid #F7ACB2;outline-offset:2px}::selection{background:#D83B4C;color:#fff}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}html{scroll-behavior:smooth}</style><link rel="stylesheet" href="unificado.css"><link rel="stylesheet" href="wiki.css">
+<style id="directo-portada">
+  /* Píldora de directo visible en portada (2026-12-19): el body de la
+     portada es flex en fila y empujaba la píldora fuera de ventana junto
+     al main ancho. En columna queda arriba, en flujo y sutil, sobre la
+     navegación pegajosa y el hero sin tapar ninguno; al hacer scroll se
+     va y la navegación se pega como siempre, igual en móvil. */
+  body{flex-direction:column;align-items:center}
+  body>#directo-barra{position:static;flex:none;align-self:center;
+    max-width:calc(100vw - 32px);
+    margin:calc(2px + env(safe-area-inset-top)) auto 10px}
+  @media (max-width:640px){
+    body>#directo-barra{margin-bottom:8px}}
+</style>
 </head>
 <body>
 <main>
