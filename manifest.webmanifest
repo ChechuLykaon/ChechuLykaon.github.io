@@ -3,9 +3,14 @@
   "short_name": "ChechuLykaon YT",
   "description": "Mapa interactivo de Leonida, guía completísima y radio/TV de GTA VI en español. Información pública, verificador para LA CUEVA DE CHECHULYKAON.",
   "lang": "es",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "background_color": "#1F151A",
   "theme_color": "#1F151A",
   "icons": [
@@ -27,5 +32,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }
