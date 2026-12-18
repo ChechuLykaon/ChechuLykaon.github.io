@@ -664,24 +664,62 @@
 
   aplicar();
 
-  /* Hash: abrir la categoría enlazada (#perdibles, #codigos…) */
+  /* Hash: abrir la categoría enlazada (#perdibles, #codigos…) y, desde el
+     mapa, la ficha exacta: #desc-<id> descubrimiento, #lugar-<nombre>
+     landmark con correspondencia, #objetivo-<sub> objetivo por subcategoría.
+     Sin ficha exacta, se abre su sección desplegada. */
+  var GUIA_POR_SUB={"cajas-fuertes":"secretos-botin","landmark":"curiosidades","murales":"coleccionables","ropa":"tiendas-servicios","armerias":"armas-punto","veh-destacados":"vehiculos-punto","robos-relampago":"secretos-botin","garajes":"vehiculos-punto","caza":"animales-punto","kenton":"secretos-botin","pesca":"pesca","armas-unicas":"armas-punto","veh-moses":"vehiculos-punto","veh-compendio":"vehiculos-punto","tiendas-servicios":"tiendas-servicios","golf":"golf","drones":"drones","easter-eggs":"curiosidades","veh-pay-n-spray":"vehiculos-punto","operaciones-ilegales":"secretos-botin","meditacion":"meditacion","peristas":"dinero","veh-talleres-mod":"vehiculos-punto","carreras":"carreras","peluquerias":"tiendas-servicios","electronica":"tiendas-servicios","hospitales":"tiendas-servicios","campos-tiro":"campos-de-tiro","secretos":"secretos-botin","cajeros":"dinero","animales":"animales-punto","gimnasios":"gimnasios","cafeterias":"tiendas-servicios"};
+  var GUIA_POR_GRUPO={robos:"secretos-botin",coleccionables:"coleccionables",vehiculos:"vehiculos-punto",propiedades:"tiendas-servicios",otros:"curiosidades"};
+  function abrirEntradaExacta(ent){
+    if(!ent) return false;
+    var seccion = ent.closest(".categoria");
+    if(seccion){ cerrarOtrasCategorias(seccion.querySelector(".cat-btn")); fijar(seccion.querySelector(".cat-btn"), true); }
+    abrirFicha(ent.querySelector(".ent-btn"), false);
+    ent.scrollIntoView({block:"start"});
+    return true;
+  }
+  function abrirSeccion(idSeccion){
+    var cat = document.getElementById(idSeccion||"curiosidades") || document.getElementById("curiosidades");
+    if(!cat) return;
+    cerrarOtrasCategorias(cat.querySelector(".cat-btn"));
+    fijar(cat.querySelector(".cat-btn"), true);
+    cat.scrollIntoView({block:"start"});
+  }
   function abrirHash(){
     var id = decodeURIComponent((location.hash||"").slice(1));
     if(!id) return;
+    if(id.indexOf("desc-")===0){
+      var ent = document.querySelector('.entrada[data-clave="'+id+'"]');
+      if(abrirEntradaExacta(ent)) return;
+      var d = descPorId[id.slice(5)];
+      abrirSeccion(d ? (GUIA_POR_SUB[d.sub]||GUIA_POR_GRUPO[d.grupo]) : "curiosidades");
+      return;
+    }
+    if(id.indexOf("lugar-")===0){
+      /* Solo correspondencia segura: nombre completo en la ficha. */
+      var nombre = norm(id.slice(6)).trim();
+      var mejor = null;
+      if(nombre.length>=5) document.querySelectorAll(".entrada").forEach(function(e){
+        if(!mejor && (e.dataset.busca||"").indexOf(nombre)!==-1) mejor = e;
+      });
+      if(mejor && abrirEntradaExacta(mejor)) return;
+      abrirSeccion("curiosidades");
+      return;
+    }
+    if(id.indexOf("objetivo-")===0){
+      var sub = id.slice(9);
+      abrirSeccion(GUIA_POR_SUB[sub]||"curiosidades");
+      return;
+    }
     var cat = document.getElementById(id);
     if(cat && cat.classList.contains("entrada")){
-      var seccion = cat.closest(".categoria");
-      if(seccion){ cerrarOtrasCategorias(seccion.querySelector(".cat-btn")); fijar(seccion.querySelector(".cat-btn"), true); }
-      abrirFicha(cat.querySelector(".ent-btn"), false);
-      cat.scrollIntoView({block:"start"});
+      abrirEntradaExacta(cat);
     } else if(cat && cat.classList.contains("bloque")){
       var primeraCat = cat.querySelector(".cat-btn");
       if(primeraCat){ cerrarOtrasCategorias(primeraCat); fijar(primeraCat,true); }
       cat.scrollIntoView({block:"start"});
     } else if(cat && cat.classList.contains("categoria")){
-      cerrarOtrasCategorias(cat.querySelector(".cat-btn"));
-      fijar(cat.querySelector(".cat-btn"), true);
-      cat.scrollIntoView({block:"start"});
+      abrirSeccion(id);
     }
   }
   window.addEventListener("hashchange", abrirHash);

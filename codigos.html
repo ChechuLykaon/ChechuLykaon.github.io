@@ -185,10 +185,10 @@
   .leyenda{position:absolute;left:12px;bottom:12px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--muted);line-height:1.6;max-width:260px}
   .menu-movil{display:none}
   /* Ficha / popup */
-  .ficha{position:absolute;right:12px;bottom:12px;z-index:7;width:min(380px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;background:var(--panel);border:1px solid var(--pink);border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+  .ficha{position:absolute;right:12px;bottom:64px;z-index:9;width:min(380px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;background:var(--panel);border:1px solid var(--pink);border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
   .ficha[hidden]{display:none}
-  .ficha .cerrar{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(31,21,26,.9);color:#fff;font-size:16px;cursor:pointer}
-  .badge{display:inline-block;background:rgba(46,255,170,.14);border:1px solid rgba(46,255,170,.65);color:#a7f3d0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:0 6px 6px 0}
+  .ficha .cerrar{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(31,21,26,.9);color:#fff;font-size:16px;cursor:pointer}
+  .ficha .badge{max-width:calc(100% - 56px)} .badge{display:inline-block;background:rgba(46,255,170,.14);border:1px solid rgba(46,255,170,.65);color:#a7f3d0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:0 6px 6px 0}
   .ficha h3{font-size:18px;margin:4px 52px 6px 0}
   .ficha p{color:#FDEFE3;font-size:14px;line-height:1.6;margin:6px 0}
   .ficha img.foto,.ficha video.clip{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:10px 0;background:#000}
@@ -335,7 +335,7 @@
     .mapa-viewport{margin:0 8px;min-height:62dvh;height:calc(100dvh - 140px)}
     .leyenda{display:none}
     .ayuda-mapa{display:block;bottom:52px}
-    .ficha{left:12px;right:12px;width:auto;max-height:64%}
+    .ficha{left:12px;right:12px;bottom:118px;width:auto;max-height:58%}
     .nivel-zoom{bottom:52px}
     .cerrar-panel{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-bottom:12px;background:rgba(248,149,168,.2);border:1px solid var(--pink);color:#fff;border-radius:12px;font-weight:800;cursor:pointer}
     .fondo-panel{display:block;position:fixed;inset:0;background:rgba(15,8,12,.62);z-index:39;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -1042,8 +1042,11 @@
      (ids verificados contra GUIA+ACTIVIDADES+FICHAS_PUNTO). */
   var GUIA_POR_SUB={"cajas-fuertes":"secretos-botin","landmark":"curiosidades","murales":"coleccionables","ropa":"tiendas-servicios","armerias":"armas-punto","veh-destacados":"vehiculos-punto","robos-relampago":"secretos-botin","garajes":"vehiculos-punto","caza":"animales-punto","kenton":"secretos-botin","pesca":"pesca","armas-unicas":"armas-punto","veh-moses":"vehiculos-punto","veh-compendio":"vehiculos-punto","tiendas-servicios":"tiendas-servicios","golf":"golf","drones":"drones","easter-eggs":"curiosidades","veh-pay-n-spray":"vehiculos-punto","operaciones-ilegales":"secretos-botin","meditacion":"meditacion","peristas":"dinero","veh-talleres-mod":"vehiculos-punto","carreras":"carreras","peluquerias":"tiendas-servicios","electronica":"tiendas-servicios","hospitales":"tiendas-servicios","campos-tiro":"campos-de-tiro","secretos":"secretos-botin","cajeros":"dinero","animales":"animales-punto","gimnasios":"gimnasios","cafeterias":"tiendas-servicios"};
   var GUIA_POR_GRUPO={robos:"secretos-botin",coleccionables:"coleccionables",vehiculos:"vehiculos-punto",propiedades:"tiendas-servicios",otros:"curiosidades"};
-  function enlaceGuia(sub,grupo){return "guia.html#"+(GUIA_POR_SUB[sub]||GUIA_POR_GRUPO[grupo]||"curiosidades");}
-  function botonGuia(sub,grupo){return '<a class="volver-mapa" style="text-decoration:none" href="'+enlaceGuia(sub,grupo)+'">📖 Ver ficha en la guía</a>';}
+  function enlaceGuia(sub,grupo,hash){return "guia.html#"+(hash||GUIA_POR_SUB[sub]||GUIA_POR_GRUPO[grupo]||"curiosidades");}
+  /* hash exacto: desc-<id> (ficha del descubrimiento), lugar-<nombre>
+     (landmark con correspondencia) u objetivo-<sub>; guia.html lo resuelve
+     abriendo la ficha exacta o, si no existe, su sección desplegada. */
+  function botonGuia(sub,grupo,hash){return '<a class="volver-mapa" style="text-decoration:none" href="'+enlaceGuia(sub,grupo,hash)+'">📖 Ver ficha en la guía</a>';}
   function fichaHTML(d,conCerrar){
     var h=(conCerrar?'<button class="cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">✕</button>':"")+
       (d.estado==="por-probar"?'<span class="badge">🧪 Por probar en mi partida</span>':'<span class="badge vod">✅ Verificado en VOD</span>')+
@@ -1095,7 +1098,7 @@
     }
     if(!conCerrar&&d.x!=null&&d.y!=null)
       h+='<button type="button" class="volver-mapa" data-ver-mapa="'+esc(d.id)+'">🗺️ Ver en el mapa</button>';
-    h+=botonGuia(d.sub,d.grupo);
+    h+=botonGuia(d.sub,d.grupo,"desc-"+d.id);
     h+='<button type="button" class="volver-mapa" data-compartir="'+esc(d.id)+'">🔗 Compartir enlace</button>';
     h+='<button type="button" class="volver-mapa" data-volver-mapa>🗺️ Volver al mapa</button>';
     return h;
@@ -2190,7 +2193,7 @@
       "<h3>"+esc(l[0])+"</h3>"+
       "<p><strong>Coordenadas del mundo:</strong> "+l[1]+" , "+l[2]+"</p>"+
       "<p>Lugar identificado por la comunidad de gta6map. Si lo pruebas en tu partida, puede convertirse en descubrimiento con captura y clip propios de ChechuLykaonYT.</p>"+
-      '<div class="fila-ficha"><button type="button" data-centrar-landmark="'+px+","+py+'">🗺️ Centrar en el mapa</button></div>'+botonGuia("landmark","otros");
+      '<div class="fila-ficha"><button type="button" data-centrar-landmark="'+px+","+py+'">🗺️ Centrar en el mapa</button></div>'+botonGuia("landmark","otros",(function(){var n=String(l[0]||"").split(",")[0].trim();return (n&&n.charAt(0)!=="?")?"lugar-"+encodeURIComponent(n):null;})());
     f.hidden=false;
     $("ficha-cerrar").addEventListener("click",cerrarFicha);
   }
@@ -2352,7 +2355,7 @@
           "text-font":[cfg[0]<=2?"Open Sans Bold":"Open Sans Regular"],
           "text-size":cfg[3],"text-letter-spacing":cfg[4],
           "text-max-width":11,"text-allow-overlap":false,
-          "text-ignore-placement":false,
+          "text-ignore-placement":true,
           "text-pitch-alignment":"map","text-rotation-alignment":"map",
           "symbol-sort-key":cfg[0]},
         paint:{"text-color":cfg[0]===4?"#dff6fb":"#ffffff",
@@ -2372,7 +2375,7 @@
       minzoom:3.1,
       layout:{"icon-image":["get","icono"],
         "icon-size":["interpolate",["linear"],["zoom"],3.1,0.38,5,0.55,7,0.72],
-        "icon-allow-overlap":false,"icon-ignore-placement":false,
+        "icon-allow-overlap":false,"icon-ignore-placement":true,
         "icon-pitch-alignment":"map","icon-rotation-alignment":"map"}});
   }
   function crearMapa3d(){
@@ -2405,9 +2408,14 @@
         "circle-color":["get","color"],
         "circle-opacity":["interpolate",["linear"],["zoom"],2,0.55,4,0.7,6,0.85],
         "circle-stroke-width":0.6,"circle-stroke-color":"rgba(0,0,0,.45)"}});
-      mapa3d.on("click","objetivos",function(e){
+      /* Área de toque amplia e invisible: el punto visible es diminuto. */
+      mapa3d.addLayer({id:"objetivos-hit",type:"circle",source:"objetivos",
+        paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,10,4,12,6,14],
+        "circle-color":"#ffffff","circle-opacity":0,"circle-stroke-width":0}});
+      mapa3d.on("click","objetivos-hit",function(e){
         if(!e.features||!e.features[0])return;
-        var encima=mapa3d.queryRenderedFeatures(e.point,{layers:["pines","landmarks"].filter(function(id){return mapa3d.getLayer(id);})});
+        var r=14, caja=[[e.point.x-r,e.point.y-r],[e.point.x+r,e.point.y+r]];
+        var encima=mapa3d.queryRenderedFeatures(caja,{layers:["pines","landmarks"].filter(function(id){return mapa3d.getLayer(id);})});
         if(encima&&encima.length)return;
         var p=e.features[0].properties;
         fichaId=null;
@@ -2416,7 +2424,7 @@
           '<span class="badge">🧪 Objetivo por probar · punto esquemático por zona</span>'+
           "<h3>"+esc(nombres[p.sub]||p.sub||"Objetivo")+"</h3>"+
           "<p>Punto de objetivo esquemático: marca la zona donde buscarlo, no la posición exacta. Aún por probar en la partida de ChechuLykaon YT.</p>"+
-          botonGuia(p.sub,p.grupo);
+          botonGuia(p.sub,p.grupo,"objetivo-"+p.sub);
         f.hidden=false;
         $("ficha-cerrar").addEventListener("click",cerrarFicha);
       });
@@ -2430,7 +2438,7 @@
         "circle-stroke-width":1.3,"circle-stroke-color":"#1F151A"}});
       mapa3d.addLayer({id:"landmarks-etiqueta",type:"symbol",source:"landmarks",minzoom:3.7,
         layout:{"text-field":["get","nombre"],"text-size":11.5,"text-offset":[0,0.9],
-        "text-anchor":"top","text-max-width":12,"text-allow-overlap":false,
+        "text-anchor":"top","text-max-width":12,"text-allow-overlap":false,"text-ignore-placement":false,"symbol-sort-key":0,
         "text-pitch-alignment":"map","text-rotation-alignment":"map"},
         paint:{"text-color":"#FDEFE3","text-halo-color":"rgba(31,21,26,.92)","text-halo-width":1.5}});
       mapa3d.on("click","landmarks",function(e){
@@ -2443,9 +2451,9 @@
          en espacio de pantalla que floten independientes. */
       mapa3d.addSource("pines",{type:"geojson",data:datosPines3d()});
       mapa3d.addLayer({id:"pines",type:"circle",source:"pines",
-        paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,10,5,15,7,19],
+        paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,7.5,3.5,10,5,13.5,7,17],
         "circle-color":["get","color"],"circle-opacity":0.95,
-        "circle-stroke-width":3.4,"circle-stroke-color":["get","borde"],
+        "circle-stroke-width":2.6,"circle-stroke-color":"#ffffff",
         "circle-pitch-alignment":"map"}});
       mapa3d.addLayer({id:"pines-etiqueta",type:"symbol",source:"pines",minzoom:4.6,
         layout:{"text-field":["get","titulo"],"text-size":12,
@@ -2484,7 +2492,7 @@
     if(!mapa3d||!mapa3d.getLayer) return;
     var vis=function(id,on){if(mapa3d.getLayer(id))mapa3d.setLayoutProperty(id,"visibility",on?"visible":"none");};
     DETALLE_IDS.forEach(function(id){vis(id,capasMapa.detalle);});
-    vis("objetivos",capasMapa.objetivos);
+    vis("objetivos",capasMapa.objetivos); vis("objetivos-hit",capasMapa.objetivos);
     vis("landmarks",capasMapa.lugares); vis("landmarks-etiqueta",capasMapa.lugares);
     ["pines","pines-etiqueta"]
       .forEach(function(id){vis(id,capasMapa.descubrimientos);});
@@ -2512,7 +2520,8 @@
     b.addEventListener("click",function(){
       capasMapa[par[1]]=!capasMapa[par[1]];
       b.setAttribute("aria-pressed",String(capasMapa[par[1]]));
-      if(par[1]==="detalle"&&capasMapa.detalle&&mapa3d&&mapa3d.getLayer&&mapa3d.getLayer("objetivos")) anadirDetalleMapa();
+      if(par[1]==="detalle"&&capasMapa.detalle&&mapa3d&&mapa3d.getLayer&&mapa3d.getLayer("objetivos")){ anadirDetalleMapa();
+        if(mapa3d.moveLayer){["landmarks-etiqueta","pines","pines-etiqueta"].forEach(function(id){if(mapa3d.getLayer(id))mapa3d.moveLayer(id);});} }
       if(par[1]==="objetivos") mostrarObjetivos=capasMapa.objetivos;
       aplicarCapasMapa();
     });
