@@ -2190,8 +2190,10 @@
     ["detalle-claro","claro","#93bd7d","#3d6344"],
     ["detalle-bosque","bosque","#527f57","#27452f"],
     ["detalle-arena","arena","#e6d3a3","#8a7a52"],
+    ["detalle-caminos","caminos","#c9a86a","#7d653c",4.6],
     ["detalle-vias-casing","viasCasing","#5b6b73","#2c353b"],
-    ["detalle-vias","vias","#f7f5ee","#c9c4b4"],
+    ["detalle-vias-casing-menores","viasCasingMenores","#5b6b73","#2c353b",4.0],
+    ["detalle-vias-menores","viasMenores","#f7f5ee","#c9c4b4",4.0],
     ["detalle-carreteras","carreteras","#ffe9b8","#b39b5e"],
     ["detalle-autopistas","autopistas","#ffc65c","#c78f2e"]];
   var DETALLE_IDS=DETALLE_CAPAS.map(function(c){return c[0];})
@@ -2235,7 +2237,7 @@
     if(!window.MAPA_DETALLE||mapa3d.getSource("detalle-tierra"))return;
     DETALLE_CAPAS.forEach(function(capa){
       mapa3d.addSource(capa[0],{type:"geojson",data:detalleGeoJSON(capa[1])});
-      mapa3d.addLayer({id:capa[0],type:"fill",source:capa[0],
+      mapa3d.addLayer({id:capa[0],type:"fill",source:capa[0],minzoom:capa[4]||0,
         paint:{"fill-color":capasMapa.oscuro?capa[3]:capa[2],
           "fill-opacity":["interpolate",["linear"],["zoom"],5.5,1,7,0.8],
           "fill-antialias":true}});
