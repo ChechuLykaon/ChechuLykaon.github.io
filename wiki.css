@@ -86,3 +86,19 @@ aside.panel .buscador{min-height:50px;border-radius:999px!important;font-size:15
 .tarjeta,.panel-comunidad,.bloque,.seccion-bloque{border-radius:var(--wiki-radio)}
 footer{max-width:var(--wiki-ancho);margin-left:auto;margin-right:auto}
 @media(prefers-reduced-motion:reduce){.wiki-card{transition:none}html{scroll-behavior:auto}}
+/* Correcciones visuales 2026-12-19 (prueba real escritorio): texto de
+   botones sin recorte vertical. Pricedown y los emoji necesitan más
+   line-height y aire vertical; los números siguen tabulares. */
+button,input,select,textarea{line-height:1.35}
+button{overflow:visible}
+aside.panel .tabs a{min-height:52px;padding:12px 6px;line-height:1.3;overflow:visible}
+.ent-panel a.ver-mapa,.ent-panel a.abrir,.volver-mapa,.ficha-acciones a,.ficha-acciones button{
+  min-height:48px;padding:11px 16px;line-height:1.3;align-items:center;
+  justify-content:center;text-align:center;overflow:visible}
+.webs-nav a{line-height:1.3;overflow:visible}
+aside.panel .buscador{padding-left:14px;padding-right:14px;line-height:1.35}
+aside.panel .buscador::placeholder{font-size:15px}
+/* Alias pin->guía: nombre del descubrimiento visible en la ficha cuando
+   el título de la guía difiere (p. ej. Mercado de Capri). */
+.alias-mapa{display:block;margin-top:3px;font-size:12.5px;font-weight:800;
+  line-height:1.35;color:#F7ACB2}

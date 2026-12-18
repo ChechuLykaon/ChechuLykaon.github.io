@@ -7,16 +7,19 @@
 (function () {
   var css = document.createElement('style');
   css.textContent =
-    '#directo-barra{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;display:flex;gap:6px;justify-content:center;padding:4px;border-radius:999px;background:rgba(31,21,26,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 18px rgba(0,0,0,.28);font-family:Poppins,system-ui,sans-serif}' +
-    '#directo-barra a{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:5px 10px;border-radius:999px;text-decoration:none;font-weight:700;font-size:12px;line-height:1;color:rgba(255,255,255,.68);background:transparent;transition:all .3s;white-space:nowrap}' +
+    /* En flujo, arriba y sutil (corrección 2026-12-19): reserva su propio
+       hueco y se va con el scroll, así nunca tapa la navegación pegajosa
+       ni el contenido en ninguna de las 6 webs, tampoco en móvil. */
+    '#directo-barra{position:static;width:fit-content;max-width:calc(100vw - 20px);margin:calc(8px + env(safe-area-inset-top)) auto 2px;display:flex;gap:4px;justify-content:center;padding:3px;border-radius:999px;background:rgba(31,21,26,.72);border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 18px rgba(0,0,0,.28);font-family:Poppins,system-ui,sans-serif}' +
+    '#directo-barra a{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:4px 9px;border-radius:999px;text-decoration:none;font-weight:700;font-size:11.5px;line-height:1.3;color:rgba(255,255,255,.68);background:transparent;transition:all .3s;white-space:nowrap}' +
     '#directo-barra a .punto{width:7px;height:7px;border-radius:50%;background:#776a71;flex:none}' +
     '#directo-barra a.en-directo{color:#fff;background:rgba(216,59,76,.92);box-shadow:0 0 12px rgba(216,59,76,.45)}' +
     '#directo-barra a.en-directo .punto{background:#fff;animation:directo-pulso 1.1s infinite}' +
     '@keyframes directo-pulso{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}' +
     '@media (prefers-reduced-motion:reduce){#directo-barra a.en-directo .punto{animation:none}}' +
-    /* En el mapa, «Instalar la app» va arriba del todo: se baja para que la
-       pastilla fija no lo tape (arreglo 2026-12-18). */
-    '#mapa .instalar-app-zona{margin-top:64px}';
+    /* Ya no hace falta bajar «Instalar la app» en el mapa: la pastilla
+       ocupa su hueco en flujo y no se superpone a nada. */
+    '#mapa .instalar-app-zona{margin-top:10px}';
   document.head.appendChild(css);
 
   var barra = document.createElement('div');

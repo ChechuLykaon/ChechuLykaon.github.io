@@ -401,6 +401,24 @@
      su captura/clip propio, código, recompensa y cómo se suman aquí. */
   var descPorId={};
   (window.DESCUBRIMIENTOS||[]).forEach(function(d){ descPorId[d.id]=d; });
+  /* Alias pin->guía (2026-12-19): si el descubrimiento del mapa se llama
+     distinto que esta ficha (p. ej. pin «Mercado de Capri» -> ficha
+     «Cap. 3-4 · Detalles que se escapan»), su nombre se muestra como
+     subtítulo visible para que el destino sea inequívoco. Sin duplicar
+     fichas ni tocar anclas. */
+  var mapaVisto={};
+  function aliasMapa(it){
+    if(!it.mapa) return "";
+    /* Solo la primera ficha de cada pin: es la que abre #desc-<id>;
+       las demás (carreras/galerías que comparten pin) no se ensucian. */
+    if(mapaVisto[it.mapa]) return "";
+    mapaVisto[it.mapa]=true;
+    var d=descPorId[it.mapa]; if(!d||!d.titulo) return "";
+    var limpio=function(s){return norm(String(s).replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9]+/,"")).trim();};
+    var a=limpio(it.t), b=limpio(d.titulo);
+    if(!b||a.indexOf(b)!==-1||b.indexOf(a)!==-1) return "";
+    return d.titulo.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9]+/,"").trim();
+  }
   function esEncontrada(it,clave){ return !!(marcas[clave]||marcasJesus[clave]||it.estado==="probado"); }
   function fraseRecompensa(txt){
     var frases=String(txt||"").split(/(?<=[.!])\s+/);
@@ -584,9 +602,11 @@
         var clave = claveDe(s,it);
         badge += badgeMarca(clave);
         var pid = "ent-"+s.id+"-"+idx;
-        return cabGrupo + '<article class="entrada'+((marcas[clave]||marcasJesus[clave])?" hecha":"")+'" id="'+pid.replace("ent-","entrada-")+'" data-clave="'+esc(clave)+'" data-estado="'+esc(it.estado)+'" data-encontrada="'+(esEncontrada(it,clave)?"1":"0")+'" data-ambar="'+(it.estado!=="probado"&&!/sin punto fijo|por ubicar/i.test(it.loc||"")?"1":"0")+'" data-busca="'+esc(norm(s.titulo+" "+(it.grupo||"")+" "+it.t+" "+it.d+" "+(it.loc||"")+" "+(it.busca||"")))+'">'
+        var alias = aliasMapa(it);
+        return cabGrupo + '<article class="entrada'+((marcas[clave]||marcasJesus[clave])?" hecha":"")+'" id="'+pid.replace("ent-","entrada-")+'" data-clave="'+esc(clave)+'" data-estado="'+esc(it.estado)+'" data-encontrada="'+(esEncontrada(it,clave)?"1":"0")+'" data-ambar="'+(it.estado!=="probado"&&!/sin punto fijo|por ubicar/i.test(it.loc||"")?"1":"0")+'" data-busca="'+esc(norm(s.titulo+" "+(it.grupo||"")+" "+it.t+" "+alias+" "+it.d+" "+(it.loc||"")+" "+(it.busca||"")))+'">'
           + '<button class="ent-btn" type="button" aria-expanded="false" aria-controls="'+pid+'">'
           + '<span class="nom">'+esc(it.t)
+          + (alias ? '<span class="alias-mapa">🗺️ En el mapa: '+esc(alias)+'</span>' : "")
           + (it.loc ? (function(){var sin=/sin punto fijo|por ubicar/i.test(it.loc);var cls=it.estado==="probado"?"loc-probado":(sin?"loc-sin":"loc-por-probar");var ico=it.estado==="probado"?"✅ ":(sin?"⚪ ":"🧪 ");return '<span class="loc-visible '+cls+'">'+ico+esc(it.loc)+(it.mapa?" · 🗺️ en el mapa":"")+"</span>";})() : "")
           + "</span>"+badge+'<span class="chev" aria-hidden="true">▸</span></button>'
           + '<div class="ent-panel" id="'+pid+'" role="region" data-lazy="'+esc(s.id)+'|'+idx+'" hidden></div></article>';
