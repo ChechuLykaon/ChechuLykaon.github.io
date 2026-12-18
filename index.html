@@ -61,6 +61,15 @@
   footer a:hover{color:#F895A8;text-shadow:0 0 12px rgba(248,149,168,.8)}
   :focus-visible{outline:3px solid var(--acento-suave);outline-offset:3px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* Botón instalar app (paleta oficial, objetivo táctil ≥44px) */
+  .instalar-app{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(135deg,#D83B4C,#B92A3B);color:#fff;font-family:var(--font-body,system-ui,sans-serif);font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 0 16px rgba(248,149,168,.4)}
+  .instalar-app:hover{border-color:#F7ACB2;box-shadow:0 0 20px rgba(206,132,158,.55)}
+  .instalar-app[hidden]{display:none}
+  .instalar-app-zona{text-align:center;margin:14px auto 4px}
+  .instalar-app-ayuda{max-width:480px;margin:10px auto 4px;padding:13px 16px;border-radius:16px;border:1px solid rgba(206,132,158,.42);background:rgba(31,21,26,.92);color:#FDEFE3;font-size:14.5px;line-height:1.55;text-align:left}
+  .instalar-app-ayuda[hidden]{display:none}
+  .instalar-app-ayuda button{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:8px 16px;border-radius:999px;border:1px solid rgba(206,132,158,.6);background:rgba(66,54,67,.72);color:#FDEFE3;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -73,6 +82,7 @@
   <p class="tag">🌴 Directos, guías, secretos y fails recorriendo Leonida desde Vallekas.</p>
   <p class="valor">🗺️ <strong>Mapa interactivo y guía completísima de GTA VI en español</strong>, con la información pública y gratis para todos; el verificador de progreso es para la comunidad de <strong>LA CUEVA DE CHECHULYKAON</strong>.</p>
 
+  <div class="instalar-app-zona"><button type="button" id="instalar-app" class="instalar-app" hidden>📱 Instalar la app</button><div id="instalar-app-ayuda" class="instalar-app-ayuda" role="dialog" aria-label="Cómo instalar la app" hidden><strong>📱 Instala la app de ChechuLykaon YT</strong><br><span data-ayuda-texto></span><br><button type="button" data-ayuda-cerrar>Entendido</button></div></div>
   <h2>Explora Leonida</h2>
   <a class="link web" href="codigos.html">🗺️ Mapa interactivo GTA VI<span class="cifras">141 descubrimientos · 72 pines</span><small>Códigos, secretos y coleccionables con su zona en el mapa. Información pública, sin registro.</small></a>
   <a class="link web" href="guia.html">📖 Guía completísima GTA VI<span class="cifras">325 entradas</span><small>Capítulos, actividades, coleccionables, dinero y camino al 100%, ordenado por apartados.</small></a>
@@ -92,5 +102,6 @@
   </footer>
 </main>
 <script data-goatcounter="https://chechulykaon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="instalar-app.js" defer></script>
 </body>
 </html>
