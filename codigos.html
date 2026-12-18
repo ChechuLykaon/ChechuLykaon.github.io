@@ -138,11 +138,6 @@
   .mapa-viewport.modo-3d .objetivos-cuenta-mapa{display:none!important}
   .mapa-viewport.modo-3d .mapa-stage{visibility:hidden}
   .mapa-viewport.modo-3d{cursor:auto}
-  .pin-3d{width:30px;height:30px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.95);border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.55);cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .pin-3d span{rotate:45deg;font-size:14px;line-height:1}
-  .pin-3d.encontrado{background:rgba(46,255,170,.95)}
-  .pin-3d.por-probar{background:rgba(245,158,11,.95);border-style:dashed}
-  .pin-3d.jesus{background:rgba(34,211,238,.95)}
   .zoom button[aria-pressed="true"]{background:var(--pink);color:#1F151A}
   .mapa-stage{position:absolute;left:50%;top:0;width:min(760px,100%);transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-select:none}
   .mapa-stage img.mapa{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
@@ -630,7 +625,7 @@
     var s = sesionGuardada();
     if(s){ desbloqueado=true; $("sesion-usuario").textContent="Hola, "+s.nombre+". "; }
   }
-  function refrescarTodo(){ aplicarPuerta(); renderVerificador(); renderMapa(); }
+  function refrescarTodo(){ aplicarPuerta(); renderVerificador(); renderMapa(); if(typeof refrescarPines3d==="function") refrescarPines3d(); }
   /* Marcas compartidas con la guía: misma base (localStorage). Si marcas
      «encontrado» en guia.html, el mapa se actualiza solo, y al revés. */
   window.addEventListener("storage",function(ev){
@@ -1987,7 +1982,7 @@
   });
   $("region-select").addEventListener("change",function(){
     if(!this.value) return;
-    if(typeof modo3d!=="undefined"&&modo3d&&mapa3d){var vr=this.value.split(",").map(parseFloat);mapa3d.flyTo({center:posterALngLat(vr[0],vr[1]),zoom:vr[2]<=1?2.2:4.4,pitch:55,duration:900});this.value="";return;}
+    if(typeof modo3d!=="undefined"&&modo3d&&mapa3d){var vr=this.value.split(",").map(parseFloat);mapa3d.flyTo({center:posterALngLat(vr[0],vr[1]),zoom:vr[2]<=1?2.2:4.4,pitch:(typeof vistaInclinada!=="undefined"&&vistaInclinada)?55:0,duration:900});this.value="";return;}
     var v=this.value.split(",").map(parseFloat);
     if(v[2]<=1) vistaGeneral(); else centrarEn(v[0],v[1],v[2]);
     this.value="";
@@ -2175,7 +2170,7 @@
      por la misma transformación afín póster<->mundo, así que su posición es
      aproximada igual que en modo tiles. Verificador/Descubrimientos no se
      tocan: tocar un pin abre la misma ficha con captura y clip. */
-  var modo3d=false, mapa3d=null, marcadores3d=[], cargando3d=false;
+  var modo3d=false, vistaInclinada=false, mapa3d=null, cargando3d=false;
   function mundoALngLat(wx,wy){
     var frac=(16384-wy)/32768;
     return [wx/16384*180, Math.atan(Math.sinh(Math.PI*(1-2*frac)))*180/Math.PI];
@@ -2188,7 +2183,7 @@
     var link=document.createElement("link");link.rel="stylesheet";link.href="lib/maplibre-gl.css";document.head.appendChild(link);
     var sc=document.createElement("script");sc.src="lib/maplibre-gl.js";
     sc.onload=function(){cargando3d=false;cb();};
-    sc.onerror=function(){cargando3d=false;avisoMapa("⚠️ No se pudo cargar el motor 3D; sigues en 2D");};
+    sc.onerror=function(){cargando3d=false;modo3d=false;$("viewport").classList.remove("modo-3d");$("mapa-3d").hidden=true;avisoMapa("⚠️ No se pudo cargar el motor del mapa; respaldo en imagen");};
     document.head.appendChild(sc);
   }
   function crearMapa3d(){
@@ -2202,7 +2197,7 @@
         attribution:"Tiles y landmarks: gta6map (dominio público)"}},
         layers:[{id:"fondo",type:"background",paint:{"background-color":"#7fb3c8"}},
                 {id:"base",type:"raster",source:"tiles"}]},
-      center:posterALngLat(58,52),zoom:2.2,pitch:55,bearing:-16,
+      center:posterALngLat(58,52),zoom:2.2,pitch:vistaInclinada?55:0,bearing:vistaInclinada?-16:0,
       maxBounds:[posterALngLat(-8,108),posterALngLat(108,-8)],
       minZoom:1.8,maxZoom:8,maxPitch:60,dragRotate:true,touchPitch:true,
       attributionControl:{compact:true}
@@ -2228,39 +2223,82 @@
         var l=(window.LANDMARKS_GTA6MAP||[])[e.features[0].properties.i];
         if(l) abrirLandmark(l);
       });
+      /* Pines como capas GeoJSON del propio motor (circle+symbol con
+         pitch/rotation-alignment "map"): quedan pegados al plano y se
+         mueven con tiles en arrastre/zoom/rotación, sin marcadores HTML
+         en espacio de pantalla que floten independientes. */
+      mapa3d.addSource("pines",{type:"geojson",data:datosPines3d()});
+      mapa3d.addLayer({id:"pines",type:"circle",source:"pines",
+        paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,7,5,13,7,17],
+        "circle-color":["get","color"],"circle-opacity":0.95,
+        "circle-stroke-width":2.2,"circle-stroke-color":"#fff",
+        "circle-pitch-alignment":"map"}});
+      mapa3d.addLayer({id:"pines-icono",type:"symbol",source:"pines",
+        layout:{"icon-image":["get","icono"],
+        "icon-size":["interpolate",["linear"],["zoom"],2,0.34,5,0.62,7,0.85],
+        "icon-allow-overlap":true,"icon-ignore-placement":true,
+        "icon-pitch-alignment":"map","icon-rotation-alignment":"map"}});
+      mapa3d.addLayer({id:"pines-etiqueta",type:"symbol",source:"pines",minzoom:4.6,
+        layout:{"text-field":["get","titulo"],"text-size":12,
+        "text-offset":[0,1.5],"text-anchor":"top","text-max-width":14,
+        "text-pitch-alignment":"map","text-rotation-alignment":"map"},
+        paint:{"text-color":"#fff","text-halo-color":"rgba(31,21,26,.9)","text-halo-width":1.6}});
+      mapa3d.on("styleimagemissing",function(e){
+        var sub=e.id.replace(/^pin-/,"");
+        var svg=iconoSVG(sub).replace('class="ico-svg"','width="48" height="48" color="#ffffff"');
+        var img=new Image(48,48);
+        img.onload=function(){ if(mapa3d&&!mapa3d.hasImage(e.id)) mapa3d.addImage(e.id,img); };
+        img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+      });
+      mapa3d.on("click","pines",function(e){
+        if(e.features&&e.features[0]) abrirFicha(e.features[0].properties.id);
+      });
+      mapa3d.on("mouseenter","pines",function(){mapa3d.getCanvas().style.cursor="pointer";});
+      mapa3d.on("mouseleave","pines",function(){mapa3d.getCanvas().style.cursor="";});
       refrescarPines3d();
     });
   }
+  function datosPines3d(){
+    return {type:"FeatureCollection",features:visibles()
+      .filter(function(d){return d.x!=null&&d.y!=null;})
+      .map(function(d){return{type:"Feature",
+        geometry:{type:"Point",coordinates:posterALngLat(d.x,d.y)},
+        properties:{id:d.id,titulo:d.titulo,icono:"pin-"+d.sub,
+          color:(jesusDesc(d)&&!marcas["desc-"+d.id])?"#22d3ee"
+            :(encontrado(d)?"#2effaa"
+            :((d.estado==="por-probar"||d.zonaPorProbar)?"#f59e0b":"#ff2e88"))}};})};
+  }
   function refrescarPines3d(){
     if(!mapa3d) return;
-    marcadores3d.forEach(function(m){m.remove();}); marcadores3d=[];
-    visibles().filter(function(d){return d.x!=null&&d.y!=null;}).forEach(function(d){
-      var el=document.createElement("button");el.type="button";
-      el.className="pin-3d"+(jesusDesc(d)&&!marcas["desc-"+d.id]?" jesus":(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaPorProbar?" por-probar":"")));
-      el.title=d.titulo;el.setAttribute("aria-label",d.titulo);
-      el.innerHTML="<span>"+iconoSVG(d.sub)+"</span>";
-      el.addEventListener("click",function(ev){ev.stopPropagation();abrirFicha(d.id);});
-      marcadores3d.push(new maplibregl.Marker({element:el,anchor:"bottom"})
-        .setLngLat(posterALngLat(d.x,d.y)).addTo(mapa3d));
-    });
-    var c=$("mapa-3d"); if(c) c.setAttribute("data-pines",String(marcadores3d.length));
+    var datos3d=datosPines3d();
+    var fuente=mapa3d.getSource&&mapa3d.getSource("pines");
+    if(fuente&&fuente.setData) fuente.setData(datos3d);
+    var c=$("mapa-3d"); if(c) c.setAttribute("data-pines",String(datos3d.features.length));
+  }
+  /* Base principal: tiles libres gta6map (dominio público) en MapLibre,
+     2D plano o 3D inclinado con el mismo motor y puntos anclados como
+     capas GeoJSON. El póster JPG queda solo de respaldo si WebGL falla. */
+  function activarMotorMapa(){
+    modo3d=true;
+    $("viewport").classList.add("modo-3d");
+    cancelarAnimacion();cancelarInercia();punteros.clear();gesto=null;
+    cargarMapLibre(function(){ if(modo3d) crearMapa3d(); });
   }
   $("toggle-3d").addEventListener("click",function(){
-    modo3d=!modo3d;
-    $("viewport").classList.toggle("modo-3d",modo3d);
-    if(modo3d){cancelarAnimacion();cancelarInercia();punteros.clear();gesto=null;}
-    var b=$("toggle-3d");
-    b.setAttribute("aria-pressed",String(modo3d)); b.textContent=modo3d?"2D":"3D";
-    b.title=modo3d?"Volver al mapa 2D oficial":"Mapa 3D real navegable (MapLibre GL)";
-    if(modo3d){
-      avisoMapa("🧭 Cargando mapa 3D… arrastra para moverte, dos dedos para inclinar y girar");
-      cargarMapLibre(function(){ if(modo3d){crearMapa3d();
-        avisoMapa("🧭 Mapa 3D: inclina y gira como en las apps; toca un pin para su ficha");} });
-    }else{
-      $("mapa-3d").hidden=true;
-      avisoMapa("🗺️ Mapa 2D oficial");
+    if(!mapa3d){vistaInclinada=true;activarMotorMapa();}
+    else{
+      vistaInclinada=!vistaInclinada;
+      mapa3d.easeTo({pitch:vistaInclinada?55:0,bearing:vistaInclinada?-16:0,duration:900});
     }
+    var b=$("toggle-3d");
+    b.setAttribute("aria-pressed",String(vistaInclinada));
+    b.textContent=vistaInclinada?"2D":"3D";
+    b.title=vistaInclinada?"Vista 2D plana":"Vista 3D inclinada como en las apps de mapas";
+    avisoMapa(vistaInclinada
+      ? "🧭 Mapa 3D: inclina y gira como en las apps; toca un pin para su ficha"
+      : "🗺️ Mapa 2D: arrastra y acerca; toca un pin para su ficha");
   });
+  activarMotorMapa();
   $("toggle-tiles").addEventListener("click",function(){if(typeof modo3d!=="undefined"&&modo3d) return;
     modoTiles=!modoTiles;
     this.classList.toggle("activo",modoTiles);
