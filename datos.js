@@ -3087,7 +3087,7 @@ window.VERIFICADOR = [
   {id:"fauna-caza", nombre:"Caza", total:61, nota:"Bosques del norte, pantanos, campo y cayos. Incluye los 16 raros y 8 únicos de Bret; el caimán de golf único va aparte en el mapa."},
   {id:"fauna-aves", nombre:"Aves", total:60, nota:"Por todo Leonida: suelo, árboles y vuelo; muchas en condados de Mariana y Kelly."},
   {id:"fauna-pesca", nombre:"Peces", total:35, nota:"Mar, ríos y lagos; se registran pescándolos. Detalle por especie en la guía, apartado Pesca."},
-  {id:"fauna-perros-gatos", nombre:"Perros y gatos", total:34, nota:"Pueblos y ciudades, cerca de las casas; se registran interactuando con ellos.", jesus:"20/34 en mi partida ✅"},
+  {id:"fauna-perros-gatos", nombre:"Perros y gatos", total:34, nota:"Pueblos y ciudades, cerca de las casas; se registran interactuando con ellos. Desglose por razas en la guía: 18 de perro y 12 de gato nombradas, 4 por confirmar SIN DESCUBRIR, cada raza con su ficha.", jesus:"20/34 en mi partida ✅"},
   {id:"fauna-mamiferos", nombre:"Mamíferos", total:18, nota:"Granjas, zoos y mar abierto: del caballo al manatí y la ballena."},
   {id:"fauna-acuaticos", nombre:"Acuáticos", total:18, nota:"Sobre todo en el mar: tiburones, rayas, cangrejos y medusas; toca bucear o nadar."},
   {id:"fauna-reptiles", nombre:"Reptiles y anfibios", total:6, nota:"Cerca del agua: ranas, sapo y tortugas en lagos, ríos, pantanos y playas."},

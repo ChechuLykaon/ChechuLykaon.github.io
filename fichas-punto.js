@@ -65,10 +65,36 @@ var FAUNA=[
  ["✨ Llamativos y otros","Llamativos y otros",23,"Variantes especiales; varias por ubicar",["Cocodrilo mutado de Grassrivers","Gaviota mutada de Grassrivers","Pelícano mutado de Grassrivers","Pato mutado de Grassrivers","Pitón birmana","Karkinos","Dodo","Oso polar"]]
 ];
 var ani=[];
+/* Perros y gatos desglosados por raza (Chechu, 2026-12-18): 18 razas de
+   perro y 12 de gato nombradas en guía/compendio; 4 SIN DESCUBRIR. */
+var RAZAS_PERRO=["Border Collie","Foxhound","Pit bull","Pastor australiano","Pastor alemán","Malinois","Bóxer","Catahoula","Chihuahua","Dóberman","Bulldog francés","Labrador","Caniche estándar","Rottweiler","Yorkshire","Maltés","Bullworth","Gloriana"];
+var RAZAS_GATO=["Gato americano de pelo corto","Gato balinés","Gato bengalí","Gato bombay","Gato calicó","Gato persa","Gato ragdoll","Gato azul ruso","Gato atigrado","Gato negro","Gato naranja","Gato carey"];
+var GATOS_VISTOS={"Gato calicó":1,"Gato atigrado":1,"Gato negro":1,"Gato naranja":1,"Gato carey":1};
+function fichasRazas(){
+ var items=[],n=0,zona="Pueblos y ciudades, cerca de las casas";
+ var bc=DESC.filter(function(d){return d.id==="perro-border-collie-paseo"})[0];
+ RAZAS_PERRO.forEach(function(r){n++;
+  if(r==="Border Collie"&&bc){items.push(ficha("🐶 Perros y gatos · Razas de perro","Raza de perro: "+r,34,n,{icono:"🐶",estado:"probado",
+   como:"Cómo: "+bc.como+" En mi partida: perros y gatos 20/34 ✅; esta raza está identificada en directo.",
+   recompensa:bc.recompensa,zona:bc.zona||bc.donde,imagen:bc.imagen,mapa:bc.id}));return;}
+  items.push(ficha("🐶 Perros y gatos · Razas de perro","Raza de perro: "+r,34,n,{icono:"🐶",imagen:IMG.ani,zona:zona,
+   como:"Cómo: localizar un "+r+" e interactuar con él para registrar la raza. Zona: "+zona+". En mi partida van 20/34 perros y gatos, pero esta raza aún no está identificada individualmente en directo.",
+   recompensa:"registro de la raza en el compendio; 100 de 255 especies para el 100 %."}));});
+ RAZAS_GATO.forEach(function(r){n++;var visto=!!GATOS_VISTOS[r];
+  items.push(ficha("🐱 Perros y gatos · Razas de gato","Raza de gato: "+r,34,n,{icono:"🐱",imagen:IMG.ani,zona:zona,
+   estado:visto?"probado":"por-probar",
+   como:"Cómo: localizar un "+r.toLowerCase()+" e interactuar con él para registrar la raza. Zona: "+zona+"."+(visto?" En mi partida: encontrado en el compendio ✅ (perros y gatos 20/34).":" En mi partida van 20/34 perros y gatos, pero esta raza aún no está identificada individualmente en directo."),
+   recompensa:"registro de la raza en el compendio; 100 de 255 especies para el 100 %."}));});
+ while(n<34){n++;
+  items.push(ficha("🐾 Perros y gatos · Raza por confirmar","SIN DESCUBRIR — raza de perro o gato por confirmar",34,n,{icono:"🐾",imagen:IMG.ani,zona:zona,
+   como:"Cómo: raza aún no leída en el compendio ni vista en directo; no se inventa el nombre. Se registrará interactuando con el animal. Zona: "+zona+".",
+   recompensa:"registro de la raza en el compendio; 100 de 255 especies para el 100 %."}));}
+ return items;
+}
 FAUNA.forEach(function(f){
- var desc=f[1]==="Perros y gatos"?descSub("animales"):[];
- ani=ani.concat(serie(f[0]+" · "+f[2],f[1],f[2],{nombres:f[4],desc:desc,imagen:IMG.ani,zona:f[3],
-  como:"Cómo: estudiarlo con prismáticos o mira sin matarlo (peces: pescándolo; perros/gatos: interactuando). Zona de la clase: "+f[3]+".",
+ if(f[1]==="Perros y gatos"){ani=ani.concat(fichasRazas());return;}
+ ani=ani.concat(serie(f[0]+" · "+f[2],f[1],f[2],{nombres:f[4],imagen:IMG.ani,zona:f[3],
+  como:"Cómo: estudiarlo con prismáticos o mira sin matarlo (peces: pescándolo). Zona de la clase: "+f[3]+".",
   recompensa:"registro en el compendio; 100 de 255 para el 100 %."}));
 });
 
@@ -120,7 +146,7 @@ pro=pro.concat(serie("🎬 Misiones principales · 91","Misiones",91,{como:"Cóm
 
 window.FICHAS_PUNTO=[
  seccion("coleccionables-punto","🃏","Coleccionables punto por punto","Cada punto de coleccionable con su ficha: categoría y subcategoría del compendio, zona, cómo, recompensa, estado y captura. Lo no leído va numerado SIN DESCUBRIR 🧪, sin inventar.",col),
- seccion("animales-punto","🦩","Animales y peces punto por punto","Las 255 especies una a una: caza, aves, peces, perros y gatos, reptiles y anfibios, mamíferos, acuáticos y llamativos. Nombre donde consta; resto SIN DESCUBRIR numerado 🧪.",ani),
+ seccion("animales-punto","🦩","Animales y peces punto por punto","Las 255 especies una a una: caza, aves, peces, perros y gatos desglosados por raza (18 de perro y 12 de gato nombradas, 4 por confirmar), reptiles y anfibios, mamíferos, acuáticos y llamativos. Nombre donde consta; resto SIN DESCUBRIR numerado 🧪.",ani),
  seccion("vehiculos-punto","🚗","Vehículos punto por punto","El compendio de vehículos (558) ficha a ficha por clase. Clases y nombres solo donde se leyeron; resto SIN DESCUBRIR numerado 🧪.",veh),
  seccion("armas-punto","🔫","Armas y variantes punto por punto","53 armas, 9 de cuerpo a cuerpo y 130 variantes legendarias, cada una con su ficha. En mi partida: variantes 16/130.",arm),
  seccion("equipo-punto","🎒","Equipo punto por punto","Apartado saltado en la grabación del compendio: total y nombres por confirmar, sin inventar.",equi),
