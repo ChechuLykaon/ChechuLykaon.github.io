@@ -305,6 +305,28 @@ loc=loc.concat(serie("🏙️ Ciudades y pueblos · 10","Ciudades y pueblos",10,
  marcar(golf,"King Gator Adventure Golf","Minigolf de 18 hoyos en el Pantano de Buckskin (Condado de Kelly), de Pink Flamingos a King Gator; campo de los desafíos de golf. ");
 })();
 
+/* Fichas leídas en el stream COMPENDIO 1:14:56-1:25:16 (bloque final):
+   Parque de caravanas Sunrise, Minisúpers, Rutina de fuerza, Equípate
+   e Intimando con Boobie. Confirmadas en pantalla ✅; vídeo completo
+   recorrido de 0:00 a 1:25:16. */
+(function(){
+ function nota(it,nombre,extra,probado){if(!it)return;
+  if(/SIN DESCUBRIR/.test(it.t))it.t=it.t.replace(/SIN DESCUBRIR — [^·]+/,nombre+" ");
+  if(probado)it.estado="probado";
+  it.d="📸 Ficha del compendio (stream 1:14:56-1:25:16): "+extra+
+   (probado?it.d.replace("🧪 por probar / SIN DESCUBRIR hasta verlo en directo.","✅ probado en mi partida."):it.d);
+  it.busca=(it.busca+" compendio "+nombre).toLowerCase();}
+ var sunrise=loc.filter(function(it){return /Parque de caravanas Sunrise/.test(it.t)})[0];
+ nota(sunrise,"Parque de caravanas Sunrise","PARQUE DE CARAVANAS SUNRISE confirmado en pantalla como base de los Kingfishers (Bandas, 1/3): objetos de valor únicos 0/3 y asaltos exitosos 0, aún por asaltar 🧪. Código de la caravana: 6769. ",false);
+ nota(pro[80+79+10+1],"KINGFISHERS","KINGFISHERS confirmados en pantalla (Bandas): su base es el Parque de caravanas Sunrise, objetos de valor únicos 0/3 y asaltos exitosos 0 🧪. ",false);
+ nota(pro[80+79+10+9],"MINISÚPERS","MINISÚPERS confirmados en pantalla (Atracos 1/11): dinero robado 9.413 $, ubicaciones al 100 % 7/72 ✅. ",true);
+ var desafio=pro.filter(function(it){return /Desafíos/.test(it.grupo)&&/SIN DESCUBRIR/.test(it.t)})[0];
+ nota(desafio,"Rutina de fuerza","RUTINA DE FUERZA confirmada en pantalla (Desafíos · Aptitud física 6/10) y marcada COMPLETADO: nivel de fuerza 4 con Jason y con Lucía durante 5 días ✅. ",true);
+ var misiones=pro.filter(function(it){return /Misiones principales/.test(it.grupo)&&/SIN DESCUBRIR/.test(it.t)});
+ nota(misiones[0],"Equípate","⚠️ SPOILER de historia. EQUÍPATE confirmada en pantalla (Resumen de la historia · Capítulo 1, 3/22): Jason va a una Ammu-Nation a comprar un arma larga ✅. ",true);
+ nota(misiones[1],"Intimando con Boobie","⚠️ SPOILER de historia. INTIMANDO CON BOOBIE confirmada en pantalla (Resumen de la historia · Capítulo 3, 5/5) ✅. ",true);
+})();
+
 /* Imagen propia correspondiente donde consta captura del elemento
    concreto (compendio/VOD de Chechu). El resto conserva la genérica y
    guia.html la sustituye por esquema etiquetado con su nombre. */
