@@ -7,7 +7,9 @@
 var DESC=window.DESCUBRIMIENTOS||[], VER=window.VERIFICADOR||[], TAX=window.TAXONOMIA||[];
 function taxSub(grupo,id){var g=TAX.filter(function(x){return x.id===grupo})[0];return g?g.subs.filter(function(s){return s.id===id})[0]:null}
 function verItems(id){var v=VER.filter(function(x){return x.id===id})[0];return v?v.items:[]}
-var IMG={col:"media/compendio-progreso.svg",ani:"media/compendio-animales.svg",veh:"media/compendio-vehiculos.svg",arm:"media/compendio-armas.svg",pro:"media/compendio-progreso.svg"};
+/* Foto individual de celda del compendio por categoria (media/fichas/*.svg,
+   recortadas sin UI de navegador ni descripcion derecha recortada). */
+var IMG={col:"media/fichas/progreso-panel.svg",ani:"media/fichas/animales-oso-negro.svg",veh:"media/fichas/vehiculos-declasse-walton.svg",arm:"media/fichas/armas-pistola-01.svg",pro:"media/fichas/progreso-panel.svg"};
 function ficha(grupo,nombre,total,n,opts){
  opts=opts||{};
  return {t:(opts.icono?opts.icono+" ":"")+nombre+" · "+n+"/"+total,

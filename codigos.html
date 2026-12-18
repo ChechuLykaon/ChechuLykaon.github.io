@@ -405,7 +405,8 @@
   .nivel-zoom,.coords{font-size:13px;color:#FDEFE3}
   @media (max-width:640px){.badge{font-size:11.5px}.kpi b{font-size:24px}.pc-num{font-size:28px}.panel-comunidad .cifra{font-size:34px}}
 </style>
-<style id="ux-final">:focus-visible{outline:3px solid #F7ACB2;outline-offset:2px}::selection{background:#D83B4C;color:#fff}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}html{scroll-behavior:smooth}</style></head>
+<style id="ux-final">:focus-visible{outline:3px solid #F7ACB2;outline-offset:2px}::selection{background:#D83B4C;color:#fff}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}html{scroll-behavior:smooth}</style><link rel="stylesheet" href="unificado.css">
+</head>
 <body>
 <div class="app">
   <div class="fondo-panel" id="fondo-panel" aria-hidden="true"></div>
@@ -2447,7 +2448,7 @@
       mapa3d.addLayer({id:"pines",type:"circle",source:"pines",filter:["!",["has","point_count"]],
         paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,8.5,5,14,7,18],
         "circle-color":["get","color"],"circle-opacity":0.95,
-        "circle-stroke-width":2.2,"circle-stroke-color":"#fff",
+        "circle-stroke-width":3.4,"circle-stroke-color":["get","borde"],
         "circle-pitch-alignment":"map"}});
       mapa3d.addLayer({id:"pines-icono",type:"symbol",source:"pines",filter:["!",["has","point_count"]],
         layout:{"icon-image":["get","icono"],
@@ -2480,7 +2481,7 @@
       .map(function(d){return{type:"Feature",
         geometry:{type:"Point",coordinates:posterALngLat(d.x,d.y)},
         properties:{id:d.id,titulo:d.titulo,icono:"pin-"+d.sub,prioridad:(d.estado==="por-probar"||d.zonaPorProbar)?2:1,
-          color:(jesusDesc(d)&&!marcas["desc-"+d.id])?"#22d3ee"
+          borde:coloresObjetivos[d.grupo]||"#fff",color:(jesusDesc(d)&&!marcas["desc-"+d.id])?"#22d3ee"
             :(encontrado(d)?"#2effaa"
             :((d.estado==="por-probar"||d.zonaPorProbar)?"#f59e0b":"#ff2e88"))}};})};
   }
