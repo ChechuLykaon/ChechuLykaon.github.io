@@ -2190,7 +2190,7 @@
 
   /* ===== Cartografía recreada de Leonida (mapa-detalle.js) =====
      Capas vectoriales propias trazadas desde el Mapa oficial de Leonida
-     como referencia: costa, terreno, urbano, callejero en cintas,
+     como referencia: costa, terreno, urbano, callejero como red de líneas con casing,
      etiquetas y escudos. Coordenadas en % del póster convertidas con
      posterALngLat, ancladas al plano en 2D y 3D. Los tiles libres solo
      quedan como micro-detalle tenue a zoom profundo (>5.2). */
@@ -2201,14 +2201,17 @@
     ["detalle-urbano","urbano","#aeb6bb","#565e66"],
     ["detalle-claro","claro","#93bd7d","#3d6344"],
     ["detalle-bosque","bosque","#527f57","#27452f"],
-    ["detalle-arena","arena","#e6d3a3","#8a7a52"],
-    ["detalle-caminos","caminos","#c9a86a","#7d653c",4.6],
-    ["detalle-vias-casing","viasCasing","#5b6b73","#2c353b"],
-    ["detalle-vias-casing-menores","viasCasingMenores","#5b6b73","#2c353b",4.0],
-    ["detalle-vias-menores","viasMenores","#f7f5ee","#c9c4b4",4.0],
-    ["detalle-carreteras","carreteras","#ffe9b8","#b39b5e"],
-    ["detalle-autopistas","autopistas","#ffc65c","#c78f2e"]];
+    ["detalle-arena","arena","#e6d3a3","#8a7a52"]];
+  /* callejero recreado: red de líneas por clase (eje + casing), no cintas */
+  var DETALLE_VIAS=[
+    ["detalle-vias-menores","viasMenores","#f7f5ee","#c9c4b4",3.6,
+     ["interpolate",["linear"],["zoom"],3.6,0.7,5,1.5,7,2.5]],
+    ["detalle-carreteras","carreteras","#ffe9b8","#b39b5e",2.6,
+     ["interpolate",["linear"],["zoom"],2.6,1.1,5,2.5,7,4.0]],
+    ["detalle-autopistas","autopistas","#ffc65c","#c78f2e",2.2,
+     ["interpolate",["linear"],["zoom"],2.2,1.6,5,3.6,7,5.8]]];
   var DETALLE_IDS=DETALLE_CAPAS.map(function(c){return c[0];})
+    .concat(DETALLE_VIAS.reduce(function(a,c){return a.concat([c[0]+"-casing",c[0]]);},[]))
     .concat(["detalle-pistas","detalle-etiquetas-1","detalle-etiquetas-2",
              "detalle-etiquetas-3","detalle-etiquetas-4","detalle-escudos"]);
   function detalleGeoJSON(clave){
@@ -2219,6 +2222,12 @@
           var r=ring.map(function(p){return posterALngLat(p[0],p[1]);});
           if(r.length&&String(r[0])!==String(r[r.length-1]))r.push(r[0]);
           return r;})}};})};
+  }
+  function detalleLineasGeoJSON(clave){
+    var lineas=(window.MAPA_DETALLE||{})[clave]||[];
+    return {type:"FeatureCollection",features:lineas.filter(function(l){return l.length>=2;})
+      .map(function(l){return {type:"Feature",properties:{},geometry:{type:"LineString",
+        coordinates:l.map(function(p){return posterALngLat(p[0],p[1]);})}};})};
   }
   function iconoEscudo(tipo,numero){
     var c=document.createElement("canvas");c.width=76;c.height=60;
@@ -2254,6 +2263,21 @@
           "fill-opacity":["interpolate",["linear"],["zoom"],5.5,1,7,0.8],
           "fill-antialias":true}});
     });
+    DETALLE_VIAS.forEach(function(capa){
+      mapa3d.addSource(capa[0],{type:"geojson",data:detalleLineasGeoJSON(capa[1])});
+    });
+    DETALLE_VIAS.forEach(function(capa){
+      mapa3d.addLayer({id:capa[0]+"-casing",type:"line",source:capa[0],minzoom:capa[4],
+        layout:{"line-cap":"round","line-join":"round"},
+        paint:{"line-color":capasMapa.oscuro?"#232b30":"#5b6b73",
+          "line-width":["+",capa[5],1.3],"line-opacity":0.9}});
+    });
+    DETALLE_VIAS.forEach(function(capa){
+      mapa3d.addLayer({id:capa[0],type:"line",source:capa[0],minzoom:capa[4],
+        layout:{"line-cap":"round","line-join":"round"},
+        paint:{"line-color":capasMapa.oscuro?capa[3]:capa[2],
+          "line-width":capa[5]}});
+    });
     mapa3d.addSource("detalle-pistas",{type:"geojson",data:{type:"FeatureCollection",
       features:(window.MAPA_DETALLE.pistas||[]).map(function(l){
         return {type:"Feature",properties:{},geometry:{type:"LineString",
@@ -2266,7 +2290,7 @@
       features:(window.MAPA_DETALLE.etiquetas||[]).map(function(e){
         return {type:"Feature",properties:{nombre:e[0],nivel:e[3]},
           geometry:{type:"Point",coordinates:posterALngLat(e[1],e[2])}};})}});
-    [[1,1.8,5.4,["interpolate",["linear"],["zoom"],2,12,4,18],0.14],
+    [[1,1.8,5.4,["interpolate",["linear"],["zoom"],2,13,4,19],0.16],
      [2,2.7,8,["interpolate",["linear"],["zoom"],2.7,11.5,5,15],0.02],
      [3,4.1,8,["interpolate",["linear"],["zoom"],4.1,10.5,6,13],0],
      [4,3.4,8,["interpolate",["linear"],["zoom"],3.4,10.5,6,13],0.04]
@@ -2282,7 +2306,7 @@
           "text-pitch-alignment":"map","text-rotation-alignment":"map",
           "symbol-sort-key":cfg[0]},
         paint:{"text-color":cfg[0]===4?"#dff6fb":"#ffffff",
-          "text-halo-color":"rgba(20,55,45,.85)","text-halo-width":1.4}});
+          "text-halo-color":"rgba(12,38,32,.94)","text-halo-width":2.1,"text-halo-blur":0.4}});
     });
     (window.MAPA_DETALLE.escudos||[]).forEach(function(e){
       var id="escudo-"+e[3]+"-"+e[0];
@@ -2297,7 +2321,7 @@
     mapa3d.addLayer({id:"detalle-escudos",type:"symbol",source:"detalle-escudos",
       minzoom:3.1,
       layout:{"icon-image":["get","icono"],
-        "icon-size":["interpolate",["linear"],["zoom"],3.1,0.34,5,0.5,7,0.66],
+        "icon-size":["interpolate",["linear"],["zoom"],3.1,0.38,5,0.55,7,0.72],
         "icon-allow-overlap":false,"icon-ignore-placement":false,
         "icon-pitch-alignment":"map","icon-rotation-alignment":"map"}});
   }
@@ -2436,6 +2460,11 @@
       DETALLE_CAPAS.forEach(function(capa){
         if(mapa3d.getLayer(capa[0]))
           mapa3d.setPaintProperty(capa[0],"fill-color",capasMapa.oscuro?capa[3]:capa[2]);});
+      DETALLE_VIAS.forEach(function(capa){
+        if(mapa3d.getLayer(capa[0]))
+          mapa3d.setPaintProperty(capa[0],"line-color",capasMapa.oscuro?capa[3]:capa[2]);
+        if(mapa3d.getLayer(capa[0]+"-casing"))
+          mapa3d.setPaintProperty(capa[0]+"-casing","line-color",capasMapa.oscuro?"#232b30":"#5b6b73");});
       if(mapa3d.getLayer("detalle-pistas"))
         mapa3d.setPaintProperty("detalle-pistas","line-color",capasMapa.oscuro?"#7d878e":"#cfd6da");
       mapa3d.setPaintProperty("base","raster-opacity",capasMapa.detalle
