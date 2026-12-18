@@ -1832,6 +1832,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-oso-negro",
+    "imagen": "media/compendio-animales.svg",
+    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1849,6 +1851,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-ciervo",
+    "imagen": "media/compendio-animales.svg",
+    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1866,6 +1870,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-coyote",
+    "imagen": "media/compendio-animales.svg",
+    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1883,6 +1889,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-cocodrilo",
+    "imagen": "media/compendio-animales.svg",
+    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1900,6 +1908,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-caiman-golf",
+    "imagen": "media/compendio-animales.svg",
+    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1917,6 +1927,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-pantera",
+    "imagen": "media/compendio-animales.svg",
+    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1934,6 +1946,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-caiman-pantano",
+    "imagen": "media/compendio-animales.svg",
+    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1951,6 +1965,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-zorro-blanco",
+    "imagen": "media/compendio-animales.svg",
+    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1968,6 +1984,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-jabali",
+    "imagen": "media/compendio-animales.svg",
+    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1985,6 +2003,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "ring-lucha-bam",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Actividades",
@@ -2002,6 +2022,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "tienda-conveniencia-cajero",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "tiendas-servicios",
     "subcategoria": "Tiendas y cajeros",
@@ -2019,6 +2041,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "ropa-segunda-mano",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "tiendas-servicios",
     "subcategoria": "Ropa",
@@ -2036,6 +2060,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "gasolinera-globe-oil",
+    "imagen": "media/compendio-vehiculos.svg",
+    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "tiendas-servicios",
     "subcategoria": "Gasolineras",
@@ -2053,6 +2079,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "puerta-teclado-7700",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "cajas-codigos",
     "subcategoria": "Códigos por probar",
@@ -2070,6 +2098,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "starlet-motel",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Hoteles y gimnasios",
@@ -2088,6 +2118,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "cabaret-showbar",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Discotecas y bares",
@@ -2105,6 +2137,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "masons-local",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "tiendas-servicios",
     "subcategoria": "Negocios",
@@ -2122,6 +2156,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "mercado-flea",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "tiendas-servicios",
     "subcategoria": "Mercados",
@@ -2139,6 +2175,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "torre-mirador-metalica",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "secretos-guinos",
     "subcategoria": "Miradores",
@@ -2156,6 +2194,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "mina-sin-nombre",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "secretos-guinos",
     "subcategoria": "Lugares",
@@ -2173,6 +2213,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "euroform-automotive",
+    "imagen": "media/compendio-vehiculos.svg",
+    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Talleres",
@@ -2191,6 +2233,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "tienda-lujo-callus",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "tiendas-servicios",
     "subcategoria": "Ropa",
@@ -2208,6 +2252,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "empenos-white-sand",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "tiendas-servicios",
     "subcategoria": "Empeños y venta",
@@ -2225,6 +2271,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "grua-escalable-vice-city",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "secretos-guinos",
     "subcategoria": "Miradores",
@@ -2242,6 +2290,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "terrario-serpiente-casa",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "secretos-guinos",
     "subcategoria": "Pisos francos",
@@ -2259,6 +2309,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "libro-legible-casa",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "coleccionables",
     "subcategoria": "Lecturas",
@@ -2276,6 +2328,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "islote-manglares-moto-agua",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "secretos-guinos",
     "subcategoria": "Lugares",
@@ -2293,6 +2347,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "bar-musica-billar",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Bares y billar",
@@ -2310,6 +2366,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "edificio-abandonado-yonqui",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "secretos-guinos",
     "subcategoria": "Lugares abandonados",
@@ -2327,6 +2385,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "parque-fauna-jaulas",
+    "imagen": "media/compendio-animales.svg",
+    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Animales",
@@ -2344,6 +2404,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "deposito-scoop-granja",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "coleccionables",
     "subcategoria": "Contenedores Scoop",
@@ -2361,6 +2423,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "derby-demolicion-ganado",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Carreras",
@@ -2378,6 +2442,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "empenos-pawn-sin-nombre",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "tiendas-servicios",
     "subcategoria": "Empeños",
@@ -2395,6 +2461,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "pala-granero-cementera",
+    "imagen": "media/compendio-armas.svg",
+    "imagenCompendio": "armas",
     "categoria": "secretos",
     "seccion": "armas",
     "subcategoria": "Armas cuerpo a cuerpo",
@@ -2413,6 +2481,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "cafe-capri",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "tiendas-servicios",
     "subcategoria": "Cafeterías",
@@ -2430,6 +2500,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "moto-agua-canales-vice-city",
+    "imagen": "media/compendio-vehiculos.svg",
+    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Vehículos destacados",
@@ -2448,6 +2520,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "kayak-canales-vice-city",
+    "imagen": "media/compendio-vehiculos.svg",
+    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Vehículos destacados",
@@ -2466,6 +2540,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "gimnasio-mansion",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Gimnasios",
@@ -2483,6 +2559,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "patinete-electrico",
+    "imagen": "media/compendio-vehiculos.svg",
+    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Vehículos destacados",
@@ -2500,6 +2578,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "blindado-policial",
+    "imagen": "media/compendio-vehiculos.svg",
+    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Vehículos destacados",
@@ -2517,6 +2597,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "excavadora-derriba-casa",
+    "imagen": "media/compendio-vehiculos.svg",
+    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Industriales",
@@ -2534,6 +2616,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "lucha-gentrificador",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Eventos",
@@ -2551,6 +2635,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "piscina-vacia-casa-hia",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "secretos-guinos",
     "subcategoria": "Lugares",
@@ -2568,6 +2654,8 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "tele-apartamento-telenovela",
+    "imagen": "media/compendio-progreso.svg",
+    "imagenCompendio": "progreso",
     "categoria": "secretos",
     "seccion": "secretos-guinos",
     "subcategoria": "Guiños",

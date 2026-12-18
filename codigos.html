@@ -1021,6 +1021,7 @@
     if(d.imagen) h+=conCerrar
       ? '<img class="foto" src="'+esc(d.imagen)+'" alt="'+esc(d.titulo)+'" decoding="async">'
       : '<img class="foto" data-src="'+esc(d.imagen)+'" alt="'+esc(d.titulo)+'" loading="lazy" decoding="async" fetchpriority="low">';
+    if(d.imagenCompendio) h+='<p><span class="badge">📸 Captura del compendio · '+esc(d.imagenCompendio)+' (aún sin localizar en VOD)</span></p>';
     if(d.clip) h+=conCerrar
       ? '<video class="clip" controls preload="none" playsinline'+(d.imagen?' poster="'+esc(d.imagen)+'"':"")+' src="'+esc(d.clip)+'"></video>'
       : '<video class="clip" controls preload="none" playsinline data-src="'+esc(d.clip)+'"'+(d.imagen?' data-poster="'+esc(d.imagen)+'"':"")+'></video>';
