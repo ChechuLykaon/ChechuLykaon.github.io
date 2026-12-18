@@ -116,6 +116,17 @@ FAUNA.forEach(function(f){
  pp.d="📸 Ficha del compendio (stream 39:38-45:00): PEZ PERRO leído y confirmado en pantalla, encontrado en mi partida ✅ (punto de pesca en Mariana County). "+pp.d.replace("🧪 por probar / SIN DESCUBRIR hasta verlo en directo.","✅ probado en mi partida.");
  pp.busca=(pp.busca+" compendio pez perro hogfish mariana encontrado").toLowerCase();}})();
 
+/* Fichas leídas en el stream COMPENDIO 45:00-49:14: perca americana
+   (pesca; en la lista previa figuraba como pez sol), ganado bovino
+   Holstein (mamíferos) y rana toro americana (reptiles y anfibios). */
+(function(){var datos=[[150,"PERCA AMERICANA","Perca americana","pez sol perca americana pesca"],
+ [200,"GANADO BOVINO HOLSTEIN","Ganado bovino Holstein","vaca holstein ganado bovino granja"],
+ [190,"RANA TORO AMERICANA","Rana toro americana","rana toro americana anfibio"]];
+ datos.forEach(function(p){var it=ani[p[0]];if(!it)return;it.estado="probado";
+  it.t=it.t.replace(/^[^·]+·/,p[2]+" ·");
+  it.d="📸 Ficha del compendio (stream 45:00-49:14): "+p[1]+" confirmado en pantalla, en mi partida ✅. "+it.d.replace("🧪 por probar / SIN DESCUBRIR hasta verlo en directo.","✅ probado en mi partida.");
+  it.busca=(it.busca+" compendio "+p[3]+" encontrado").toLowerCase();});})();
+
 /* ===== VEHÍCULOS punto por punto (compendio 558) ===== */
 /* Bloques compendio 4:04-9:58, 9:58-12:38, 12:38-15:28, 15:28-18:28, 18:28-20:58 y 20:58-24:08 (capturas pantalla completa):
    Cupés, Bólidos, Todoterrenos, Camionetas, Sedanes y Deportivos leídos.
@@ -214,6 +225,26 @@ loc=loc.concat(serie("🏥 Hospitales · 6","Hospitales",6,{como:"Cómo: llegar 
 loc=loc.concat(serie("🏛️ Lugares emblemáticos · 40","Lugares emblemáticos",40,{como:"Cómo: llegar al punto del mapa; zona, código/pasos y recompensa 🧪 por probar en directo."}));
 loc=loc.concat(serie("👮 Comisarías · 5","Comisarías",5,{como:"Cómo: llegar al punto del mapa; zona, código/pasos y recompensa 🧪 por probar en directo."}));
 loc=loc.concat(serie("🏙️ Ciudades y pueblos · 10","Ciudades y pueblos",10,{como:"Cómo: llegar al punto del mapa; zona, código/pasos y recompensa 🧪 por probar en directo."}));
+/* Imagen propia correspondiente donde consta captura del elemento
+   concreto (compendio/VOD de Chechu). El resto conserva la genérica y
+   guia.html la sustituye por esquema etiquetado con su nombre. */
+function asignarImagen(items,patron,imagen){
+ items.forEach(function(it){if(patron.test(it.t)){it.imagen=imagen;it.imagenTipo="propia";}});
+}
+asignarImagen(ani,/Caimán americano ·/,"media/fichas/animales-caiman-cabeza-oscura.svg");
+asignarImagen(ani,/Cocodrilo americano ·/,"media/fichas/animales-caiman-cuerpo.svg");
+asignarImagen(ani,/Oso negro ·/,"media/fichas/animales-oso-negro.svg");
+asignarImagen(ani,/Ganso de Canadá ·/,"media/fichas/animales-gansos.svg");
+asignarImagen(ani,/Iguana azul axántica/,"media/fichas/animales-iguana.svg");
+asignarImagen(ani,/Sapo de caña ·/,"media/fichas/animales-sapo.svg");
+asignarImagen(ani,/Tortuga de caja ·/,"media/fichas/animales-tortuga.svg");
+asignarImagen(ani,/Zorro rojo ·/,"media/fichas/animales-zorro.svg");
+asignarImagen(ani,/Caballo cuarto de milla ·/,"media/rancho-caballos-corral.jpg");
+asignarImagen(veh,/ALBANY EMPEROR \(1985\)/,"media/albany-emperor-jason.jpg");
+asignarImagen(veh,/KARIN FUTO \(1985\)/,"media/karin-futo-moses.jpg");
+asignarImagen(veh,/CLASSIQUE STALLION \(1968\)/,"media/stallion-apocalipsis-garaje.jpg");
+asignarImagen(veh,/DECLASSE WALTON \(1981\)/,"media/fichas/vehiculos-declasse-walton.svg");
+asignarImagen(arm,/K17 NITE RAPTOR/,"media/pistola-k17-nite-raptor-banco.jpg");
 window.FICHAS_PUNTO=[
  seccion("coleccionables-punto","🃏","Coleccionables punto por punto","Cada punto de coleccionable con su ficha: categoría y subcategoría del compendio, zona, cómo, recompensa, estado y captura. Lo no leído va numerado SIN DESCUBRIR 🧪, sin inventar.",col),
  seccion("animales-punto","🦩","Animales y peces punto por punto","Las 255 especies una a una: caza con sus 16 raros nombrados y los 9 únicos con pin en el mapa, aves, peces, perros y gatos desglosados por raza (18 de perro y 12 de gato nombradas, 4 por confirmar), reptiles y anfibios, mamíferos, acuáticos y llamativos. Nombre donde consta; resto SIN DESCUBRIR numerado 🧪.",ani),
