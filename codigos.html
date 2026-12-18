@@ -604,6 +604,16 @@
     if(s){ desbloqueado=true; $("sesion-usuario").textContent="Hola, "+s.nombre+". "; }
   }
   function refrescarTodo(){ aplicarPuerta(); renderVerificador(); renderMapa(); }
+  /* Marcas compartidas con la guía: misma base (localStorage). Si marcas
+     «encontrado» en guia.html, el mapa se actualiza solo, y al revés. */
+  window.addEventListener("storage",function(ev){
+    if(ev.key===CLAVE||ev.key===CLAVE_JESUS){
+      try{ marcas=JSON.parse(localStorage.getItem(CLAVE)||"{}"); }catch(e){ marcas={}; }
+      try{ marcasJesus=JSON.parse(localStorage.getItem(CLAVE_JESUS)||"{}"); }catch(e){ marcasJesus={}; }
+      refrescarTodo();
+      if(typeof renderDescubrimientos==="function") renderDescubrimientos();
+    }
+  });
   function procesarRetornoDiscord(){
     if(!location.hash || (location.hash.indexOf("access_token=")===-1 && location.hash.indexOf("error=")===-1)) return;
     var params = new URLSearchParams(location.hash.slice(1));

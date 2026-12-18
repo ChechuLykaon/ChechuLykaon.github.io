@@ -100,6 +100,15 @@
   .badge{flex:0 0 auto;display:inline-block;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;white-space:nowrap}
   .badge.probado{background:rgba(46,255,170,.14);border:1px solid rgba(46,255,170,.65);color:#a7f3d0}
   .badge.por-probar{background:rgba(255,176,46,.12);border:1px solid rgba(255,176,46,.6);color:#fde68a}
+  .badge.encontrado{background:rgba(46,255,170,.22);border:1px solid #2effaa;color:#d1fae5}
+  .badge.jesus{background:rgba(34,211,238,.18);border:1px solid #22d3ee;color:#cffafe}
+  .entrada.hecha{border-color:rgba(46,255,170,.55)}
+  .marcas-guia{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 2px}
+  .marcas-guia label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}
+  .marcas-guia input[type=checkbox]{width:22px;height:22px;accent-color:#ff2e88;cursor:pointer}
+  .marcas-guia input[data-jesus-guia]{accent-color:#22d3ee}
+  .marcas-guia input:disabled{opacity:.35;cursor:not-allowed}
+  .marcas-nota{font-size:13px;opacity:.85;margin:6px 0 0}
   .ent-panel{padding:0 13px 13px}
   .ent-panel p{color:#FDEFE3;font-size:14px;line-height:1.65}
   .ent-panel img.foto{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:0 0 10px;box-shadow:0 0 18px rgba(206,132,158,.25)}
@@ -209,6 +218,7 @@
     Hecho con cariño desde Vallekas disfrutando del mundo paralelo de Leonida
   </footer>
 </main>
+<script src="datos.js"></script>
 <script src="guia-datos.js"></script>
 <script src="actividades-datos.js"></script>
 <script>
@@ -243,6 +253,34 @@
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
   function porId(id){for(var i=0;i<secciones.length;i++) if(secciones[i].id===id) return secciones[i]; return null;}
+  /* ===== Marcas compartidas con el mapa (misma base de datos) =====
+     Guía y mapa leen/escriben las MISMAS claves de localStorage que
+     codigos.html: marcar «encontrado» aquí se ve en el mapa y al revés.
+     Entrada con enlace al mapa -> clave del descubrimiento (desc-<id>);
+     entrada sin pin -> clave propia de la guía en la misma base. */
+  var CLAVE="chechulykaon-verificador-v1", CLAVE_JESUS="chechulykaon-jesus-v1";
+  var marcas={}, marcasJesus={};
+  function leerMarcas(){
+    try{ marcas=JSON.parse(localStorage.getItem(CLAVE)||"{}"); }catch(e){ marcas={}; }
+    try{ marcasJesus=JSON.parse(localStorage.getItem(CLAVE_JESUS)||"{}"); }catch(e){ marcasJesus={}; }
+  }
+  leerMarcas();
+  function guardarMarcas(){ try{ localStorage.setItem(CLAVE,JSON.stringify(marcas)); }catch(e){} }
+  function guardarJesus(){ try{ localStorage.setItem(CLAVE_JESUS,JSON.stringify(marcasJesus)); }catch(e){} }
+  /* Misma puerta de miembros que el mapa: sesión Discord o código guardado. */
+  var desbloqueado=false;
+  try{
+    var ses=JSON.parse(localStorage.getItem("chechulykaon-discord-sesion-v1")||"null");
+    desbloqueado=!!(ses&&ses.miembro&&ses.expira>Date.now())
+      || localStorage.getItem("chechulykaon-miembro-v1")==="c7cea53495f7d45d469cd235ae450e01352f6632b7797b25b0fe6a0db9d09da9";
+  }catch(e){}
+  function slug(t){return norm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);}
+  function claveDe(s,it){ return it.mapa ? "desc-"+it.mapa : "guia-"+s.id+"-"+slug(it.t); }
+  function badgeMarca(clave){
+    if(marcas[clave]) return '<span class="badge encontrado">✔️ Encontrado</span>';
+    if(marcasJesus[clave]) return '<span class="badge jesus">✋ Ya lo tengo</span>';
+    return "";
+  }
 
   /* Render único: todo cerrado por defecto */
   var html = BLOQUES.map(function(b){
@@ -256,15 +294,23 @@
         var badge = it.estado==="probado"
           ? '<span class="badge probado">✅ Probado</span>'
           : '<span class="badge por-probar">🧪 Por probar</span>';
+        var clave = claveDe(s,it);
+        badge += badgeMarca(clave);
         var foto = it.imagen ? '<img class="foto" src="'+esc(it.imagen)+'" alt="'+esc(it.t)+'" loading="lazy">' : "";
         var pid = "ent-"+s.id+"-"+idx;
-        return cabGrupo + '<article class="entrada" id="'+pid.replace("ent-","entrada-")+'" data-estado="'+esc(it.estado)+'" data-ambar="'+(it.estado!=="probado"&&!/sin punto fijo|por ubicar/i.test(it.loc||"")?"1":"0")+'" data-busca="'+esc(norm(s.titulo+" "+(it.grupo||"")+" "+it.t+" "+it.d+" "+(it.loc||"")+" "+(it.busca||"")))+'">'
+        return cabGrupo + '<article class="entrada'+((marcas[clave]||marcasJesus[clave])?" hecha":"")+'" id="'+pid.replace("ent-","entrada-")+'" data-clave="'+esc(clave)+'" data-estado="'+esc(it.estado)+'" data-ambar="'+(it.estado!=="probado"&&!/sin punto fijo|por ubicar/i.test(it.loc||"")?"1":"0")+'" data-busca="'+esc(norm(s.titulo+" "+(it.grupo||"")+" "+it.t+" "+it.d+" "+(it.loc||"")+" "+(it.busca||"")))+'">'
           + '<button class="ent-btn" type="button" aria-expanded="false" aria-controls="'+pid+'">'
           + '<span class="nom">'+esc(it.t)
           + (it.loc ? (function(){var sin=/sin punto fijo|por ubicar/i.test(it.loc);var cls=it.estado==="probado"?"loc-probado":(sin?"loc-sin":"loc-por-probar");var ico=it.estado==="probado"?"✅ ":(sin?"⚪ ":"🧪 ");return '<span class="loc-visible '+cls+'">'+ico+esc(it.loc)+(it.mapa?" · 🗺️ en el mapa":"")+"</span>";})() : "")
           + "</span>"+badge+'<span class="chev" aria-hidden="true">▸</span></button>'
           + '<div class="ent-panel" id="'+pid+'" role="region" hidden>'+foto+"<p>"+esc(it.d)+"</p>"
           + (it.loc ? (function(){var sin=/sin punto fijo|por ubicar/i.test(it.loc);var cls=it.estado==="probado"?"loc-probado":(sin?"loc-sin":"loc-por-probar");var ico=it.estado==="probado"?"✅ ":(sin?"⚪ ":"🧪 ");return '<p class="loc '+cls+'">'+ico+esc(it.loc)+"</p>";})() : "")
+          + '<div class="marcas-guia">'
+          + '<label><input type="checkbox" data-marca-guia="'+esc(clave)+'"'+(marcas[clave]?" checked":"")+(desbloqueado?"":" disabled")+'> ✔️ Lo he encontrado</label>'
+          + '<label><input type="checkbox" data-jesus-guia="'+esc(clave)+'"'+(marcasJesus[clave]?" checked":"")+(desbloqueado?"":" disabled")+'> ✋ Ya lo tengo hecho</label>'
+          + '</div>'
+          + (desbloqueado ? '<p class="marcas-nota">La marca se guarda en la misma base que el mapa: se ve igual en las dos webs.</p>'
+                          : '<p class="marcas-nota">🔒 Marcar encontrado es del verificador de miembros de LA CUEVA DE CHECHULYKAON: entra con Discord en el mapa y la marca vale aquí y allí.</p>')
           + (it.mapa ? '<a class="ver-mapa" href="codigos.html#'+esc(it.mapa)+'">🗺️ Ver en el mapa</a>' : "")
           + (it.enlace ? '<a class="abrir" href="'+esc(it.enlace)+'">Abrir apartado →</a>' : "")
           + '<button type="button" class="copiar" data-copiar-entrada="'+pid.replace("ent-","entrada-")+'">🔗 Copiar enlace</button>'
@@ -375,6 +421,29 @@
     function hecho(){ b.textContent = "✅ Enlace copiado"; setTimeout(function(){ b.textContent = "🔗 Copiar enlace"; }, 2200); }
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(hecho).catch(function(){ location.hash = b.getAttribute("data-copiar-entrada"); });
     else location.hash = b.getAttribute("data-copiar-entrada");
+  });
+
+  document.getElementById("guia").addEventListener("change", function(ev){
+    var c1=ev.target.closest("[data-marca-guia]"), c2=ev.target.closest("[data-jesus-guia]");
+    if(c1){ if(c1.checked) marcas[c1.getAttribute("data-marca-guia")]=true; else delete marcas[c1.getAttribute("data-marca-guia")]; guardarMarcas(); refrescarMarcas(); }
+    if(c2){ if(c2.checked) marcasJesus[c2.getAttribute("data-jesus-guia")]=true; else delete marcasJesus[c2.getAttribute("data-jesus-guia")]; guardarJesus(); refrescarMarcas(); }
+  });
+  function refrescarMarcas(){
+    document.querySelectorAll(".entrada[data-clave]").forEach(function(ent){
+      var clave=ent.getAttribute("data-clave");
+      ent.classList.toggle("hecha", !!(marcas[clave]||marcasJesus[clave]));
+      var c1=ent.querySelector("[data-marca-guia]"), c2=ent.querySelector("[data-jesus-guia]");
+      if(c1) c1.checked=!!marcas[clave];
+      if(c2) c2.checked=!!marcasJesus[clave];
+      var btn=ent.querySelector(".ent-btn");
+      btn.querySelectorAll(".badge.encontrado,.badge.jesus").forEach(function(b){b.remove();});
+      var html=badgeMarca(clave);
+      if(html) btn.querySelector(".chev").insertAdjacentHTML("beforebegin", html);
+    });
+  }
+  /* Si marcas en el mapa (otra pestaña), la guía se actualiza sola. */
+  window.addEventListener("storage", function(ev){
+    if(ev.key===CLAVE||ev.key===CLAVE_JESUS){ leerMarcas(); refrescarMarcas(); }
   });
 
   buscador.addEventListener("input", aplicar);
