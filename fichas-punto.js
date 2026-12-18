@@ -133,6 +133,13 @@ arm=arm.concat(serie("⭐ Variantes legendarias · 130","Variantes legendarias",
 function renombrar(items,idx,nombre){if(items[idx])items[idx].t=items[idx].t.replace(/SIN DESCUBRIR — [^·]+/,nombre+" ")}
 renombrar(arm,18,"BZI VATRA");renombrar(arm,52,"HAWK & LITTLE MORGAN");
 renombrar(arm,53+8,"NAVAJA AUTOMÁTICA");renombrar(arm,53+9+127,"ES9 DE DUVAL");
+/* Fichas leídas en el stream COMPENDIO 30:08-34:38 (captura pantalla
+   completa, foto recortada sin UI): nombre confirmado en compendio. */
+[[0,"SCORPIO NIPPER DEL CALIBRE 38"],[2,"KLOSE K17"],[38,"HAWK & LITTLE MEDIATOR"],[52,"HAWK & LITTLE MORGAN"]].forEach(function(p){
+ var it=arm[p[0]];if(!it)return;
+ it.d="📸 Ficha del compendio (stream 30:08-34:38): "+p[1]+" leída y confirmada en pantalla. "+it.d;
+ it.busca=(it.busca+" compendio "+p[1]).toLowerCase();
+});
 
 /* ===== EQUIPO (total no enseñado en la grabación) ===== */
 var equi=[{t:"🎒 Equipo · total por confirmar en el compendio",grupo:"🎒 Equipo",estado:"por-probar",
