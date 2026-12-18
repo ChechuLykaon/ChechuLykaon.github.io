@@ -126,6 +126,14 @@
   .mapa-viewport:focus-visible{box-shadow:0 0 0 3px var(--pink)}
   .mapa-viewport:fullscreen{margin:0;border:0;border-radius:0;height:100dvh;min-height:100dvh;background:#241820}
   .mapa-viewport:active{cursor:grabbing}
+    #mapa-3d{position:absolute;inset:0;z-index:5;background:#7fb3c8}
+  #mapa-3d[hidden]{display:none}
+  .pin-3d{width:30px;height:30px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.95);border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.55);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .pin-3d span{rotate:45deg;font-size:14px;line-height:1}
+  .pin-3d.encontrado{background:rgba(46,255,170,.95)}
+  .pin-3d.por-probar{background:rgba(245,158,11,.95);border-style:dashed}
+  .pin-3d.jesus{background:rgba(34,211,238,.95)}
+  .zoom button[aria-pressed="true"]{background:var(--pink);color:#1F151A}
   .mapa-stage{position:absolute;left:50%;top:0;width:min(760px,100%);transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-select:none}
   .mapa-stage img.mapa{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
   #tiles-capa{position:absolute;inset:0;z-index:1;overflow:hidden;background:#7fb3c8}
@@ -439,11 +447,13 @@
         <canvas id="objetivos-capa" width="1400" height="1916" aria-hidden="true"></canvas>
         <div id="pines"></div>
       </div>
+      <div id="mapa-3d" hidden aria-label="Mapa 3D navegable de Leonida"></div>
       <div class="zoom">
         <button type="button" id="zoom-mas" aria-label="Acercar">+</button>
         <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
         <button type="button" id="zoom-reset" aria-label="Restablecer vista">⌂</button>
         <button type="button" id="zoom-full" aria-label="Pantalla completa">⛶</button>
+        <button type="button" id="toggle-3d" aria-label="Cambiar entre vista 2D y 3D inclinada" aria-pressed="false" title="Vista 3D inclinada como en las apps de mapas">3D</button>
         <button type="button" id="toggle-objetivos" aria-label="Mostrar u ocultar los 7.008 objetivos" aria-pressed="true" title="🎯 Objetivos 7.008: puntos esquemáticos por zona/categoría">🎯</button>
         <button type="button" id="encuadrar" aria-label="Encuadrar los pines visibles" title="Encuadrar los pines visibles">◎</button>
         <button type="button" id="toggle-tiles" aria-label="Base de tiles y landmarks de gta6map (dominio público)" aria-pressed="false" title="🧩 Base tiles gta6map + landmarks (dominio público)">🧩</button>
@@ -2139,6 +2149,97 @@
       if(l){cerrarPanel(); if(!modoTiles) $("toggle-tiles").click();
         abrirLandmark(l); centrarEn(mundoAPosterX(l[1]),mundoAPosterY(l[2]),Math.max(3.2,escala));
         $("mapa").scrollIntoView({behavior:reduceMotion?"auto":"smooth"});} return;}
+  });
+
+
+  /* ===== Mapa 3D REAL (MapLibre GL JS, BSD-3, autoalojado en lib/) =====
+     Motor WebGL con pitch/rotación como las apps de mapas, sobre los tiles
+     raster de gta6map (dominio público, crédito en leyenda) servidos por
+     jsDelivr. El 2D oficial sigue siendo la referencia; en 3D los pines van
+     por la misma transformación afín póster<->mundo, así que su posición es
+     aproximada igual que en modo tiles. Verificador/Descubrimientos no se
+     tocan: tocar un pin abre la misma ficha con captura y clip. */
+  var modo3d=false, mapa3d=null, marcadores3d=[], cargando3d=false;
+  function mundoALngLat(wx,wy){
+    var frac=(16384-wy)/32768;
+    return [wx/16384*180, Math.atan(Math.sinh(Math.PI*(1-2*frac)))*180/Math.PI];
+  }
+  function posterALngLat(px,py){return mundoALngLat(posterAMundoX(px),posterAMundoY(py));}
+  function cargarMapLibre(cb){
+    if(window.maplibregl) return cb();
+    if(cargando3d) return;
+    cargando3d=true;
+    var link=document.createElement("link");link.rel="stylesheet";link.href="lib/maplibre-gl.css";document.head.appendChild(link);
+    var sc=document.createElement("script");sc.src="lib/maplibre-gl.js";
+    sc.onload=function(){cargando3d=false;cb();};
+    sc.onerror=function(){cargando3d=false;avisoMapa("⚠️ No se pudo cargar el motor 3D; sigues en 2D");};
+    document.head.appendChild(sc);
+  }
+  function crearMapa3d(){
+    var cont=$("mapa-3d"); cont.hidden=false;
+    if(mapa3d){mapa3d.resize();refrescarPines3d();return;}
+    mapa3d=new maplibregl.Map({
+      container:"mapa-3d",
+      style:{version:8,sources:{tiles:{type:"raster",
+        tiles:["https://cdn.jsdelivr.net/gh/gta6map/gta6map.github.io@main/tiles/dupzor,51/{z}/{z},{y},{x}.jpg"],
+        tileSize:256,minzoom:0,maxzoom:6,
+        attribution:"Tiles y landmarks: gta6map (dominio público)"}},
+        layers:[{id:"base",type:"raster",source:"tiles"}]},
+      center:posterALngLat(58,52),zoom:2.2,pitch:55,bearing:-16,
+      minZoom:1.4,maxZoom:8,maxPitch:72,dragRotate:true,touchPitch:true,
+      attributionControl:{compact:true}
+    });
+    mapa3d.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
+    mapa3d.on("load",function(){
+      /* 7.008 objetivos esquemáticos como capa GPU */
+      mapa3d.addSource("objetivos",{type:"geojson",data:{type:"FeatureCollection",
+        features:puntosObjetivos.map(function(o){return{type:"Feature",
+          geometry:{type:"Point",coordinates:posterALngLat(o.x,o.y)},
+          properties:{color:coloresObjetivos[o.grupo]||"#fff"}};})}});
+      mapa3d.addLayer({id:"objetivos",type:"circle",source:"objetivos",
+        paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,1.6,6,3.4],
+        "circle-color":["get","color"],"circle-opacity":0.75,
+        "circle-stroke-width":0.6,"circle-stroke-color":"rgba(0,0,0,.45)"}});
+      /* 696 landmarks gta6map */
+      mapa3d.addSource("landmarks",{type:"geojson",data:{type:"FeatureCollection",
+        features:(window.LANDMARKS_GTA6MAP||[]).map(function(l,i){return{type:"Feature",
+          geometry:{type:"Point",coordinates:mundoALngLat(l[1],l[2])},properties:{i:i}};})}});
+      mapa3d.addLayer({id:"landmarks",type:"circle",source:"landmarks",minzoom:3.4,
+        paint:{"circle-radius":4,"circle-color":"#fff","circle-stroke-width":1.6,"circle-stroke-color":"#1F151A"}});
+      mapa3d.on("click","landmarks",function(e){
+        var l=(window.LANDMARKS_GTA6MAP||[])[e.features[0].properties.i];
+        if(l) abrirLandmark(l);
+      });
+      refrescarPines3d();
+    });
+  }
+  function refrescarPines3d(){
+    if(!mapa3d) return;
+    marcadores3d.forEach(function(m){m.remove();}); marcadores3d=[];
+    visibles().filter(function(d){return d.x!=null&&d.y!=null;}).forEach(function(d){
+      var el=document.createElement("button");el.type="button";
+      el.className="pin-3d"+(jesusDesc(d)&&!marcas["desc-"+d.id]?" jesus":(encontrado(d)?" encontrado":(d.estado==="por-probar"||d.zonaPorProbar?" por-probar":"")));
+      el.title=d.titulo;el.setAttribute("aria-label",d.titulo);
+      el.innerHTML="<span>"+iconoSVG(d.sub)+"</span>";
+      el.addEventListener("click",function(ev){ev.stopPropagation();abrirFicha(d.id);});
+      marcadores3d.push(new maplibregl.Marker({element:el,anchor:"bottom"})
+        .setLngLat(posterALngLat(d.x,d.y)).addTo(mapa3d));
+    });
+    var c=$("mapa-3d"); if(c) c.setAttribute("data-pines",String(marcadores3d.length));
+  }
+  $("toggle-3d").addEventListener("click",function(){
+    modo3d=!modo3d;
+    var b=$("toggle-3d");
+    b.setAttribute("aria-pressed",String(modo3d)); b.textContent=modo3d?"2D":"3D";
+    b.title=modo3d?"Volver al mapa 2D oficial":"Mapa 3D real navegable (MapLibre GL)";
+    if(modo3d){
+      avisoMapa("🧭 Cargando mapa 3D… arrastra para moverte, dos dedos para inclinar y girar");
+      cargarMapLibre(function(){ if(modo3d){crearMapa3d();
+        avisoMapa("🧭 Mapa 3D: inclina y gira como en las apps; toca un pin para su ficha");} });
+    }else{
+      $("mapa-3d").hidden=true;
+      avisoMapa("🗺️ Mapa 2D oficial");
+    }
   });
   $("toggle-tiles").addEventListener("click",function(){
     modoTiles=!modoTiles;
