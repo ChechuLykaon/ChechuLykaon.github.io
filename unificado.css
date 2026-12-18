@@ -10,3 +10,17 @@
 .categoria{border-top:4px solid var(--cat,#F895A8)!important}
 .cat-cuenta,.cnt,.cuenta{font-variant-numeric:tabular-nums;font-weight:800}
 @media(max-width:640px){.webs-nav a{flex:1 1 30%;justify-content:center;padding:8px 6px;font-size:12.5px}}
+/* Título principal legible (Chechu, 2026-12-18: «NO SE ENTIENDE EL TITULO
+   DE LA APP»): el degradado con texto transparente + borde negro grueso
+   convertía las letras en manchas. Ahora relleno blanco sólido, sin
+   borde ni degradado, sombra rosa limpia y tamaño grande en móvil.
+   Pricedown/Passion One se mantiene; solo cambia el acabado. */
+h1{font-family:var(--font-title,"Passion One","Arial Black",Impact,sans-serif);
+  color:#FFF7EE!important;background:none!important;
+  -webkit-background-clip:initial!important;background-clip:initial!important;
+  -webkit-text-stroke:0!important;filter:none!important;
+  letter-spacing:.035em;line-height:1.15;text-wrap:balance;overflow-wrap:break-word;
+  text-shadow:2px 2px 0 #D83B4C,0 0 18px rgba(248,149,168,.35)!important}
+.brand h1{font-size:clamp(25px,6.4vw,36px)}
+.brand p{font-size:13.5px;color:#F5D9C1}
+@media(max-width:640px){h1{font-size:clamp(27px,7.4vw,34px)}.brand h1{font-size:clamp(24px,6.6vw,30px)}}
