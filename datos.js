@@ -2995,7 +2995,7 @@ window.CHECKLIST = [
  {seccion:"actividades-negocios", icono:"🏋️", titulo:"Actividades y negocios", items:[
    {nombre:"Actividades probadas", conseguido:13, total:null, estado:"conseguido"},
    {nombre:"Suscripciones a gimnasios", conseguido:2, total:8, estado:"conseguido", nota:"2/8 y 60 ejercicios de gimnasio completados, verificado el 18/12/2026."},
-   {nombre:"Meditaciones", conseguido:6, total:18, estado:"conseguido", nota:"6 meditaciones verificadas en mi compendio el 18/12/2026; resto por probar."}]},
+   {nombre:"Meditaciones", conseguido:6, total:18, estado:"conseguido", nota:"6 meditaciones verificadas en mi compendio el 18/12/2026 (en solitario: Jason 3 · Lucía 2); resto por probar."}]},
  {seccion:"secretos-guinos", icono:"👀", titulo:"Secretos y guiños", items:[
    {nombre:"Guiños encontrados", conseguido:12, total:null, estado:"conseguido"}]},
  {seccion:"botin-dinero", icono:"💵", titulo:"Botín y dinero", items:[
