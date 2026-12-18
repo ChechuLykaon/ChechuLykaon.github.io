@@ -229,6 +229,25 @@ ACT.forEach(function(a){var s=taxSub("otros",a[0]);if(!s||!s.totalJuego)return;
  act=act.concat(serie(a[1]+" · "+s.totalJuego,s.titulo,s.totalJuego,{desc:descSub(a[0]),
   como:"Cómo: completar esta actividad en directo; ubicación exacta por ubicar."}));});
 
+/* Fichas leídas en el stream COMPENDIO 1:07:54-1:14:56 (captura pantalla
+   completa): Animalotes y Club del Barro Thrillbilly (carreras),
+   Galería de la villa Griffin (tiro) y Pesca con lubina rayada
+   atlántica de 3,03 kg (especies 9/35, capturados 20, perdidos 9). */
+(function(){
+ function nota(items,re,texto,extra){items.forEach(function(it){if(!re.test(it.t+" "+it.grupo))return;
+  if(it.d.indexOf("1:07:54-1:14:56")>-1)return;
+  it.d="📸 Ficha del compendio (stream 1:07:54-1:14:56): "+texto+" "+it.d;
+  it.busca=(it.busca+" compendio "+(extra||"")).toLowerCase();});}
+ nota(act,/Animalotes/i,"ANIMALOTES leído y confirmado en pantalla en el apartado de actividades/carreras.","animalotes carreras");
+ nota(act,/Thrillbilly/i,"CLUB DEL BARRO THRILLBILLY leído y confirmado en pantalla; en mi partida, club visitado y una carrera de barro terminada 2º.","club barro thrillbilly carreras");
+ nota(act,/Galería de la villa Griffin|Campos de tiro/i,"GALERÍA DE LA VILLA GRIFFIN leída y confirmada en pantalla (galerías de tiro Griffin, Balsero).","galeria villa griffin tiro balsero");
+ var lub=ani.filter(function(it){return /Lubina rayada/.test(it.t)})[0];
+ if(lub){lub.estado="probado";
+  lub.d="📸 Ficha del compendio (stream 1:07:54-1:14:56): PESCA confirmada en pantalla — especies 9/35, capturados 20, perdidos 9; mayor captura: LUBINA RAYADA ATLÁNTICA de 3,03 kg ✅. "+lub.d.replace("🧪 por probar / SIN DESCUBRIR hasta verlo en directo.","✅ probado en mi partida.");
+  lub.busca=(lub.busca+" compendio pesca lubina rayada atlantica 3,03 kg encontrado").toLowerCase();}
+ nota(act,/Zonas de pesca|Pesca/i,"PESCA confirmada en pantalla: especies 9/35, capturados 20, perdidos 9; mayor captura lubina rayada atlántica de 3,03 kg.","pesca lubina rayada");
+})();
+
 /* ===== PROGRESO punto por punto ===== */
 var pro=[];
 pro=pro.concat(serie("🏅 Desafíos · 80","Desafíos",80,{como:"Cómo: completar el desafío (10 por subcategoría: combate, crimen, exploración, aptitud, tiendas, deportes, supervivencia, vehículos)."}));

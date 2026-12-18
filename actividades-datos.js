@@ -117,7 +117,7 @@ window.ACTIVIDADES = [
    },
    {
     "t": "Grassrivers · Animalotes: Circuito de los humedales",
-    "d": "Serie Big Pine nº 1. Inscripción 250 $ (500 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–780, 8 corredores y 2 vueltas. Ganar paga 2.500 $ (5.000 $ desde el cap. 3).",
+    "d": "📸 Compendio (stream 1:07:54-1:14:56): Animalotes leído en pantalla. Serie Big Pine nº 1. Inscripción 250 $ (500 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–780, 8 corredores y 2 vueltas. Ganar paga 2.500 $ (5.000 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Mariana County",
     "loc": "📍 Mariana County · Grassrivers"
@@ -131,7 +131,7 @@ window.ACTIVIDADES = [
    },
    {
     "t": "Thrillbilly: Bucle de deslizamiento",
-    "d": "Serie Oval nº 1 en Frogswater. Inscripción 190 $ (380 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–999, 8 corredores y 3 vueltas. Ganar paga 1.900 $ (3.800 $ desde el cap. 3).",
+    "d": "📸 Compendio (stream 1:07:54-1:14:56): Club del Barro Thrillbilly leído en pantalla; en mi partida visitado, carrera de barro 2º. Serie Oval nº 1 en Frogswater. Inscripción 190 $ (380 $ desde el capítulo 3) y alquiler desde 100 $. Clasificación 500–999, 8 corredores y 3 vueltas. Ganar paga 1.900 $ (3.800 $ desde el cap. 3).",
     "estado": "por-probar",
     "grupo": "Kelly County · Club del barro Thrillbilly",
     "loc": "📍 Kelly County · Club del barro Thrillbilly · Thrillbilly: Bucle de deslizamiento",
@@ -535,7 +535,7 @@ window.ACTIVIDADES = [
    },
    {
     "t": "Galería de la villa Griffin",
-    "d": "Recorre varias villas residenciales eliminando los objetivos que salgan; termina con el mayor tiempo restante posible. Armas: pistola, escopeta y fusil. Precio: 10 $ por arma.",
+    "d": "📸 Compendio (stream 1:07:54-1:14:56): Galería de la villa Griffin leída en pantalla. Recorre varias villas residenciales eliminando los objetivos que salgan; termina con el mayor tiempo restante posible. Armas: pistola, escopeta y fusil. Precio: 10 $ por arma.",
     "estado": "por-probar",
     "grupo": "Vice City · Balsero",
     "loc": "📍 Vice City · Balsero",
@@ -913,7 +913,7 @@ window.ACTIVIDADES = [
    },
    {
     "t": "Isla Hyde · Lubina rayada atlántica",
-    "d": "Punto de pesca del lubina rayada atlántica (Striped Bass) en Isla Hyde, en Lummox County. Acércate a la zona marcada y echa la caña para buscar esta especie.",
+    "d": "📸 Compendio (stream 1:07:54-1:14:56): pesca especies 9/35, capturados 20, perdidos 9; mayor captura lubina rayada atlántica 3,03 kg ✅. Punto de pesca del lubina rayada atlántica (Striped Bass) en Isla Hyde, en Lummox County. Acércate a la zona marcada y echa la caña para buscar esta especie.",
     "estado": "por-probar",
     "grupo": "Lummox County",
     "busca": "pesca pescar Lubina rayada atlántica Striped Bass Isla Hyde Lummox County",
