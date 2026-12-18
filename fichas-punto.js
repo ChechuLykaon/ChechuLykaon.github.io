@@ -267,6 +267,25 @@ loc=loc.concat(serie("🏥 Hospitales · 6","Hospitales",6,{como:"Cómo: llegar 
 loc=loc.concat(serie("🏛️ Lugares emblemáticos · 40","Lugares emblemáticos",40,{como:"Cómo: llegar al punto del mapa; zona, código/pasos y recompensa 🧪 por probar en directo."}));
 loc=loc.concat(serie("👮 Comisarías · 5","Comisarías",5,{como:"Cómo: llegar al punto del mapa; zona, código/pasos y recompensa 🧪 por probar en directo."}));
 loc=loc.concat(serie("🏙️ Ciudades y pueblos · 10","Ciudades y pueblos",10,{como:"Cómo: llegar al punto del mapa; zona, código/pasos y recompensa 🧪 por probar en directo."}));
+/* Fichas leídas en el stream COMPENDIO 1:01:48-1:07:54 (captura
+   pantalla completa): Huerto Farmer Scrumpy, Estadio Fleeca,
+   Geografías basura (conos AHOL) y King Gator Adventure Golf.
+   Confirmadas en pantalla ✅. */
+(function(){
+ function marcar(it,nombre,extra){if(!it)return;it.estado="probado";
+  it.t=it.t.replace(/SIN DESCUBRIR — [^·]+/,nombre+" ");
+  it.d="📸 Ficha del compendio (stream 1:01:48-1:07:54): "+nombre.toUpperCase()+" confirmado en pantalla, en mi partida ✅. "+(extra||"")+
+   it.d.replace("🧪 por probar / SIN DESCUBRIR hasta verlo en directo.","✅ probado en mi partida.");
+  it.busca=(it.busca+" compendio "+nombre+" encontrado").toLowerCase();}
+ var poi=col.filter(function(it){return /SIN DESCUBRIR — Puntos de interés/.test(it.t)});
+ marcar(poi[0],"Huerto Farmer Scrumpy","Punto de interés leído en el compendio. ");
+ marcar(poi[1],"Estadio Fleeca","Punto de interés leído en el compendio (Fleeca Field, Rockridge). ");
+ var conos=col.filter(function(it){return /AHOL · Conos/.test(it.t)&&/SIN DESCUBRIR/.test(it.t)})[0];
+ marcar(conos,"Geografías basura — conos AHOL","Arte urbano AHOL (conos) leído en el compendio; escanear con WAiNK. ");
+ var golf=act.filter(function(it){return /Golf/.test(it.grupo)&&/SIN DESCUBRIR/.test(it.t)})[0];
+ marcar(golf,"King Gator Adventure Golf","Minigolf de 18 hoyos en el Pantano de Buckskin (Condado de Kelly), de Pink Flamingos a King Gator; campo de los desafíos de golf. ");
+})();
+
 /* Imagen propia correspondiente donde consta captura del elemento
    concreto (compendio/VOD de Chechu). El resto conserva la genérica y
    guia.html la sustituye por esquema etiquetado con su nombre. */
