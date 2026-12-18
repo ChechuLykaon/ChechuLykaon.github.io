@@ -270,10 +270,11 @@
 <script src="datos.js"></script>
 <script src="guia-datos.js"></script>
 <script src="actividades-datos.js"></script>
+<script src="fichas-punto.js"></script>
 <script>
 (function(){
   "use strict";
-  var secciones = (window.GUIA || []).concat(window.ACTIVIDADES || []).concat([{
+  var secciones = (window.GUIA || []).concat(window.ACTIVIDADES || []).concat(window.FICHAS_PUNTO || []).concat([{
     id:"radio-tv", icono:"📻📺", titulo:"Radio y TV de Leonida",
     resumen:"3 canales · 24 emisoras · 344 canciones · 🧪 Por probar",
     intro:"El apartado completo de radio y televisión vive en su propia página: aquí tienes el acceso rápido a cada parte.",
@@ -294,8 +295,8 @@
   }]);
   var BLOQUES = [
     {titulo:"🚀 Empezar sin perder nada", sub:"Lo que conviene saber antes de avanzar la historia.", ids:["dinero-cap1","perdibles"]},
-    {titulo:"📈 Progresar y coleccionar", sub:"Dinero, coleccionables, vehículos y armas para ir a más.", ids:["coleccionables","dinero","vehiculos-armas","tiendas-servicios","secretos-botin"]},
-    {titulo:"🎯 Actividades que hacer en Leonida", sub:"Carreras, gimnasios, campos de tiro, pesca, caza, meditación, golf y drones para salir de la rutina.", ids:["carreras","gimnasios","campos-de-tiro","pesca","caza","meditacion","golf","drones","acrobacias-eventos"], id:"actividades"},
+    {titulo:"📈 Progresar y coleccionar", sub:"Dinero, coleccionables, vehículos y armas para ir a más.", ids:["coleccionables","coleccionables-punto","animales-punto","vehiculos-punto","armas-punto","equipo-punto","dinero","vehiculos-armas","tiendas-servicios","secretos-botin"]},
+    {titulo:"🎯 Actividades que hacer en Leonida", sub:"Carreras, gimnasios, campos de tiro, pesca, caza, meditación, golf y drones para salir de la rutina.", ids:["carreras","gimnasios","campos-de-tiro","pesca","caza","meditacion","golf","drones","acrobacias-eventos","actividades-punto","progreso-punto"], id:"actividades"},
     {titulo:"⚡ Consultar rápido", sub:"Códigos, el 100% y curiosidades, a un toque.", ids:["codigos","cien","curiosidades"]},
     {titulo:"📻📺 Radio y TV de Leonida", sub:"Canales, emisoras y canciones de Leonida, en su apartado completo.", ids:["radio-tv"]}
   ];
@@ -385,7 +386,28 @@
     return media + secs;
   }
 
-  /* Render único: todo cerrado por defecto */
+  function panelHTML(s,it,clave,pid){
+    return fichaHTML(s,it,clave,pid)
+      + '<div class="marcas-guia">'
+      + '<label><input type="checkbox" data-marca-guia="'+esc(clave)+'"'+(marcas[clave]?" checked":"")+(desbloqueado?"":" disabled")+'> ✔️ Lo he encontrado</label>'
+      + '<label><input type="checkbox" data-jesus-guia="'+esc(clave)+'"'+(marcasJesus[clave]?" checked":"")+(desbloqueado?"":" disabled")+'> ✋ Ya lo tengo hecho</label>'
+      + '</div>'
+      + (desbloqueado ? '<p class="marcas-nota">La marca se guarda en la misma base que el mapa: se ve igual en las dos webs.</p>'
+                      : '<p class="marcas-nota">🔒 Marcar encontrado es del verificador de miembros de LA CUEVA DE CHECHULYKAON: entra con Discord en el mapa y la marca vale aquí y allí.</p>')
+      + '<div class="ficha-acciones">'
+      + (it.mapa ? '<a class="ver-mapa" href="codigos.html#'+esc(it.mapa)+'">🗺️ Ver en el mapa</a>' : "")
+      + (it.enlace ? '<a class="abrir" href="'+esc(it.enlace)+'">Abrir apartado →</a>' : "")
+      + '<button type="button" class="copiar" data-copiar-entrada="'+pid.replace("ent-","entrada-")+'">🔗 Copiar enlace</button></div>';
+  }
+  function rellenarPanel(ent){
+    var panel=ent.querySelector(".ent-panel[data-lazy]");
+    if(!panel||panel.innerHTML) return;
+    var partes=panel.getAttribute("data-lazy").split("|"), s=porId(partes[0]);
+    if(!s) return;
+    var it=s.items[Number(partes[1])];
+    panel.innerHTML=panelHTML(s,it,claveDe(s,it),panel.id);
+  }
+  /* Render único: todo cerrado por defecto; ficha se rellena al abrir (miles de fichas, móvil ligero) */
   var html = BLOQUES.map(function(b){
     var cats = b.ids.map(porId).filter(Boolean).map(function(s){
       var probados = s.items.filter(function(it){return it.estado==="probado";}).length;
@@ -408,18 +430,7 @@
           + '<span class="nom">'+esc(it.t)
           + (it.loc ? (function(){var sin=/sin punto fijo|por ubicar/i.test(it.loc);var cls=it.estado==="probado"?"loc-probado":(sin?"loc-sin":"loc-por-probar");var ico=it.estado==="probado"?"✅ ":(sin?"⚪ ":"🧪 ");return '<span class="loc-visible '+cls+'">'+ico+esc(it.loc)+(it.mapa?" · 🗺️ en el mapa":"")+"</span>";})() : "")
           + "</span>"+badge+'<span class="chev" aria-hidden="true">▸</span></button>'
-          + '<div class="ent-panel" id="'+pid+'" role="region" hidden>'+fichaHTML(s,it,clave,pid)
-          + '<div class="marcas-guia">'
-          + '<label><input type="checkbox" data-marca-guia="'+esc(clave)+'"'+(marcas[clave]?" checked":"")+(desbloqueado?"":" disabled")+'> ✔️ Lo he encontrado</label>'
-          + '<label><input type="checkbox" data-jesus-guia="'+esc(clave)+'"'+(marcasJesus[clave]?" checked":"")+(desbloqueado?"":" disabled")+'> ✋ Ya lo tengo hecho</label>'
-          + '</div>'
-          + (desbloqueado ? '<p class="marcas-nota">La marca se guarda en la misma base que el mapa: se ve igual en las dos webs.</p>'
-                          : '<p class="marcas-nota">🔒 Marcar encontrado es del verificador de miembros de LA CUEVA DE CHECHULYKAON: entra con Discord en el mapa y la marca vale aquí y allí.</p>')
-          + '<div class="ficha-acciones">'
-          + (it.mapa ? '<a class="ver-mapa" href="codigos.html#'+esc(it.mapa)+'">🗺️ Ver en el mapa</a>' : "")
-          + (it.enlace ? '<a class="abrir" href="'+esc(it.enlace)+'">Abrir apartado →</a>' : "")
-          + '<button type="button" class="copiar" data-copiar-entrada="'+pid.replace("ent-","entrada-")+'">🔗 Copiar enlace</button></div>'
-          + "</div></article>";
+          + '<div class="ent-panel" id="'+pid+'" role="region" data-lazy="'+esc(s.id)+'|'+idx+'" hidden></div></article>';
       }).join("");
       return '<section class="categoria" id="'+esc(s.id)+'" data-cat="'+esc(s.id)+'">'
         + '<button class="cat-btn" type="button" aria-expanded="false" aria-controls="panel-'+esc(s.id)+'">'
@@ -480,6 +491,7 @@
     cerrarOtrasFichas(btn);
     fijar(btn,true);
     var ent = btn.closest(".entrada");
+    rellenarPanel(ent);
     ent.classList.add("abierta");
     cargarClip(ent);
     if(desplazar) setTimeout(function(){ ent.scrollIntoView({block:"start",behavior:"smooth"}); },60);
