@@ -100,6 +100,13 @@ FAUNA.forEach(function(f){
   recompensa:"registro en el compendio; 100 de 255 para el 100 %."}));
 });
 
+/* Ficha leída en el stream COMPENDIO 34:38-39:38: caimán albino
+   encontrado en mi partida (también en estadísticas). */
+(function(){var it=ani[1];if(!it)return;it.estado="probado";
+ it.imagen="media/fichas/animales-caiman-cabeza-clara.svg";
+ it.d="📸 Ficha del compendio (stream 34:38-39:38): CAIMÁN AMERICANO ALBINO leído y confirmado en pantalla, encontrado en mi partida ✅. "+it.d.replace("🧪 por probar / SIN DESCUBRIR hasta verlo en directo.","✅ probado en mi partida.");
+ it.busca=(it.busca+" compendio caiman americano albino encontrado").toLowerCase();})();
+
 /* ===== VEHÍCULOS punto por punto (compendio 558) ===== */
 /* Bloques compendio 4:04-9:58, 9:58-12:38, 12:38-15:28, 15:28-18:28, 18:28-20:58 y 20:58-24:08 (capturas pantalla completa):
    Cupés, Bólidos, Todoterrenos, Camionetas, Sedanes y Deportivos leídos.
@@ -140,6 +147,11 @@ renombrar(arm,53+8,"NAVAJA AUTOMÁTICA");renombrar(arm,53+9+127,"ES9 DE DUVAL");
  it.d="📸 Ficha del compendio (stream 30:08-34:38): "+p[1]+" leída y confirmada en pantalla. "+it.d;
  it.busca=(it.busca+" compendio "+p[1]).toLowerCase();
 });
+
+/* Ficha leída en el stream COMPENDIO 34:38-39:38 (variante 61/130). */
+(function(){var it=arm[53+9+60];if(!it)return;
+ it.d="📸 Ficha del compendio (stream 34:38-39:38): SUPER400 HOSTIL leída y confirmada en pantalla. "+it.d;
+ it.busca=(it.busca+" compendio super400 hostil").toLowerCase();})();
 
 /* ===== EQUIPO (total no enseñado en la grabación) ===== */
 var equi=[{t:"🎒 Equipo · total por confirmar en el compendio",grupo:"🎒 Equipo",estado:"por-probar",
