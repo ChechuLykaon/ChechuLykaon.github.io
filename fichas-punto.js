@@ -101,7 +101,8 @@ FAUNA.forEach(function(f){
 });
 
 /* ===== VEHÍCULOS punto por punto (compendio 558) ===== */
-var VEH=[["Cupés",18,["ÜBERMACHT APOC"]],["Bólidos",26,["BRAVADO GAUNTLET PERSONALIZADO (1969)","ALBANY MANANA (1977)"]],
+/* Bloque compendio 4:04-9:58 (capturas pantalla completa): Cupés y Bólidos leídos. */
+var VEH=[["Cupés",18,["DECLASSE AKANE","ÜBERMACHT APOC","ÜBERMACHT CYPHER","OBEY 8F DRAFTER","ANNIS ELEGY (1990)","KARIN FUTO (1985)","MAIBATSU PENUMBRA FF (1997)"]],["Bólidos",26,["BRAVADO GAUNTLET PERSONALIZADO (1969)","ALBANY MANANA (1977)","VAPID GANADO (1970)"]],
  ["Camionetas",17,["KARIN CONTENDER"]],["Deportivos",13,["COCHE DE KIT REYNOLDS"]],["Furgonetas",14,["VAPID SHIFTER"]],
  ["Motos y otros",29,["DINKA VERUS"]],["De servicio · Camiones",6,[]],["De servicio · Emergencias",7,["AMBULANCIA DECLASSE"]],
  ["De servicio · Transporte",6,["TAXI ACUÁTICO HULLS"]],["Barro",6,["DOMINATOR BUGGY (1967) DE WYMAN"]],["Monísimos",16,[]]];
