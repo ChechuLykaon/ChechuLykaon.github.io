@@ -33,5 +33,15 @@
       "purpose": "maskable"
     }
   ],
+  "categories": [
+    "entertainment",
+    "games"
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://chechulykaon.github.io/manifest.webmanifest"
+    }
+  ],
   "prefer_related_applications": false
 }
