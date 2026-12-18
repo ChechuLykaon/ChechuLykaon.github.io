@@ -101,14 +101,14 @@ FAUNA.forEach(function(f){
 });
 
 /* ===== VEHÍCULOS punto por punto (compendio 558) ===== */
-/* Bloques compendio 4:04-9:58 y 9:58-12:38 (capturas pantalla completa):
+/* Bloques compendio 4:04-9:58, 9:58-12:38 y 12:38-15:28 (capturas pantalla completa):
    Cupés, Bólidos, Todoterrenos, Camionetas, Sedanes y Deportivos leídos.
    Todoterrenos: total de clase aún no leído, sus nombres van en el resto
    sin inventar total. */
 var VEH=[["Cupés",18,["DECLASSE AKANE","ÜBERMACHT APOC","ÜBERMACHT CYPHER","OBEY 8F DRAFTER","ANNIS ELEGY (1990)","KARIN FUTO (1985)","MAIBATSU PENUMBRA FF (1997)"]],["Bólidos",26,["BRAVADO GAUNTLET PERSONALIZADO (1969)","ALBANY MANANA (1977)","VAPID GANADO (1970)","CLASSIQUE STALLION (1968)","VAPID STANIER (1955)"]],
  ["Camionetas",17,["KARIN CONTENDER","BRAVADO BISON 900 (1995)","KARIN REBEL (1984)","DECLASSE WALTON (1981)"]],
  ["Sedanes",29,["BF GRETA","COIL RAIDEN","WILLARD TRANSIENT"]],
- ["Deportivos",13,["COCHE DE KIT REYNOLDS","INVETERO COQUETTE D10"]],["Furgonetas",14,["VAPID SHIFTER"]],
+ ["Deportivos",13,["COCHE DE KIT REYNOLDS","INVETERO COQUETTE D10","PFISTER NEON","PICCIA FURIA","GRANFORMA ZORRUSSO"]],["Furgonetas",14,["VAPID SHIFTER","VAPID RUMPO"]],
  ["Motos y otros",29,["DINKA VERUS"]],["De servicio · Camiones",6,[]],["De servicio · Emergencias",7,["AMBULANCIA DECLASSE"]],
  ["De servicio · Transporte",6,["TAXI ACUÁTICO HULLS"]],["Barro",6,["DOMINATOR BUGGY (1967) DE WYMAN"]],["Monísimos",16,[]]];
 var veh=[],vehTotal=0;
@@ -116,7 +116,7 @@ VEH.forEach(function(v){vehTotal+=v[1];
  veh=veh.concat(serie("🚗 "+v[0]+" · "+v[1],v[0],v[1],{nombres:v[2],imagen:IMG.veh,
   como:"Cómo: localizarlo, conducirlo/registrarlo en el compendio; ubicación exacta por ubicar."}));});
 veh=veh.concat(serie("🚗 Otras clases del compendio · "+(558-vehTotal),"Otras clases por confirmar",558-vehTotal,{imagen:IMG.veh,
- nombres:["BF BANDITO (1977) · Todoterrenos","MER-CAN OUTLAW · Todoterrenos"],
+ nombres:["BF BANDITO (1977) · Todoterrenos","MER-CAN OUTLAW · Todoterrenos","DECLASSE GRANGER · Todoterrenos","CANIS KAMACHO · Todoterrenos"],
  como:"Cómo: clase exacta por confirmar en el compendio en directo; no se inventa el nombre."}));
 
 /* ===== ARMAS Y VARIANTES punto por punto ===== */
