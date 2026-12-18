@@ -505,20 +505,10 @@
     <p class="nota">Totales y requisitos del 100 % reescritos con mis palabras y marcados 🧪 por probar hasta verificarlos en mi partida. <strong>Tu marca se guarda en tu navegador</strong> (nadie más la ve); mi progreso verificado va aparte, en verde ✅. Clasificación: 1 Robos · 2 Coleccionables · 3 Propiedades · 4 Vehículos · 5 Otros · 6 Progreso.</p>
     <div class="puerta" id="puerta-miembros">
       <h3>🔒 Verificador solo para miembros de LA CUEVA DE CHECHULYKAON</h3>
-      <p><strong>La información es pública:</strong> el mapa, los 156 descubrimientos, la guía y radio/TV se ven sin iniciar sesión ni código. <strong>El verificador es para la comunidad:</strong> marcar lo encontrado y tu progreso personal son solo para miembros de LA CUEVA DE CHECHULYKAON. Entra con tu cuenta de Discord y comprobamos tu membresía al momento.</p>
+      <p><strong>La información es pública:</strong> el mapa, los 156 descubrimientos, la guía y radio/TV se ven sin iniciar sesión. <strong>El verificador es para la comunidad:</strong> marcar lo encontrado y tu progreso personal son solo para miembros de LA CUEVA DE CHECHULYKAON. Entra con tu cuenta de Discord y comprobamos tu membresía al momento.</p>
       <div class="fila"><a class="boton" id="login-discord" href="#">💬 Entrar con Discord</a>
       <a class="boton" href="https://discord.com/invite/fPKGUQjU2H">Unirme a LA CUEVA DE CHECHULYKAON</a></div>
       <p class="error" id="discord-error" hidden></p>
-      <details>
-        <summary>¿Problemas con el login? Código de miembros (respaldo)</summary>
-        <form id="form-codigo">
-          <label for="codigo-miembro">Código de miembros</label>
-          <input id="codigo-miembro" type="text" autocomplete="off" placeholder="Pégalo aquí">
-          <div class="fila"><button type="submit">Desbloquear verificador</button>
-          <a class="boton" href="https://discord.com/invite/fPKGUQjU2H">💬 Unirme a LA CUEVA DE CHECHULYKAON</a></div>
-          <p class="error" id="codigo-error" hidden>Ese código no es. Revísalo en LA CUEVA DE CHECHULYKAON (Discord).</p>
-        </form>
-      </details>
       <form id="form-registro">
         <h3 style="margin-top:16px">📝 ¿Aún no eres miembro? Regístrate y entra</h3>
         <p>Formulario breve para presentarte: al enviarlo te llevamos a unirte al Discord. <strong>No se guarda en ningún servidor</strong> (esta web no tiene backend); solo queda en tu navegador. Nunca te pediremos contraseñas.</p>
@@ -599,16 +589,8 @@
   function coincide(texto,q){return q.split(/\s+/).every(function(t){return norm(texto).indexOf(t)!==-1;});}
   function $(id){return document.getElementById(id);}
 
-  /* ===== Puerta de miembros: login Discord + código de respaldo ===== */
-  var HASH_MIEMBRO = "c7cea53495f7d45d469cd235ae450e01352f6632b7797b25b0fe6a0db9d09da9";
-  var CLAVE_MIEMBRO = "chechulykaon-miembro-v1";
+  /* ===== Puerta de miembros: solo login Discord ===== */
   var desbloqueado = false;
-  try { desbloqueado = localStorage.getItem(CLAVE_MIEMBRO) === HASH_MIEMBRO; } catch(e){}
-  function sha256(txt){
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)).then(function(buf){
-      return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
-    });
-  }
   function aplicarPuerta(){
     $("puerta-miembros").hidden = desbloqueado;
     $("puerta-abierta").hidden = !desbloqueado;
@@ -654,7 +636,7 @@
     try { esperado = sessionStorage.getItem("chechulykaon-oauth-state") || localStorage.getItem("chechulykaon-oauth-state"); } catch(e){}
     history.replaceState(null,"",location.pathname+location.search+"#verificador");
     var puerta=$("verificador"); if(puerta&&puerta.scrollIntoView) puerta.scrollIntoView();
-    if(params.get("error")){ errorDiscord("Etapa 1/4 · Discord devolvió un error ("+params.get("error")+"). Inténtalo de nuevo o usa el código de miembros."); return; }
+    if(params.get("error")){ errorDiscord("Etapa 1/4 · Discord devolvió un error ("+params.get("error")+"). Inténtalo de nuevo."); return; }
     if(!token){ errorDiscord("Etapa 1/4 · Discord volvió sin autorización. Pulsa «Entrar con Discord» y acepta en Discord."); return; }
     if(esperado && estado!==esperado){ errorDiscord("Etapa 1/4 · La vuelta de Discord no coincidió con este navegador (puede pasar si empezaste en otra app). Pulsa «Entrar con Discord» otra vez desde aquí."); return; }
     etapaDiscord("Etapa 2/4 · Vuelta de Discord recibida. Consultando tu cuenta…");
@@ -687,20 +669,13 @@
         $("discord-error").hidden=true;
         refrescarTodo();
       } else errorDiscord("Etapa 4/4 · Tu cuenta de Discord aún no está en LA CUEVA DE CHECHULYKAON. Únete con el botón de abajo y vuelve a entrar.");
-    }).catch(function(e){ errorDiscord((e&&e.message?e.message:"Discord no respondió")+". Inténtalo de nuevo o usa el código de miembros."); });
+    }).catch(function(e){ errorDiscord((e&&e.message?e.message:"Discord no respondió")+". Inténtalo de nuevo."); });
   }
   $("cerrar-sesion").addEventListener("click",function(){
-    try{localStorage.removeItem(CLAVE_SESION);localStorage.removeItem(CLAVE_MIEMBRO);}catch(e){}
+    try{localStorage.removeItem(CLAVE_SESION);}catch(e){}
     desbloqueado=false; $("sesion-usuario").textContent=""; refrescarTodo();
   });
   aplicarSesion(); procesarRetornoDiscord();
-  $("form-codigo").addEventListener("submit",function(e){
-    e.preventDefault();
-    sha256($("codigo-miembro").value.trim().toLowerCase()).then(function(h){
-      if(h===HASH_MIEMBRO){ desbloqueado=true; try{localStorage.setItem(CLAVE_MIEMBRO,h);}catch(err){} refrescarTodo(); }
-      else $("codigo-error").hidden=false;
-    });
-  });
   $("form-registro").addEventListener("submit",function(e){
     e.preventDefault();
     try{localStorage.setItem("chechulykaon-registro-v1",JSON.stringify({

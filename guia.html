@@ -274,12 +274,11 @@
   leerMarcas();
   function guardarMarcas(){ try{ localStorage.setItem(CLAVE,JSON.stringify(marcas)); }catch(e){} }
   function guardarJesus(){ try{ localStorage.setItem(CLAVE_JESUS,JSON.stringify(marcasJesus)); }catch(e){} }
-  /* Misma puerta de miembros que el mapa: sesión Discord o código guardado. */
+  /* Misma puerta de miembros que el mapa: solo sesión Discord. */
   var desbloqueado=false;
   try{
     var ses=JSON.parse(localStorage.getItem("chechulykaon-discord-sesion-v1")||"null");
-    desbloqueado=!!(ses&&ses.miembro&&ses.expira>Date.now())
-      || localStorage.getItem("chechulykaon-miembro-v1")==="c7cea53495f7d45d469cd235ae450e01352f6632b7797b25b0fe6a0db9d09da9";
+    desbloqueado=!!(ses&&ses.miembro&&ses.expira>Date.now());
   }catch(e){}
   function slug(t){return norm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);}
   function claveDe(s,it){ return it.mapa ? "desc-"+it.mapa : "guia-"+s.id+"-"+slug(it.t); }
