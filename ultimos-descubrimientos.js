@@ -15,6 +15,14 @@
     '.ultimo-card .ultimo-titulo{display:block;font-weight:800;font-size:15px;line-height:1.35}',
     '.ultimo-card .ultimo-meta{display:block;font-size:12.5px;color:var(--muted,#E9CDB4);margin-top:3px;line-height:1.45}',
     '.ultimo-card .ultimo-fecha{color:#F7ACB2;font-weight:800}',
+    /* Variante cuadrícula (home, bajo las redes): bloques en 2 columnas,
+       el más reciente a ancho completo arriba (1 + 2 + 2). */
+    '.ultimos-desc[data-ultimos-cuadricula] .ultimos-lista{grid-template-columns:repeat(2,minmax(0,1fr))}',
+    '.ultimos-desc[data-ultimos-cuadricula] .ultimo-card{flex-direction:column;align-items:stretch;padding:10px}',
+    '.ultimos-desc[data-ultimos-cuadricula] .ultimo-card img{width:100%;height:104px;flex:none}',
+    '.ultimos-desc[data-ultimos-cuadricula] .ultimo-card:first-child{grid-column:1/-1}',
+    '.ultimos-desc[data-ultimos-cuadricula] .ultimo-card:first-child img{height:150px}',
+    '.ultimos-desc[data-ultimos-cuadricula] .ultimo-titulo{font-size:14px}',
     '@media (prefers-reduced-motion:reduce){.ultimo-card{transition:none}}'
   ].join('');
   var style = document.createElement('style');
