@@ -74,6 +74,15 @@
   .largo h3{font-size:20px;line-height:1.3}
   .largo .meta{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
   .largo a.ver{display:inline-flex;align-items:center;min-height:44px;color:var(--acento-suave);font-weight:800;text-decoration:none}
+
+  .fotos-lista{display:grid;gap:14px}
+  .foto-card{background:linear-gradient(150deg,rgba(248,149,168,.09),var(--card) 42%,rgba(206,132,158,.09));border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 0 18px rgba(206,132,158,.16)}
+  .foto-card a.foto{display:block}
+  .foto-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+  .foto-card .foto-txt{padding:10px 16px 12px}
+  .foto-card .meta{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .foto-card .autor{color:var(--acento-suave);font-weight:800}
+  .fotos-cta{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#D83B4C,#B92A3B);color:#fff;font-weight:800;text-decoration:none;border:1px solid rgba(255,255,255,.55)}
   footer{margin-top:32px;color:#D8BBA6;font-size:13px;line-height:1.7;text-align:center}
   footer a{color:var(--acento-suave);display:inline-flex;align-items:center;min-height:44px;padding:2px 6px}
   :focus-visible{outline:3px solid var(--acento-suave);outline-offset:3px}
@@ -135,6 +144,13 @@
   </section>
 
 
+  <section id="ultimas-fotografias" aria-label="Últimas fotografías GTA">
+    <h2>📸 Últimas fotografías GTA</h2>
+    <p class="intro">Las 3 últimas fotos del modo fotográfico subidas a #📸・modo-foto en LA CUEVA DE CHECHULYKAON. Se actualiza solo cuando entra una nueva; toca una foto para verla en grande.</p>
+    <div class="fotos-lista" id="fotografias"></div>
+    <a class="fotos-cta" href="https://discord.com/invite/fPKGUQjU2H" target="_blank" rel="noopener">💬 Sube la tuya en LA CUEVA DE CHECHULYKAON</a>
+  </section>
+
   <section id="comunidad" aria-label="Objetivo y reto de la comunidad">
     <h2>🎯 La comunidad</h2>
     <p class="intro">El objetivo que perseguimos juntos y el reto de cada semana en LA CUEVA DE CHECHULYKAON.</p>
@@ -161,6 +177,7 @@
 <script data-goatcounter="https://chechulykaon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="top-leonida-datos.js"></script>
 <script src="datos.js"></script>
+<script src="ultimas-fotos.js"></script>
 <script>
 (function () {
   function esc(s) {
@@ -248,6 +265,16 @@
       (meta ? '<p class="meta">' + esc(meta) + '</p>' : '') +
       '<a class="ver" href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener">▶️ Verlo en la plataforma roja</a></div></article>';
   }).join('') : '<p class="vacio">Todavía sin vídeos largos publicados.</p>';
+
+
+  /* --- Últimas fotografías GTA (ultimas-fotos.js, sincronizado con #modo-foto) --- */
+  var fotos = (window.ULTIMAS_FOTOS || []).slice(0, 3);
+  document.getElementById('fotografias').innerHTML = fotos.length ? fotos.map(function (f) {
+    return '<article class="foto-card"><a class="foto" href="' + esc(f.src) + '" target="_blank" rel="noopener" aria-label="Ver en grande: ' + esc(f.titulo) + '">' +
+      '<img src="' + esc(f.src) + '" alt="' + esc(f.titulo) + '" loading="lazy" decoding="async"></a>' +
+      '<div class="foto-txt"><p class="meta">📸 <span class="autor">' + esc(f.autor) + '</span>' +
+      (f.fecha ? ' · ' + esc(f.fecha) : '') + ' · #📸・modo-foto</p></div></article>';
+  }).join('') : '<p class="vacio">Todavía sin fotos en el canal.</p>';
 
   document.querySelectorAll('[data-youtube]').forEach(function (boton) {
     boton.addEventListener('click', function () {
