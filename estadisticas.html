@@ -1,1 +1,87 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estadísticas GTA VI · ChechuLykaonYT</title><meta name="description" content="Progreso y estadísticas de GTA VI: General, Jason y Lucía, y vehículos encontrados por categoría."><link rel="icon" href="favicon.svg"><style>:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--muted:#9da7b1;--accent:#f59e0b;--pink:#ff5da2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}header{position:sticky;top:0;background:rgba(13,17,23,.92);border-bottom:1px solid var(--line);z-index:5}nav{max-width:1100px;margin:auto;display:flex;gap:18px;align-items:center;padding:14px 20px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-weight:600}nav a:hover,nav a.activo{color:var(--accent)}.marca{color:var(--text)!important;font-size:20px;font-weight:800;margin-right:auto}main{max-width:1100px;margin:auto;padding:28px 20px 60px}h1{font-size:40px;margin:8px 0}h2{margin:34px 0 6px;color:var(--pink)}h3{margin:22px 0 8px;color:var(--accent)}.sub{color:var(--muted);max-width:760px;line-height:1.55}.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:24px 0}.tarjeta{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.tarjeta b{display:block;font-size:30px;color:var(--accent)}.tarjeta span{color:var(--muted)}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}.tabs button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}.tabs button.activo{background:var(--accent);color:#111;border-color:var(--accent)}table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}td{padding:10px 14px;border-top:1px solid var(--line)}tr:first-child td{border-top:0}td:last-child{text-align:right;font-weight:700;white-space:nowrap}.nota{color:var(--muted);font-size:14px;line-height:1.5;margin-top:26px}footer{border-top:1px solid var(--line);color:var(--muted);padding:24px 20px;text-align:center}</style></head><body><header><nav><a class="marca" href="index.html">ChechuLykaonYT</a><a href="index.html">Inicio</a><a href="codigos.html">Mapa</a><a href="guia.html">Guía</a><a href="top-leonida.html">Top Leonida</a><a href="radio-tv.html">Radio y TV</a><a class="activo" href="estadisticas.html">Estadísticas</a></nav></header><main><p class="sub">GTA VI · Mi progreso</p><h1>Estadísticas</h1><p class="sub">Datos de mi partida actualizados el 18 de diciembre de 2026, siguiendo la estructura oficial de menús del juego: General, Jason y Lucía, además de los vehículos encontrados por categoría.</p><div class="resumen"><div class="tarjeta"><b>45,5 %</b><span>Historia completada</span></div><div class="tarjeta"><b>70:38:45</b><span>Tiempo jugado</span></div><div class="tarjeta"><b>36/280</b><span>Vehículos llamativos encontrados</span></div><div class="tarjeta"><b>16/130</b><span>Variantes de arma únicas</span></div></div><div class="tabs" id="tabs"></div><div id="contenido"></div><p class="nota">Los valores marcados con «—» quedaron tapados en pantalla al capturar los datos y están pendientes de confirmar. La lista de vehículos por categoría se irá completando con los nombres descubiertos en cada clase.</p></main><footer>ChechuLykaonYT · Mapa y guía de GTA VI en español</footer><script src="estadisticas-datos.js"></script><script>const tabs=document.getElementById('tabs'),cont=document.getElementById('contenido');function mostrar(n){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('activo',b.textContent===n));cont.innerHTML=D[n].map(function(c){return '<h2>'+c[0]+'</h2>'+c[1].map(function(s){return (s[0]?'<h3>'+s[0]+'</h3>':'')+'<table>'+s[1].map(function(f){return '<tr><td>'+f[0]+'</td><td>'+f[1]+'</td></tr>'}).join('')+'</table>'}).join('')}).join('')}Object.keys(D).forEach(function(n,i){const b=document.createElement('button');b.textContent=n;b.onclick=function(){mostrar(n)};tabs.appendChild(b);if(i===0)mostrar(n)});</script></body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estadísticas GTA VI · ChechuLykaon YT</title>
+<meta name="description" content="Mi progreso en GTA VI: historia, vehículos, armas, animales, coleccionables y actividades por categorías oficiales.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://chechulykaon.github.io/estadisticas.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Passion+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#1F151A;--ciruela:#423643;--texto:#FDEFE3;--rosa:#F895A8;--enlace:#F7ACB2;--coral:#F49B84;--crema:#F5D9C1;--malva:#CE849E;--cta:#D83B4C}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#423643,#1F151A 60%);color:var(--texto);font-family:Poppins,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px 16px 40px}h1{font-family:"Passion One",sans-serif;font-size:clamp(34px,7vw,58px);letter-spacing:1px;text-align:center;margin:10px 0 4px;background:linear-gradient(90deg,#F895A8,#F49B84,#F5D9C1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--crema);margin:0 auto 18px;max-width:640px}
+.webs-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px auto}
+.webs-nav a{color:var(--texto);text-decoration:none;border:1px solid var(--malva);border-radius:999px;padding:9px 14px;font-weight:700;background:rgba(66,54,67,.55)}
+.webs-nav a:hover{border-color:var(--rosa);box-shadow:0 0 18px rgba(248,149,168,.45)}
+.webs-nav a[aria-current="page"]{background:linear-gradient(135deg,#D83B4C,#B92A3B);border-color:#fff}
+.perfil-chechu{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 auto 10px;text-align:center}
+.perfil-nombre{display:inline-flex;align-items:center;gap:8px}.perfil-chechu img{width:34px;height:34px;border-radius:50%;border:2px solid var(--rosa)}
+.redes-iconos{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.perfil-chechu a.red{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--texto);background:linear-gradient(135deg,#D83B4C,#B92A3B);border:1px solid rgba(255,255,255,.55)}
+.perfil-chechu a.red svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.perfil-chechu a.red svg .f{fill:currentColor;stroke:none}
+.instalar-app-zona{text-align:center;margin:8px 0}.instalar-app{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(135deg,#D83B4C,#B92A3B);color:#fff;font-weight:800;cursor:pointer}
+.hero{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;background:rgba(66,54,67,.45);border:1px solid var(--malva);border-radius:22px;padding:20px;margin:16px 0}
+.anillo{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#F895A8 0 45.5%,rgba(255,255,255,.12) 45.5% 100%)}
+.anillo div{width:116px;height:116px;border-radius:50%;background:#1F151A;display:grid;place-items:center;text-align:center}
+.anillo b{font-size:26px;display:block}.anillo span{font-size:12px;color:var(--crema)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;flex:1;min-width:260px}
+.kpi{background:rgba(31,21,26,.65);border:1px solid rgba(206,132,158,.6);border-radius:16px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:22px;color:var(--rosa)}.kpi span{font-size:12px;color:var(--crema)}
+.buscador{width:100%;padding:13px 16px;border-radius:999px;border:1px solid var(--malva);background:#1F151A;color:var(--texto);font-size:16px;margin:8px 0 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.tabs button{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--malva);background:rgba(66,54,67,.55);color:var(--texto);font-weight:700;cursor:pointer}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,#D83B4C,#B92A3B);border-color:#fff}
+details{background:rgba(66,54,67,.4);border:1px solid rgba(206,132,158,.55);border-radius:16px;margin:10px 0;padding:6px 14px}
+summary{cursor:pointer;font-weight:800;padding:10px 0;color:var(--crema)}
+h3{color:var(--rosa);margin:14px 0 6px}
+.fila{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed rgba(206,132,158,.3)}
+.fila b{color:#fff;white-space:nowrap}.barra{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#F895A8,#F49B84)}
+.nota{text-align:center;color:var(--crema);font-size:14px}footer{text-align:center;color:var(--crema);padding:24px 12px}
+:focus-visible{outline:3px solid #F7ACB2;outline-offset:2px}::selection{background:#D83B4C;color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<nav class="webs-nav" aria-label="Webs de ChechuLykaon YT"><a href="index.html">🏠 Inicio</a><a href="codigos.html">🗺️ Mapa interactivo</a><a href="guia.html">📖 Guía</a><a href="radio-tv.html">📻📺 Radio y TV</a><a href="top-leonida.html">🏆 Top Leonida</a><a href="estadisticas.html" aria-current="page">📊 Estadísticas</a></nav>
+<div class="perfil-chechu"><span class="perfil-nombre"><img src="media/avatar.svg" width="256" height="256" alt="ChechuLykaon YT"><strong>ChechuLykaon YT</strong></span><span class="redes-iconos"><a class="red" href="https://www.instagram.com/chechulykaonyt/" aria-label="Seguirme en Instagram" title="Seguirme en Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="f" cx="17.2" cy="6.8" r="1.3"/></svg></a><a class="red" href="https://www.threads.net/@chechulykaonyt" aria-label="Seguirme en Threads" title="Seguirme en Threads"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M15.2 12c0 1.8 1 2.8 2.3 2.8 1.6 0 2.5-1.5 2.5-3.6C20 6.6 16.4 3.5 12 3.5S4 7.3 4 12s3.6 8.5 8 8.5c2.6 0 4.9-1.2 6.4-3.1"/></svg></a><a class="red" href="https://www.youtube.com/@ChechuLykaonYT?sub_confirmation=1" aria-label="Suscribirse en la plataforma roja" title="Suscribirse en la plataforma roja"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="f" d="M10 9.3v5.4l4.8-2.7z"/></svg></a><a class="red" href="https://www.tiktok.com/@chechulykaonyt" aria-label="Seguirme en TikTok" title="Seguirme en TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18.5a3.5 3.5 0 1 1-3.5-3.5c.4 0 .8.1 1.2.2"/><path d="M9 18.5V5c.6 2.8 2.6 4.8 5.5 5.2"/><path d="M14.5 5c.3 1.6 1.4 2.9 3 3.4"/></svg></a><a class="red" href="https://www.twitch.tv/chechulykaonyt" aria-label="Seguirme en la plataforma morada" title="Seguirme en la plataforma morada"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h15v9.5L16.5 17H12l-2.8 2.8V17H5z"/><path d="M10 8v3.5M15 8v3.5"/></svg></a><a class="red" href="https://discord.com/invite/fPKGUQjU2H" aria-label="Unirme a LA CUEVA DE CHECHULYKAON en Discord" title="Unirme a LA CUEVA DE CHECHULYKAON en Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6.5C7.5 5 16.5 5 19 6.5c1 3.5 1 7.5.2 11-1.6 1.2-3.4 1.9-5.2 2.2l-.8-1.6c-1 .3-2.4.3-3.4 0l-.8 1.6c-1.8-.3-3.6-1-5.2-2.2C4 14 4 10 5 6.5z"/><circle class="f" cx="9" cy="12.5" r="1.4"/><circle class="f" cx="15" cy="12.5" r="1.4"/></svg></a><a class="red" href="index.html" aria-label="Perfil y enlaces" title="Perfil y enlaces"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1.5 1.5"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1.5-1.5"/></svg></a></span></div>
+<div class="instalar-app-zona"><button type="button" id="instalar-app" class="instalar-app" hidden>📱 Instalar la app</button></div>
+<h1>📊 MI PROGRESO EN LEONIDA</h1>
+<p class="sub">Datos de mi partida actualizados el 18 de diciembre de 2026, con la estructura oficial de categorías del juego. Lo tapado o no enseñado queda 🧪 por probar, sin inventar.</p>
+<section class="hero"><div class="anillo" role="img" aria-label="Historia completada 45,5 por ciento"><div><p><b>45,5 %</b><span>Historia</span></p></div></div>
+<div class="kpis">
+<div class="kpi"><b>70:38:45</b><span>Tiempo jugado</span></div>
+<div class="kpi"><b>36/280</b><span>Vehículos llamativos</span></div>
+<div class="kpi"><b>16/130</b><span>Armas únicas</span></div>
+<div class="kpi"><b>✅</b><span>Tesoros de Kenton</span></div>
+<div class="kpi"><b>602</b><span>Tiendas encontradas</span></div>
+<div class="kpi"><b>15</b><span>Atracos juntos</span></div>
+</div></section>
+<input class="buscador" id="buscar" type="search" placeholder="🔎 Buscar en mis estadísticas…" aria-label="Buscar en estadísticas">
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="contenido"></div>
+<p class="nota">🗺️ Cada descubrimiento con su captura y clip está en el <a href="codigos.html" style="color:var(--enlace)">mapa interactivo</a> · 📖 Y el camino al 100 % en la <a href="guia.html" style="color:var(--enlace)">guía</a>.</p>
+</main><footer>Hecho con cariño desde Vallekas disfrutando del mundo paralelo de Leonida</footer>
+<script src="estadisticas-datos.js"></script>
+<script>
+const tabs=document.getElementById('tabs'),cont=document.getElementById('contenido'),buscar=document.getElementById('buscar');
+let actual=Object.keys(D)[0];
+function barra(v){const m=String(v).match(/^([\d.,]+)\s*\/\s*([\d.,]+)$/);if(!m)return '';const p=Math.min(100,parseFloat(m[1].replace(',','.'))/parseFloat(m[2].replace(',','.'))*100);return '<div class="barra"><i style="width:'+p+'%"></i></div>';}
+function render(){
+  tabs.innerHTML=Object.keys(D).map(k=>'<button role="tab" aria-selected="'+(k===actual)+'" data-k="'+k+'">'+k+'</button>').join('');
+  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{actual=b.dataset.k;render();});
+  const q=buscar.value.trim().toLowerCase();let html='';
+  for(const [grupo,subs] of D[actual]){
+    let g='';
+    for(const [sub,filas] of subs){
+      const fs=filas.filter(([n,v])=>!q||(n+' '+v+' '+sub+' '+grupo).toLowerCase().includes(q));
+      if(fs.length)g+='<h3>'+sub+'</h3>'+fs.map(([n,v])=>'<div class="fila"><span>'+n+'</span><b>'+v+'</b></div>'+barra(v)).join('');
+    }
+    if(g)html+='<details '+(q?'open':'')+'><summary>'+grupo+'</summary>'+g+'</details>';
+  }
+  cont.innerHTML=html||'<p class="nota">Sin resultados para esa búsqueda.</p>';
+}
+buscar.addEventListener('input',render);render();
+</script>
+<script data-goatcounter="https://chechulykaon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="directo.js" defer></script><script src="instalar-app.js" defer></script>
+</body></html>

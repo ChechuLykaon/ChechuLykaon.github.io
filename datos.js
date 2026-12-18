@@ -2887,7 +2887,7 @@ window.CHECKLIST = [
    {nombre:"Arte urbano AHOL", conseguido:null, total:112, estado:"por-probar", nota:"Arte callejero repartido por Vice City que se registra escaneándolo con WAiNK. Por probar."},
    {nombre:"Relojes de lujo", conseguido:null, total:34, estado:"por-probar", nota:"En mansiones y apartamentos; con 10 y 20 se desbloquearían trucos de hora tras la historia. Por probar."},
    {nombre:"Meditaciones", conseguido:null, total:18, estado:"por-probar", nota:"18 meditaciones en 10 sitios; el 100 % pide 15 y meditar en todos da trofeo. 2 puntos meditados en directo ✅, resto por probar."},
-   {nombre:"Tesoros de Kenton", conseguido:null, total:45, estado:"por-probar", nota:"7 colecciones de pecios; el 100 % pide 5 y Kenton paga por los tesoros. Santa Sierra completada y santo de marfil 3/7 ✅, resto por probar."},
+   {nombre:"Tesoros de Kenton", conseguido:45, total:45, estado:"conseguido", nota:"✅ Completados en mi partida (verificado en mi compendio el 18/12/2026). 7 colecciones de pecios; el 100 % pide 5 y Kenton paga por los tesoros."},
    {nombre:"Descubrimientos submarinos", conseguido:null, total:33, estado:"por-probar", nota:"Se registran buceando cerca de cada hallazgo. Por probar."},
    {nombre:"Revistas, libros y cómics", conseguido:null, total:27, estado:"por-probar", nota:"27 lecturas más 7 intercambios de libros; entre ambos, el 100 % pide 30 de 34. Por probar."},
    {nombre:"Animales por observar", conseguido:null, total:255, estado:"por-probar", nota:"Especies que se registran observándolas, sin matarlas; el 100 % pide 100. Por probar."}]},
@@ -2896,19 +2896,25 @@ window.CHECKLIST = [
    {nombre:"Camionetas", conseguido:13, total:17, estado:"conseguido"},
    {nombre:"Industriales", conseguido:3, total:6, estado:"conseguido"},
    {nombre:"Deportivos", conseguido:1, total:13, estado:"conseguido"},
+   {nombre:"Vehículos llamativos encontrados", conseguido:36, total:280, estado:"conseguido", nota:"36/280 verificado en mi compendio el 18/12/2026; 12 vehículos registrados."},
    {nombre:"Resto de clases", conseguido:null, total:null, estado:"pendiente"}]},
  {seccion:"armas", icono:"🔫", titulo:"Armas", items:[
-   {nombre:"Armerías y armas escondidas", conseguido:4, total:null, estado:"conseguido"}]},
+   {nombre:"Armerías y armas escondidas", conseguido:4, total:null, estado:"conseguido"},
+   {nombre:"Variantes de arma únicas (legendarias)", conseguido:16, total:130, estado:"conseguido", nota:"16/130 verificado en mi compendio el 18/12/2026."}]},
  {seccion:"tiendas-servicios", icono:"🏪", titulo:"Tiendas y servicios", items:[
-   {nombre:"Tiendas visitadas", conseguido:9, total:null, estado:"conseguido"}]},
+   {nombre:"Tiendas encontradas", conseguido:602, total:null, estado:"conseguido", nota:"602 tiendas encontradas y 14 talleres, verificado en mi compendio el 18/12/2026."},
+   {nombre:"Talleres encontrados", conseguido:14, total:null, estado:"conseguido"}]},
  {seccion:"actividades-negocios", icono:"🏋️", titulo:"Actividades y negocios", items:[
-   {nombre:"Actividades probadas", conseguido:13, total:null, estado:"conseguido"}]},
+   {nombre:"Actividades probadas", conseguido:13, total:null, estado:"conseguido"},
+   {nombre:"Suscripciones a gimnasios", conseguido:2, total:8, estado:"conseguido", nota:"2/8 y 60 ejercicios de gimnasio completados, verificado el 18/12/2026."},
+   {nombre:"Meditaciones", conseguido:6, total:18, estado:"conseguido", nota:"6 meditaciones verificadas en mi compendio el 18/12/2026; resto por probar."}]},
  {seccion:"secretos-guinos", icono:"👀", titulo:"Secretos y guiños", items:[
    {nombre:"Guiños encontrados", conseguido:12, total:null, estado:"conseguido"}]},
  {seccion:"botin-dinero", icono:"💵", titulo:"Botín y dinero", items:[
    {nombre:"Botines recogidos", conseguido:5, total:null, estado:"conseguido"}]},
  {seccion:"misiones", icono:"🎬", titulo:"Misiones e historia", items:[
-   {nombre:"Misiones completadas", conseguido:null, total:null, estado:"pendiente"}]},
+   {nombre:"Historia completada", conseguido:45.5, total:100, estado:"conseguido", nota:"45,5 % de historia, 70:38:45 jugadas, 15 atracos juntos y 11 operaciones de banda juntos (verificado el 18/12/2026)."},
+   {nombre:"Garajes adquiridos", conseguido:3, total:21, estado:"conseguido"}]},
  {seccion:"trucos", icono:"🎮", titulo:"Trucos de mando PS5", items:[
    {nombre:"Trucos probados en mi partida", conseguido:null, total:null, estado:"por-probar"}]}
 ];
