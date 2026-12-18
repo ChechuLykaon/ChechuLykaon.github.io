@@ -738,6 +738,20 @@ window.GUIA = [
     "estado": "por-probar",
     "loc": "📍 Vice City y capitales de condado · sin punto fijo",
     "mapa": "parque-bomberos"
+   },
+   {
+    "t": "Opium Nights Hotel",
+    "d": "Hotel de cuatro estrellas con terraza y piscina explorables, probado en mi partida el 18/12/2026.",
+    "estado": "probado",
+    "loc": "📍 Vice City en mi partida · zona exacta por ubicar",
+    "mapa": "opium-nights-hotel"
+   },
+   {
+    "t": "Tienda de zapatillas y cajero callejero",
+    "d": "Calzado retro, de baloncesto y de entrenamiento probable en tienda, y cajero rojo en pared de ladrillo para ingresar y retirar sin ir al banco. Probado en mi partida el 18/12/2026.",
+    "estado": "probado",
+    "loc": "📍 Calles de Vice City en mi partida · zona exacta por ubicar",
+    "mapa": "tienda-zapatillas-baloncesto"
    }
   ]
  },
@@ -782,10 +796,10 @@ window.GUIA = [
    },
    {
     "t": "Arcade, billar y bolera",
-    "d": "Recreativas, billar y bolera para minijuegos: en mi partida vi la bolera Kingpin de Port Gellhorn (solo aviso, por visitar) y el arcade de caza Bang! For Your Buck.",
-    "estado": "por-probar",
-    "loc": "📍 Port Gellhorn en mi partida · resto por Leonida",
-    "mapa": "bolera-kingpin"
+    "d": "Recreativas, billar y bolera para minijuegos: en mi partida probé el billar de una terraza de apartamento, vi la bolera Kingpin de Port Gellhorn y el arcade de caza Bang! For Your Buck.",
+    "estado": "probado",
+    "loc": "📍 Terraza de apartamento en mi partida · zona por ubicar",
+    "mapa": "billar-terraza-apartamento"
    },
    {
     "t": "Deportes y clubs",
