@@ -1045,7 +1045,7 @@
      (ids verificados contra GUIA+ACTIVIDADES+FICHAS_PUNTO). */
   var GUIA_POR_SUB={"cajas-fuertes":"secretos-botin","landmark":"curiosidades","murales":"coleccionables","ropa":"tiendas-servicios","armerias":"armas-punto","veh-destacados":"vehiculos-punto","robos-relampago":"secretos-botin","garajes":"vehiculos-punto","caza":"animales-punto","kenton":"secretos-botin","pesca":"pesca","armas-unicas":"armas-punto","veh-moses":"vehiculos-punto","veh-compendio":"vehiculos-punto","tiendas-servicios":"tiendas-servicios","golf":"golf","drones":"drones","easter-eggs":"curiosidades","veh-pay-n-spray":"vehiculos-punto","operaciones-ilegales":"secretos-botin","meditacion":"meditacion","peristas":"dinero","veh-talleres-mod":"vehiculos-punto","carreras":"carreras","peluquerias":"tiendas-servicios","electronica":"tiendas-servicios","hospitales":"tiendas-servicios","campos-tiro":"campos-de-tiro","secretos":"secretos-botin","cajeros":"dinero","animales":"animales-punto","gimnasios":"gimnasios","cafeterias":"tiendas-servicios"};
   var GUIA_POR_GRUPO={robos:"secretos-botin",coleccionables:"coleccionables",vehiculos:"vehiculos-punto",propiedades:"tiendas-servicios",otros:"curiosidades"};
-  function enlaceGuia(sub,grupo,hash){return "guia.html?v=20261218d#"+(hash||GUIA_POR_SUB[sub]||GUIA_POR_GRUPO[grupo]||"curiosidades");}
+  function enlaceGuia(sub,grupo,hash){return "guia.html?v=20261218e#"+(hash||GUIA_POR_SUB[sub]||GUIA_POR_GRUPO[grupo]||"curiosidades");}
   /* hash exacto: desc-<id> (ficha del descubrimiento), lugar-<nombre>
      (landmark con correspondencia) u objetivo-<sub>; guia.html lo resuelve
      abriendo la ficha exacta o, si no existe, su sección desplegada. */
@@ -1107,6 +1107,9 @@
     return h;
   }
   var fichaId=null;
+  /* La caja de atribución expandida no debe quedar tapada por la ficha:
+     al abrir cualquier ficha se colapsa a su botón compacto. */
+  function colapsarAtribucion(){var a=document.querySelector("#mapa-3d .maplibregl-ctrl-attrib");if(a)a.classList.remove("maplibregl-compact-show");}
   function abrirFicha(id,opciones){
     var d=datos.filter(function(x){return x.id===id;})[0]; if(!d) return;
     opciones=opciones||{};
@@ -1117,7 +1120,7 @@
     if(opciones.reactivar&&soloPendientes&&encontrado(d)){soloPendientes=false;reRender=true;}
     fichaId=id;
     if(reRender){renderMapa();renderVerificador();}
-    var f=$("ficha"); f.innerHTML=fichaHTML(d,true); f.hidden=false;
+    var f=$("ficha"); f.innerHTML=fichaHTML(d,true); f.hidden=false; colapsarAtribucion();
     $("ficha-cerrar").addEventListener("click",cerrarFicha);
     if(history.replaceState) history.replaceState(null,"","#"+id);
     if(opciones.centrar&&d.x!=null&&d.y!=null&&typeof centrarEn==="function"){
@@ -2197,7 +2200,7 @@
       "<p><strong>Coordenadas del mundo:</strong> "+l[1]+" , "+l[2]+"</p>"+
       "<p>Lugar identificado por la comunidad de gta6map. Si lo pruebas en tu partida, puede convertirse en descubrimiento con captura y clip propios de ChechuLykaonYT.</p>"+
       '<div class="fila-ficha"><button type="button" data-centrar-landmark="'+px+","+py+'">🗺️ Centrar en el mapa</button></div>'+botonGuia("landmark","otros",(function(){var n=String(l[0]||"").split(",")[0].trim();return (n&&n.charAt(0)!=="?")?"lugar-"+encodeURIComponent(n):null;})());
-    f.hidden=false;
+    f.hidden=false; colapsarAtribucion();
     $("ficha-cerrar").addEventListener("click",cerrarFicha);
   }
   document.addEventListener("click",function(e){
@@ -2428,7 +2431,7 @@
           "<h3>"+esc(nombres[p.sub]||p.sub||"Objetivo")+"</h3>"+
           "<p>Punto de objetivo esquemático: marca la zona donde buscarlo, no la posición exacta. Aún por probar en la partida de ChechuLykaon YT.</p>"+
           botonGuia(p.sub,p.grupo,"objetivo-"+p.sub);
-        f.hidden=false;
+        f.hidden=false; colapsarAtribucion();
         $("ficha-cerrar").addEventListener("click",cerrarFicha);
       });
       /* 696 landmarks gta6map */
@@ -2439,7 +2442,7 @@
         paint:{"circle-radius":["interpolate",["linear"],["zoom"],2.5,2.4,3.6,3.4,5,4.4],
         "circle-color":"#fff","circle-opacity":0.95,
         "circle-stroke-width":1.3,"circle-stroke-color":"#1F151A"}});
-      mapa3d.addLayer({id:"landmarks-etiqueta",type:"symbol",source:"landmarks",minzoom:3.7,
+      mapa3d.addLayer({id:"landmarks-etiqueta",type:"symbol",source:"landmarks",minzoom:3.2,
         layout:{"text-field":["get","nombre"],"text-font":["Noto Sans Regular"],"text-size":11.5,"text-offset":[0,0.9],
         "text-anchor":"top","text-max-width":12,"text-allow-overlap":true,"text-ignore-placement":true,"symbol-sort-key":0,
         "text-pitch-alignment":"map","text-rotation-alignment":"map"},

@@ -328,6 +328,36 @@
        loc:"📍 En cualquier vehículo o a pie con auriculares · sin punto fijo", enlace:"radio-tv.html#como", busca:"sintonizar auriculares vehiculo coche directo stream musica licencia copyright"}
     ]
   }]);
+  /* Ficha exacta para CADA descubrimiento (regla de Chechu, 2026-12-18:
+     cada punto del mapa abre la ficha de la guía correspondiente).
+     Los descubrimientos que aún no tienen entrada con mapa:<id> en
+     GUIA/ACTIVIDADES/FICHAS_PUNTO reciben aquí su ficha, generada desde
+     sus propios datos de datos.js (título, zona, cómo, recompensa,
+     captura/clip propios y estado), en la sección de su categoría.
+     Sin inventar: lo que no conste va como por probar / sin punto fijo.
+     Así #desc-<id> siempre aterriza en la ficha desplegada (156/156). */
+  (function(){
+    var SUB_A_SECCION={"cajas-fuertes":"secretos-botin","landmark":"curiosidades","murales":"coleccionables","ropa":"tiendas-servicios","armerias":"armas-punto","veh-destacados":"vehiculos-punto","robos-relampago":"secretos-botin","garajes":"vehiculos-punto","caza":"animales-punto","kenton":"secretos-botin","pesca":"pesca","armas-unicas":"armas-punto","veh-moses":"vehiculos-punto","veh-compendio":"vehiculos-punto","tiendas-servicios":"tiendas-servicios","golf":"golf","drones":"drones","easter-eggs":"curiosidades","veh-pay-n-spray":"vehiculos-punto","operaciones-ilegales":"secretos-botin","meditacion":"meditacion","peristas":"dinero","veh-talleres-mod":"vehiculos-punto","carreras":"carreras","peluquerias":"tiendas-servicios","electronica":"tiendas-servicios","hospitales":"tiendas-servicios","campos-tiro":"campos-de-tiro","secretos":"secretos-botin","cajeros":"dinero","animales":"animales-punto","gimnasios":"gimnasios","cafeterias":"tiendas-servicios","botin":"secretos-botin","comida-rapida":"tiendas-servicios","gasolineras":"tiendas-servicios","actividades":"acrobacias-eventos","bares":"tiendas-servicios","eventos-random":"curiosidades","comida-callejera":"tiendas-servicios","pisos-francos":"tiendas-servicios"};
+    var GRUPO_A_SECCION={robos:"secretos-botin",coleccionables:"coleccionables",vehiculos:"vehiculos-punto",propiedades:"tiendas-servicios",otros:"curiosidades"};
+    var conFicha={};
+    secciones.forEach(function(s){ s.items.forEach(function(it){ if(it.mapa) conFicha[it.mapa]=true; }); });
+    var porSeccion={};
+    secciones.forEach(function(s){ porSeccion[s.id]=s; });
+    (window.DESCUBRIMIENTOS||[]).forEach(function(d){
+      if(conFicha[d.id]) return;
+      var sec=porSeccion[SUB_A_SECCION[d.sub]||GRUPO_A_SECCION[d.grupo]||"curiosidades"]||porSeccion["curiosidades"];
+      if(!sec) return;
+      sec.items.push({
+        t:d.titulo,
+        grupo:"📍 Descubrimientos del mapa",
+        estado:d.estado==="conseguido"?"probado":"por-probar",
+        d:d.como||d.donde||"Por probar en directo: aún sin datos propios de cómo conseguirlo.",
+        loc:"📍 "+(d.zona?(d.zona+(d.zonaPorProbar?" (zona por probar)":"")):"Zona por ubicar en directo · sin punto fijo"),
+        mapa:d.id,
+        busca:(d.titulo+" "+(d.zona||"")+" "+(d.subcategoria||"")+" descubrimiento mapa ficha").toLowerCase()
+      });
+    });
+  })();
   var BLOQUES = [
     {titulo:"🚀 Empezar sin perder nada", sub:"Lo que conviene saber antes de avanzar la historia.", ids:["dinero-cap1","perdibles"]},
     {titulo:"📈 Progresar y coleccionar", sub:"Dinero, coleccionables, vehículos y armas para ir a más.", ids:["coleccionables","coleccionables-punto","animales-punto","vehiculos-punto","armas-punto","equipo-punto","dinero","vehiculos-armas","tiendas-servicios","secretos-botin"]},
