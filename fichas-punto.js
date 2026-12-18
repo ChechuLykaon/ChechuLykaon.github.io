@@ -149,6 +149,26 @@ FAUNA.forEach(function(f){
  marcar(flam,"Vice City Flamingos — Jude Flores","Cromo del set Vice City Flamingos (24) leído en el compendio. ");
 })();
 
+/* Fichas leídas en el stream COMPENDIO 54:18-1:01:48 (captura pantalla
+   completa): cromo Anthony Herndon, Bailarinas del Jack of Hearts 4/36
+   y set Universo ED Comics. Confirmadas en pantalla ✅. */
+(function(){
+ function marcar(it,nombre,extra){if(!it)return;it.estado="probado";
+  it.t=it.t.replace(/SIN DESCUBRIR — [^·]+/,nombre+" ");
+  it.d="📸 Ficha del compendio (stream 54:18-1:01:48): "+nombre.toUpperCase()+" confirmado en pantalla, en mi partida ✅. "+(extra||"")+
+   it.d.replace("🧪 por probar / SIN DESCUBRIR hasta verlo en directo.","✅ probado en mi partida.");
+  it.busca=(it.busca+" compendio "+nombre+" encontrado").toLowerCase();}
+ /* Anthony Herndon: siguiente ficha SIN DESCUBRIR de Vice City Flamingos */
+ var flam=col.filter(function(it){return /SIN DESCUBRIR — Vice City Flamingos/.test(it.t)})[0];
+ marcar(flam,"Vice City Flamingos — Anthony Herndon","Cromo del set Vice City Flamingos (24) leído en el compendio. ");
+ /* Bailarinas del Jack of Hearts: 4/36 en mi partida */
+ var jack=col.filter(function(it){return /SIN DESCUBRIR — Bailarinas del Jack of Hearts/.test(it.t)}).slice(0,4);
+ jack.forEach(function(it,i){marcar(it,"Bailarinas del Jack of Hearts — cromo "+(i+1)+"/36","Set Bailarinas del Jack of Hearts: 4/36 en mi partida; nombre de esta bailarina por leer en el compendio. ");});
+ /* Universo ED Comics: set leído en el compendio */
+ var ed=col.filter(function(it){return /SIN DESCUBRIR — Universo ED Comics/.test(it.t)})[0];
+ marcar(ed,"Universo ED Comics — set descubierto","Set Universo ED Comics (36) leído en el compendio; cromos individuales por leer uno a uno. ");
+})();
+
 /* ===== VEHÍCULOS punto por punto (compendio 558) ===== */
 /* Bloques compendio 4:04-9:58, 9:58-12:38, 12:38-15:28, 15:28-18:28, 18:28-20:58 y 20:58-24:08 (capturas pantalla completa):
    Cupés, Bólidos, Todoterrenos, Camionetas, Sedanes y Deportivos leídos.

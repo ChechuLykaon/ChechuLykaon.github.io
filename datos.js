@@ -3014,7 +3014,7 @@ window.CHECKLIST = [
 // el progreso verificado de ChechuLykaon YT va aparte en el campo jesus de cada ítem.
 window.VERIFICADOR = [
  {id:"cromos", icono:"🃏", titulo:"Cromos y cartas", totalJuego:480, requisito:"100 %: 15 de 18 sets completos", nota:"Sublista por set (18 sets, 480 cartas): marca cada set al completarlo. Se recogen en edificios y cajas; venderlos en empeños no borra el progreso. En mi partida: lucha libre 3/12 ✅ y 1 de 18 series descubierta; resto 🧪 por probar.", items:[
-  {id:"cromos-flamingos", nombre:"Vice City Flamingos", total:24, nota:"Set de fútbol americano; localizaciones por ubicar en directo (la guía no las detalla)."},
+  {id:"cromos-flamingos", nombre:"Vice City Flamingos", total:24, jesus:"cromos de Jude Flores y Anthony Herndon leídos en el compendio ✅", nota:"Set de fútbol americano; localizaciones por ubicar en directo (la guía no las detalla)."},
   {id:"cromos-narcos", nombre:"Vice City Narcos", total:24, nota:"Set local de Vice City; localizaciones por ubicar en directo (la guía no las detalla)."},
   {id:"cromos-manatees", nombre:"Vice City Manatees", total:24, nota:"Set de béisbol/hockey; localizaciones por ubicar en directo (la guía no las detalla)."},
   {id:"cromos-vc-futbol", nombre:"Vice City Club de Fútbol", total:30},
@@ -3027,11 +3027,11 @@ window.VERIFICADOR = [
   {id:"cromos-lucha-libre", nombre:"Lucha libre clandestina", total:12, jesus:"3/12 recogido en mi partida ✅"},
   {id:"cromos-top-hooker", nombre:"America's Next Top Hooker", total:24},
   {id:"cromos-delights", nombre:"Bailarines del Delights", total:18},
-  {id:"cromos-jack-of-hearts", nombre:"Bailarinas del Jack of Hearts", total:36},
+  {id:"cromos-jack-of-hearts", nombre:"Bailarinas del Jack of Hearts", total:36, jesus:"4/36 en mi partida ✅ (compendio 54:18-1:01:48)"},
   {id:"cromos-nine1nine", nombre:"Bailarinas del NINE1NINE", total:36},
   {id:"cromos-ratface", nombre:"Leyendas de Ratface", total:36},
   {id:"cromos-right-wing", nombre:"Right Wing: el héroe de América", total:36},
-  {id:"cromos-ed-comics", nombre:"Universo ED Comics", total:36}]},
+  {id:"cromos-ed-comics", nombre:"Universo ED Comics", total:36, jesus:"set leído en el compendio ✅ (54:18-1:01:48); cromos por leer"}]},
  {id:"waink", icono:"📱", titulo:"Escaneos WAiNK", totalJuego:108, requisito:"100 %: 100 de 108", nota:"Escanear o fotografiar con la app WAiNK del móvil.", items:[
   {id:"waink-curiosidades", nombre:"Curiosidades", total:35},
   {id:"waink-monumentos", nombre:"Puntos de interés y monumentos", total:31},
