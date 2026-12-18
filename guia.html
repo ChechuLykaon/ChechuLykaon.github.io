@@ -189,6 +189,8 @@
   .entrada.abierta{border-color:rgba(248,149,168,.75);box-shadow:0 0 16px rgba(248,149,168,.28)}
   .ficha-media{margin:0 0 12px}
   .ficha-media img,.ficha-media video{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#000}
+  .ficha-media figcaption{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .ficha-media figcaption.esquema{color:#fbbf24}
   .ficha-media video{aspect-ratio:16/9;object-fit:cover}
   .ficha-sec{margin:12px 0 0;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(206,132,158,.18)}
   .ficha-sec h4{font-family:var(--font-title);font-weight:400;font-size:15px;letter-spacing:.4px;text-transform:uppercase;color:var(--acento-suave);margin-bottom:5px}
@@ -411,17 +413,87 @@
     var m=String(txt||"").match(/\b\d{4,6}\b/g)||[];
     return m.filter(function(v,i){return m.indexOf(v)===i;}).slice(0,8);
   }
+  /* ===== Imagen correspondiente por ficha (Chechu, 2026-12-18) =====
+     Cada ficha muestra SU imagen: captura/clip propio o arte autorizado
+     del elemento concreto. Si la imagen asignada es una genérica repetida
+     en muchas fichas (o no hay), se genera un esquema propio único con el
+     nombre de esta ficha, etiquetado «RECREACIÓN / ESQUEMA», hasta tener
+     la captura real. Nunca foto de terceros. */
+  var usoImagen={};
+  secciones.forEach(function(sec){ sec.items.forEach(function(x){
+    var im=x.imagen||(x.mapa&&descPorId[x.mapa]&&descPorId[x.mapa].imagen)||"";
+    if(im) usoImagen[im]=(usoImagen[im]||0)+1;
+  });});
+  var GENERICAS={"media/fichas/progreso-panel.svg":/progreso|panel/i,
+    "media/fichas/vehiculos-declasse-walton.svg":/walton/i,
+    "media/fichas/animales-oso-negro.svg":/oso negro/i,
+    "media/fichas/armas-pistola-01.svg":/pistola 01/i};
+  function esImagenPropia(it,img){
+    if(!img) return false;
+    if(it.imagenTipo==="propia") return true;
+    if(it.imagenTipo==="esquema") return false;
+    if(GENERICAS[img]) return GENERICAS[img].test(it.t);
+    if((usoImagen[img]||0)>3) return false;
+    return true;
+  }
+  function esquemaFicha(s,it){
+    var semilla=0,txt=s.id+"|"+(it.grupo||"")+"|"+it.t;
+    for(var i=0;i<txt.length;i++) semilla=(semilla*31+txt.charCodeAt(i))>>>0;
+    var tonos={"animales-punto":[160,190],"caza":[140,175],"pesca":[195,225],
+      "vehiculos-punto":[330,280],"armas-punto":[350,20],"equipo-punto":[35,55],
+      "progreso-punto":[265,310],"localizaciones-punto":[205,250],
+      "coleccionables-punto":[45,15],"actividades-punto":[175,140],
+      "radio-tv":[290,330]};
+    var tono=tonos[s.id]||[320,265];
+    var icono=(String(it.grupo||s.icono||"📍").match(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/u)||[s.icono||"📍"])[0];
+    var nombre=String(it.t).replace(/^[^A-Za-zÁÉÍÓÚÑ0-9]+/,"");
+    var palabras=nombre.split(/\s+/),lineas=[],actual="";
+    palabras.forEach(function(p){
+      if((actual+" "+p).trim().length>30&&actual){lineas.push(actual);actual=p;}
+      else actual=(actual+" "+p).trim();
+    });
+    if(actual)lineas.push(actual);
+    lineas=lineas.slice(0,3);
+    function xesc(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+    var circulos="";
+    for(var c=0;c<7;c++){
+      var cx=(semilla>>(c*4))%1280, cy=(semilla>>(c*3+2))%720, r=40+((semilla>>c)%130);
+      circulos+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="hsla('+tono[1]+',90%,70%,.10)"/>';
+    }
+    var textos=lineas.map(function(l,idx){
+      return '<text x="640" y="'+(408+idx*58)+'" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="46" font-weight="800" fill="#ffffff">'+xesc(l)+"</text>";
+    }).join("");
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">'
+      +'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+      +'<stop offset="0" stop-color="hsl('+tono[0]+',72%,20%)"/>'
+      +'<stop offset="1" stop-color="hsl('+tono[1]+',78%,34%)"/></linearGradient></defs>'
+      +'<rect width="1280" height="720" fill="url(#g)"/>'+circulos
+      +'<rect x="36" y="36" width="1208" height="648" rx="28" fill="none" stroke="hsla(0,0%,100%,.35)" stroke-width="3"/>'
+      +'<text x="640" y="238" text-anchor="middle" font-size="150">'+xesc(icono)+"</text>"
+      +'<text x="640" y="318" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="3" fill="hsl('+tono[1]+',95%,82%)">'+xesc(String(it.grupo||s.titulo).toUpperCase())+"</text>"
+      +textos
+      +'<rect x="440" y="586" width="400" height="52" rx="26" fill="rgba(0,0,0,.55)" stroke="#fbbf24" stroke-width="2"/>'
+      +'<text x="640" y="621" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="2" fill="#fbbf24">RECREACIÓN / ESQUEMA</text>'
+      +"</svg>";
+    return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  }
   function fichaHTML(s,it,clave,pid){
     var d = it.mapa ? descPorId[it.mapa] : null;
     var img = it.imagen || (d && d.imagen) || "";
     var clip = (d && d.clip) || it.clip || "";
+    var propia = esImagenPropia(it,img);
     var media = "";
     if(clip){
       media = '<figure class="ficha-media"><video controls playsinline preload="none"'
-        + (img ? ' poster="'+esc(img)+'"' : "")
-        + ' data-src="'+esc(clip)+'" aria-label="Clip de '+esc(it.t)+'"></video></figure>';
-    } else if(img){
-      media = '<figure class="ficha-media"><img src="'+esc(img)+'" alt="'+esc(it.t)+'" loading="lazy"></figure>';
+        + (propia ? ' poster="'+esc(img)+'"' : "")
+        + ' data-src="'+esc(clip)+'" aria-label="Clip de '+esc(it.t)+'"></video>'
+        + '<figcaption>🎬 Clip propio de esta ficha</figcaption></figure>';
+    } else if(propia){
+      media = '<figure class="ficha-media"><img src="'+esc(img)+'" alt="'+esc(it.t)+'" loading="lazy">'
+        + '<figcaption>📸 Imagen propia correspondiente a esta ficha</figcaption></figure>';
+    } else {
+      media = '<figure class="ficha-media"><img src="'+esquemaFicha(s,it)+'" alt="Esquema de '+esc(it.t)+'" loading="lazy">'
+        + '<figcaption class="esquema">🧩 RECREACIÓN / ESQUEMA de esta ficha · imagen real pendiente de captura propia</figcaption></figure>';
     }
     var como = (d && d.como) ? d.como : "";
     var secs = "";
