@@ -127,6 +127,28 @@ FAUNA.forEach(function(f){
   it.d="📸 Ficha del compendio (stream 45:00-49:14): "+p[1]+" confirmado en pantalla, en mi partida ✅. "+it.d.replace("🧪 por probar / SIN DESCUBRIR hasta verlo en directo.","✅ probado en mi partida.");
   it.busca=(it.busca+" compendio "+p[3]+" encontrado").toLowerCase();});})();
 
+/* Fichas leídas en el stream COMPENDIO 49:14-54:18 (captura pantalla
+   completa): Gertrudis (llamativos), tesoros de Kenton Nuestra Señora
+   del Ocio y de la Ética Laxa con su Cuchara ceremonial, y cromo
+   Vice City Flamingos de Jude Flores. Confirmadas en pantalla ✅. */
+(function(){
+ function marcar(it,nombre,extra){if(!it)return;it.estado="probado";
+  it.t=it.t.replace(/SIN DESCUBRIR — [^·]+/,nombre+" ");
+  it.d="📸 Ficha del compendio (stream 49:14-54:18): "+nombre.toUpperCase()+" confirmado en pantalla, en mi partida ✅. "+(extra||"")+
+   it.d.replace("🧪 por probar / SIN DESCUBRIR hasta verlo en directo.","✅ probado en mi partida.");
+  it.busca=(it.busca+" compendio "+nombre+" encontrado").toLowerCase();}
+ /* Gertrudis: primera ficha SIN DESCUBRIR de llamativos y otros */
+ var g=ani.filter(function(it){return /Llamativos/.test(it.grupo)&&/SIN DESCUBRIR/.test(it.t)})[0];
+ marcar(g,"Gertrudis");
+ /* Kenton: primeras fichas SIN DESCUBRIR del grupo Tesoros de Kenton */
+ var kenton=col.filter(function(it){return /Tesoros de Kenton/.test(it.grupo)&&/SIN DESCUBRIR/.test(it.t)});
+ marcar(kenton[0],"Nuestra Señora del Ocio","Conjunto de tesoros de Kenton completado en mi partida (45/45). ");
+ marcar(kenton[1],"Nuestra Señora de la Ética Laxa — Cuchara ceremonial","Conjunto de tesoros de Kenton completado en mi partida (45/45); pieza leída: Cuchara ceremonial. ");
+ /* Cromo Vice City Flamingos: primera ficha del set */
+ var flam=col.filter(function(it){return /SIN DESCUBRIR — Vice City Flamingos/.test(it.t)})[0];
+ marcar(flam,"Vice City Flamingos — Jude Flores","Cromo del set Vice City Flamingos (24) leído en el compendio. ");
+})();
+
 /* ===== VEHÍCULOS punto por punto (compendio 558) ===== */
 /* Bloques compendio 4:04-9:58, 9:58-12:38, 12:38-15:28, 15:28-18:28, 18:28-20:58 y 20:58-24:08 (capturas pantalla completa):
    Cupés, Bólidos, Todoterrenos, Camionetas, Sedanes y Deportivos leídos.
