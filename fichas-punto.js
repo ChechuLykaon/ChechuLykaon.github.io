@@ -101,7 +101,7 @@ FAUNA.forEach(function(f){
 });
 
 /* ===== VEHÍCULOS punto por punto (compendio 558) ===== */
-/* Bloques compendio 4:04-9:58, 9:58-12:38, 12:38-15:28 y 15:28-18:28 (capturas pantalla completa):
+/* Bloques compendio 4:04-9:58, 9:58-12:38, 12:38-15:28, 15:28-18:28 y 18:28-20:58 (capturas pantalla completa):
    Cupés, Bólidos, Todoterrenos, Camionetas, Sedanes y Deportivos leídos.
    Todoterrenos: total de clase aún no leído, sus nombres van en el resto
    sin inventar total. */
@@ -109,7 +109,7 @@ var VEH=[["Cupés",18,["DECLASSE AKANE","ÜBERMACHT APOC","ÜBERMACHT CYPHER","O
  ["Camionetas",17,["KARIN CONTENDER","BRAVADO BISON 900 (1995)","KARIN REBEL (1984)","DECLASSE WALTON (1981)"]],
  ["Sedanes",29,["BF GRETA","COIL RAIDEN","WILLARD TRANSIENT"]],
  ["Deportivos",13,["COCHE DE KIT REYNOLDS","INVETERO COQUETTE D10","PFISTER NEON","PICCIA FURIA","GRANFORMA ZORRUSSO"]],["Furgonetas",14,["VAPID SHIFTER","VAPID RUMPO"]],
- ["Motos y otros",29,["WALTER LOMBIKE","DINKA VERUS"]],["De servicio · Camiones",6,[]],["De servicio · Emergencias",7,["AMBULANCIA DECLASSE"]],
+ ["Motos y otros",29,["WALTER LOMBIKE","DINKA VERUS"]],["De servicio · Camiones",6,["JOBUILT MB2-10","INTERSTATE YANKEE (1980)"]],["De servicio · Emergencias",7,["AMBULANCIA DECLASSE"]],
  ["De servicio · Transporte",6,["TAXI ACUÁTICO HULLS"]],["Barro",6,["DOMINATOR BUGGY (1967) DE WYMAN"]],["Monísimos",16,[]]];
 var veh=[],vehTotal=0;
 VEH.forEach(function(v){vehTotal+=v[1];
