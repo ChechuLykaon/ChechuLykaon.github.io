@@ -428,9 +428,30 @@
     "media/fichas/vehiculos-declasse-walton.svg":/walton/i,
     "media/fichas/animales-oso-negro.svg":/oso negro/i,
     "media/fichas/armas-pistola-01.svg":/pistola 01/i};
+  /* Arte oficial autorizado del paquete de Chechu, asignado solo a la
+     zona/personaje que muestra. */
+  var ARTE_POR_TITULO=[
+    [/^Vice City ·/,"media/arte/vice-city.svg"],
+    [/^Port Gellhorn/,"media/arte/port-gellhorn.svg"],
+    [/^Watson Bay|\(Grassrivers\)/,"media/arte/grassrivers.svg"],
+    [/^Keys y norte/,"media/arte/leonida-keys.svg"],
+    [/Brian/,"media/arte/brian-heder.svg"],
+    [/^Historia completa/,"media/arte/jason-lucia.svg"],
+    [/^Billetes marcados/,"media/arte/motel-dinero.svg"],
+    [/^Operaciones Ilegales · 15/,"media/arte/atraco.svg"],
+    [/^Misterios de Leonida/,"media/arte/mount-kalaga.svg"],
+    [/^Tres universos/,"media/arte/vice-city.svg"],
+    [/Radio y emisoras/,"media/arte/album.svg"],
+    [/Televisión:/,"media/radio-tv-weazel-news.jpg"]
+  ];
+  function arteDe(it){
+    for(var i=0;i<ARTE_POR_TITULO.length;i++)
+      if(ARTE_POR_TITULO[i][0].test(it.t)) return ARTE_POR_TITULO[i][1];
+    return "";
+  }
   function esImagenPropia(it,img){
     if(!img) return false;
-    if(it.imagenTipo==="propia") return true;
+    if(it.imagenTipo==="propia"||it.imagenTipo==="arte") return true;
     if(it.imagenTipo==="esquema") return false;
     if(GENERICAS[img]) return GENERICAS[img].test(it.t);
     if((usoImagen[img]||0)>3) return false;
@@ -481,6 +502,8 @@
     var d = it.mapa ? descPorId[it.mapa] : null;
     var img = it.imagen || (d && d.imagen) || "";
     var clip = (d && d.clip) || it.clip || "";
+    var arte = (!clip && !esImagenPropia(it,img)) ? arteDe(it) : "";
+    if(arte){ img=arte; it={t:it.t,grupo:it.grupo,estado:it.estado,d:it.d,loc:it.loc,mapa:it.mapa,enlace:it.enlace,imagenTipo:"arte"}; }
     var propia = esImagenPropia(it,img);
     var media = "";
     if(clip){
@@ -490,7 +513,7 @@
         + '<figcaption>🎬 Clip propio de esta ficha</figcaption></figure>';
     } else if(propia){
       media = '<figure class="ficha-media"><img src="'+esc(img)+'" alt="'+esc(it.t)+'" loading="lazy">'
-        + '<figcaption>📸 Imagen propia correspondiente a esta ficha</figcaption></figure>';
+        + '<figcaption>'+(it.imagenTipo==="arte"?"🎨 Arte oficial autorizado de esta zona o elemento":"📸 Imagen propia correspondiente a esta ficha")+'</figcaption></figure>';
     } else {
       media = '<figure class="ficha-media"><img src="'+esquemaFicha(s,it)+'" alt="Esquema de '+esc(it.t)+'" loading="lazy">'
         + '<figcaption class="esquema">🧩 RECREACIÓN / ESQUEMA de esta ficha · imagen real pendiente de captura propia</figcaption></figure>';
