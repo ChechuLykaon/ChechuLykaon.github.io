@@ -512,7 +512,7 @@
         <button type="button" id="toggle-3d" aria-label="Cambiar entre vista 2D y 3D inclinada" aria-pressed="false" title="Vista 3D inclinada como en las apps de mapas">3D</button>
         <button type="button" id="toggle-objetivos" aria-label="Mostrar u ocultar los 7.008 objetivos" aria-pressed="true" title="🎯 Objetivos 7.008: puntos esquemáticos por zona/categoría">🎯</button>
         <button type="button" id="encuadrar" aria-label="Encuadrar los pines visibles" title="Encuadrar los pines visibles">◎</button>
-        <button type="button" id="toggle-tiles" aria-label="Base de tiles y landmarks de gta6map (dominio público)" aria-pressed="false" title="🧩 Base tiles gta6map + landmarks (dominio público)">🧩</button>
+        <button type="button" id="toggle-tiles" aria-label="Base de detalle y lugares de Leonida" aria-pressed="false" title="🧩 Base de detalle + lugares">🧩</button>
         <button type="button" id="anadir-marcador" aria-label="Añadir un marcador personal tocando el mapa" aria-pressed="false" title="Añadir tu marcador: pulsa y toca el mapa">📌</button>
       </div>
       <div class="minimapa" id="minimapa" role="button" tabindex="0" aria-label="Minimapa: toca para saltar a esa zona" title="Toca para saltar a esa zona"><img src="media/mapa-leonida.jpg" alt="" draggable="false"><div class="marco" id="minimapa-marco"></div></div>
@@ -520,7 +520,7 @@
       <div class="coords" id="coords" aria-hidden="true"></div>
       <div class="objetivos-cuenta-mapa" id="objetivos-cuenta-mapa">🎯 7.008 objetivos por zona</div>
       <div class="ayuda-mapa">🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar</div>
-      <div class="leyenda"><strong>Leyenda</strong><br>🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar · ⌂ vista general<br>📍 Rosa: probado en mi partida, zona verificada<br>🧪 Ámbar: localización por probar<br>✅ Verde: ya lo marcaste<br>✋ Cian: marcado por ChechuLykaon YT sin VOD<br>🎯 Puntos pequeños: 7.008 objetivos esquemáticos agrupados por zona/categoría, no coordenadas exactas<br>🔴 Robos · 🟠 Coleccionables · 🔵 Vehículos · 🟢 Otros · 🟣 Progreso<br>👁️ Activa u oculta categorías en el panel · «Solo» aísla una · ▸ lista sus marcadores<br>⭐ Favoritos y 📌 marcadores tuyos, solo en tu navegador<br>🗺️ Cartografía recreada desde el Mapa oficial de Leonida · micro-detalle y landmarks: <a href="https://github.com/gta6map/gta6map.github.io" style="color:#F7ACB2">gta6map</a> (dominio público), gracias a sus contribuidores</div>
+      <div class="leyenda"><strong>Leyenda</strong><br>🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar · ⌂ vista general<br>📍 Rosa: probado en mi partida, zona verificada<br>🧪 Ámbar: localización por probar<br>✅ Verde: ya lo marcaste<br>✋ Cian: marcado por ChechuLykaon YT sin VOD<br>🎯 Puntos pequeños: 7.008 objetivos esquemáticos agrupados por zona/categoría, no coordenadas exactas<br>🔴 Robos · 🟠 Coleccionables · 🔵 Vehículos · 🟢 Otros · 🟣 Progreso<br>👁️ Activa u oculta categorías en el panel · «Solo» aísla una · ▸ lista sus marcadores<br>⭐ Favoritos y 📌 marcadores tuyos, solo en tu navegador<br>🗺️ Cartografía recreada desde el Mapa oficial de Leonida</div>
       <article class="ficha" id="ficha" hidden></article>
     </div>
   </section>
@@ -1572,22 +1572,22 @@
     temporizadorBusqueda=setTimeout(function(){
       busqueda=norm(valor.trim()); renderMapa();
       var todos=buscados(), res=todos.slice(0,10);
-      var lmRes=busqueda?(window.LANDMARKS_GTA6MAP||[]).map(function(l,i){return {l:l,i:i};})
+      var lmRes=busqueda?(window.LANDMARKS_LEONIDA||[]).map(function(l,i){return {l:l,i:i};})
         .filter(function(o){return coincide(o.l[0]+" "+(TIPOS_LANDMARK[o.l[3]]||""),busqueda);}).slice(0,5):[];
       $("resultados").innerHTML=!busqueda?"":(todos.length
         ? '<p class="res-cuenta">'+todos.length+" resultado"+(todos.length===1?"":"s")+(todos.length>res.length?" · se muestran "+res.length:"")+"</p>"
           +lmRes.map(function(o){
             return '<button type="button" data-landmark="'+o.i+'">🏛️<span>'+esc(o.l[0])
-              +"<small>Landmark gta6map · "+esc(TIPOS_LANDMARK[o.l[3]]||"Lugar")+"</small></span></button>";
+              +"<small>Lugar de Leonida · "+esc(TIPOS_LANDMARK[o.l[3]]||"Lugar")+"</small></span></button>";
           }).join("")
           +res.map(function(d){
             return '<button type="button" data-abrir="'+esc(d.id)+'">'+iconoSVG(d.sub)+"<span>"+esc(d.titulo)
               +"<small>"+esc(nombres[d.sub]||"")+(d.zona?" · "+esc(d.zona):"")+(d.x==null?" · sin pin aún":"")+"</small></span></button>";
           }).join("")
         : (lmRes.length
-          ? '<p class="res-cuenta">🏛️ Lugares (landmarks gta6map)</p>'+lmRes.map(function(o){
+          ? '<p class="res-cuenta">🏛️ Lugares de Leonida</p>'+lmRes.map(function(o){
               return '<button type="button" data-landmark="'+o.i+'">🏛️<span>'+esc(o.l[0])
-                +"<small>Landmark gta6map · "+esc(TIPOS_LANDMARK[o.l[3]]||"Lugar")+"</small></span></button>";
+                +"<small>Lugar de Leonida · "+esc(TIPOS_LANDMARK[o.l[3]]||"Lugar")+"</small></span></button>";
             }).join("")
           : '<p class="res-vacio">Sin resultados para esa búsqueda. Prueba con una zona, un código o una categoría 🌴</p>'));
     },120);
@@ -1918,7 +1918,7 @@
       var pctX=(pL.x-oxL)/(stageL.offsetWidth*escala)*100;
       var pctY=(pL.y-ty)/(stageL.offsetHeight*escala)*100;
       var mejor=null,mejorD=1e9;
-      (window.LANDMARKS_GTA6MAP||[]).forEach(function(l){
+      (window.LANDMARKS_LEONIDA||[]).forEach(function(l){
         var dd=Math.hypot(mundoAPosterX(l[1])-pctX,(mundoAPosterY(l[2])-pctY)*1.37);
         if(dd<mejorD){mejorD=dd;mejor=l;}
       });
@@ -2080,11 +2080,8 @@
   });
 
 
-  /* ===== Base tiles + landmarks de gta6map (dominio público) =====
-     Tiles y datos de landmarks de https://github.com/gta6map/gta6map.github.io
-     ("You're also free to use the landmark data or map tiles for your own
-     purposes. Public Domain. Thanks to all contributors!"). Gracias a
-     gta6map y a sus contribuidores. Visor propio: los tiles se sirven por
+  /* ===== Base de detalle + lugares de Leonida =====
+     Visor propio: los tiles se sirven por
      jsDelivr desde su repo público y se alinean sobre el póster oficial con
      una transformación afín por anclas (Port Gellhorn, Vice Beach, Hamlet,
      Ambrosía, Watson Bay, aeropuerto): la geografía fan previa no calca el
@@ -2156,7 +2153,7 @@
     var ctx=canvas.getContext("2d");
     ctx.clearRect(0,0,canvas.width,canvas.height);
     if(!modoTiles) return;
-    var lista=window.LANDMARKS_GTA6MAP||[];
+    var lista=window.LANDMARKS_LEONIDA||[];
     var stage=$("stage");
     var factor=((stage&&stage.offsetWidth)?stage.offsetWidth:760)/canvas.width*escala;
     var radio=Math.max(1.6,3.2/factor), fuente=Math.max(9,12.5/factor);
@@ -2194,11 +2191,11 @@
     var f=$("ficha");
     var px=mundoAPosterX(l[1]), py=mundoAPosterY(l[2]);
     f.innerHTML='<button class="cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">✕</button>'+
-      '<span class="badge">🏛️ Landmark · gta6map (dominio público)</span>'+
+      '<span class="badge">🏛️ Lugar de Leonida</span>'+
       (l[3]?'<span class="badge">'+esc(TIPOS_LANDMARK[l[3]]||l[3])+"</span>":"")+
       "<h3>"+esc(l[0])+"</h3>"+
       "<p><strong>Coordenadas del mundo:</strong> "+l[1]+" , "+l[2]+"</p>"+
-      "<p>Lugar identificado por la comunidad de gta6map. Si lo pruebas en tu partida, puede convertirse en descubrimiento con captura y clip propios de ChechuLykaonYT.</p>"+
+      "<p>Lugar identificado en Leonida. Si lo pruebas en tu partida, puede convertirse en descubrimiento con captura y clip propios de ChechuLykaonYT.</p>"+
       '<div class="fila-ficha"><button type="button" data-centrar-landmark="'+px+","+py+'">🗺️ Centrar en el mapa</button></div>'+botonGuia("landmark","otros",(function(){var n=String(l[0]||"").split(",")[0].trim();return (n&&n.charAt(0)!=="?")?"lugar-"+encodeURIComponent(n):null;})());
     f.hidden=false; colapsarAtribucion();
     $("ficha-cerrar").addEventListener("click",cerrarFicha);
@@ -2209,7 +2206,7 @@
     if(c){var v=c.getAttribute("data-centrar-landmark").split(",").map(parseFloat);
       centrarEn(v[0],v[1],Math.max(3.2,escala)); return;}
     var bl=e.target.closest("[data-landmark]");
-    if(bl){var l=(window.LANDMARKS_GTA6MAP||[])[parseInt(bl.getAttribute("data-landmark"),10)];
+    if(bl){var l=(window.LANDMARKS_LEONIDA||[])[parseInt(bl.getAttribute("data-landmark"),10)];
       if(l){cerrarPanel(); if(!modoTiles) $("toggle-tiles").click();
         abrirLandmark(l); centrarEn(mundoAPosterX(l[1]),mundoAPosterY(l[2]),Math.max(3.2,escala));
         $("mapa").scrollIntoView({behavior:reduceMotion?"auto":"smooth"});} return;}
@@ -2218,7 +2215,7 @@
 
   /* ===== Mapa 3D REAL (MapLibre GL JS, BSD-3, autoalojado en lib/) =====
      Motor WebGL con pitch/rotación como las apps de mapas, sobre los tiles
-     raster de gta6map (dominio público, crédito en leyenda) servidos por
+     raster de detalle servidos por
      jsDelivr. El 2D oficial sigue siendo la referencia; en 3D los pines van
      por la misma transformación afín póster<->mundo, así que su posición es
      aproximada igual que en modo tiles. Verificador/Descubrimientos no se
@@ -2392,7 +2389,7 @@
       style:{version:8,glyphs:"https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",sources:{tiles:{type:"raster",
         tiles:["https://cdn.jsdelivr.net/gh/gta6map/gta6map.github.io@main/tiles/dupzor,51/{z}/{z},{y},{x}.jpg"],
         tileSize:256,minzoom:0,maxzoom:6,
-        attribution:"Cartografía recreada desde el Mapa oficial de Leonida · Tiles y landmarks: gta6map (dominio público)"}},
+        attribution:"Cartografía recreada desde el Mapa oficial de Leonida"}},
         layers:[{id:"fondo",type:"background",paint:{"background-color":"#1190ad"}},
                 {id:"base",type:"raster",source:"tiles",paint:{"raster-opacity":1}}]},
       center:posterALngLat(58,52),zoom:2.2,pitch:vistaInclinada?55:0,bearing:vistaInclinada?-16:0,
@@ -2434,9 +2431,9 @@
         f.hidden=false; colapsarAtribucion();
         $("ficha-cerrar").addEventListener("click",cerrarFicha);
       });
-      /* 696 landmarks gta6map */
+      /* 696 lugares */
       mapa3d.addSource("landmarks",{type:"geojson",data:{type:"FeatureCollection",
-        features:(window.LANDMARKS_GTA6MAP||[]).map(function(l,i){return{type:"Feature",
+        features:(window.LANDMARKS_LEONIDA||[]).map(function(l,i){return{type:"Feature",
           geometry:{type:"Point",coordinates:mundoALngLat(l[1],l[2])},properties:{i:i,nombre:String(l[0]||"").split(",")[0]}};})}});
       mapa3d.addLayer({id:"landmarks",type:"circle",source:"landmarks",minzoom:2.5,
         paint:{"circle-radius":["interpolate",["linear"],["zoom"],2.5,2.4,3.6,3.4,5,4.4],
@@ -2448,7 +2445,7 @@
         "text-pitch-alignment":"map","text-rotation-alignment":"map"},
         paint:{"text-color":"#FDEFE3","text-halo-color":"rgba(31,21,26,.92)","text-halo-width":1.5}});
       mapa3d.on("click","landmarks",function(e){
-        var l=(window.LANDMARKS_GTA6MAP||[])[e.features[0].properties.i];
+        var l=(window.LANDMARKS_LEONIDA||[])[e.features[0].properties.i];
         if(l) abrirLandmark(l);
       });
       /* Pines como capas GeoJSON del propio motor (circle+symbol con
@@ -2532,7 +2529,7 @@
       aplicarCapasMapa();
     });
   });
-  /* Base principal: tiles libres gta6map (dominio público) en MapLibre,
+  /* Base principal: tiles de detalle en MapLibre,
      2D plano o 3D inclinado con el mismo motor y puntos anclados como
      capas GeoJSON. La cartografía recreada (mapa-detalle.js) es la protagonista; el póster JPG queda solo de respaldo si WebGL falla. */
   function activarMotorMapa(){
@@ -2562,7 +2559,7 @@
     this.setAttribute("aria-pressed",String(modoTiles));
     dibujarTiles(); dibujarLandmarks();
     avisoMapa(modoTiles
-      ? "🧩 Base tiles de gta6map (dominio público) + 696 landmarks. Zoom profundo; nuestros pines van aproximados en esta base."
+      ? "🧩 Base de detalle + 696 lugares. Zoom profundo; nuestros pines van aproximados en esta base."
       : "🗺️ Base oficial de Leonida: pines en su zona verificada.",5200);
   });
 
