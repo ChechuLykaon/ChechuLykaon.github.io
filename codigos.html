@@ -128,6 +128,16 @@
   .mapa-viewport:active{cursor:grabbing}
     #mapa-3d{position:absolute;inset:0;z-index:5;background:#7fb3c8}
   #mapa-3d[hidden]{display:none}
+  /* En 3D mandan los controles nativos de MapLibre (+/−/brújula abajo a la
+     derecha): los propios del 2D se ocultan para que no interfieran con la
+     cámara ni tapen el mapa. Solo quedan el botón 2D y pantalla completa. */
+  .mapa-viewport.modo-3d .zoom button:not(#toggle-3d):not(#zoom-full){display:none}
+  .mapa-viewport.modo-3d .leyenda,.mapa-viewport.modo-3d .ayuda-mapa,
+  .mapa-viewport.modo-3d .minimapa,.mapa-viewport.modo-3d .coords,
+  .mapa-viewport.modo-3d .nivel-zoom,.mapa-viewport.modo-3d .region-bar,
+  .mapa-viewport.modo-3d .objetivos-cuenta-mapa{display:none!important}
+  .mapa-viewport.modo-3d .mapa-stage{visibility:hidden}
+  .mapa-viewport.modo-3d{cursor:auto}
   .pin-3d{width:30px;height:30px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:rgba(255,46,136,.95);border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.55);cursor:pointer;display:flex;align-items:center;justify-content:center}
   .pin-3d span{rotate:45deg;font-size:14px;line-height:1}
   .pin-3d.encontrado{background:rgba(46,255,170,.95)}
@@ -1571,7 +1581,7 @@
     if($("panel").classList.contains("abierto")) cerrarPanel();
     else if(!$("ficha").hidden) cerrarFicha();
   });
-  $("toggle-objetivos").addEventListener("click",function(){mostrarObjetivos=!mostrarObjetivos;dibujarObjetivos();});
+  $("toggle-objetivos").addEventListener("click",function(){mostrarObjetivos=!mostrarObjetivos;dibujarObjetivos();if(typeof mapa3d!=="undefined"&&mapa3d&&mapa3d.getLayer&&mapa3d.getLayer("objetivos"))mapa3d.setLayoutProperty("objetivos","visibility",mostrarObjetivos?"visible":"none");});
   $("pines").addEventListener("focusin",function(e){
     var b=e.target.closest&&e.target.closest("[data-pin]");
     if(!b||!b.matches(":focus-visible")) return;
@@ -1597,6 +1607,9 @@
     stage.style.width=anchoFit+"px";
   }
   function centrarEn(xPct,yPct,escalaDestino){
+    if(typeof modo3d!=="undefined"&&modo3d&&mapa3d){
+      mapa3d.flyTo({center:posterALngLat(xPct,yPct),
+        zoom:Math.max(mapa3d.getZoom(),4.2),duration:700});return;}
     var vp=$("viewport"),stage=$("stage");
     var ancho=stage.offsetWidth,alto=stage.offsetHeight;
     var esc=Math.min(maxEscala(),Math.max(ESCALA_MIN,escalaDestino));
@@ -1719,22 +1732,22 @@
     }
     inercia=requestAnimationFrame(paso);
   }
-  $("zoom-mas").addEventListener("click",function(){
+  $("zoom-mas").addEventListener("click",function(){if(typeof modo3d!=="undefined"&&modo3d) return;
     var vp=$("viewport");zoomAnimado(1.35,vp.clientWidth/2,vp.clientHeight/2);
   });
-  $("zoom-menos").addEventListener("click",function(){
+  $("zoom-menos").addEventListener("click",function(){if(typeof modo3d!=="undefined"&&modo3d) return;
     var vp=$("viewport");zoomAnimado(1/1.35,vp.clientWidth/2,vp.clientHeight/2);
   });
-  $("zoom-reset").addEventListener("click",vistaGeneral);
+  $("zoom-reset").addEventListener("click",function(){if(typeof modo3d!=="undefined"&&modo3d) return;vistaGeneral();});
   $("zoom-full").addEventListener("click",function(){
     var vp=$("viewport");
     if(document.fullscreenElement) document.exitFullscreen();
     else if(vp.requestFullscreen) vp.requestFullscreen();
   });
   document.addEventListener("fullscreenchange",function(){
-    setTimeout(function(){ajustarStage();aplicarTransform();},60);
+    setTimeout(function(){ajustarStage();aplicarTransform();if(typeof mapa3d!=="undefined"&&mapa3d)mapa3d.resize();},60);
   });
-  $("viewport").addEventListener("keydown",function(e){
+  $("viewport").addEventListener("keydown",function(e){if(typeof modo3d!=="undefined"&&modo3d) return;
     var vp=$("viewport"),paso=90;
     if(e.key==="+"||e.key==="="){zoomAnimado(1.35,vp.clientWidth/2,vp.clientHeight/2);e.preventDefault();}
     else if(e.key==="-"||e.key==="_"){zoomAnimado(1/1.35,vp.clientWidth/2,vp.clientHeight/2);e.preventDefault();}
@@ -1749,6 +1762,7 @@
     return {x:clientX-r.left,y:clientY-r.top};
   }
   $("viewport").addEventListener("wheel",function(e){
+    if(typeof modo3d!=="undefined"&&modo3d) return;
     if(e.target.closest(".ficha")) return;
     e.preventDefault();cancelarAnimacion();cancelarInercia();
     var delta=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?$("viewport").clientHeight:1);
@@ -1764,6 +1778,7 @@
   function distancia(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
   function centroDe(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
   $("viewport").addEventListener("pointerdown",function(e){
+    if(typeof modo3d!=="undefined"&&modo3d) return;
     if(e.target.closest(".zoom,.ficha,.menu-movil")) return;
     if(e.pointerType==="mouse"&&e.button!==0) return;
     cancelarAnimacion();cancelarInercia();
@@ -1972,11 +1987,12 @@
   });
   $("region-select").addEventListener("change",function(){
     if(!this.value) return;
+    if(typeof modo3d!=="undefined"&&modo3d&&mapa3d){var vr=this.value.split(",").map(parseFloat);mapa3d.flyTo({center:posterALngLat(vr[0],vr[1]),zoom:vr[2]<=1?2.2:4.4,pitch:55,duration:900});this.value="";return;}
     var v=this.value.split(",").map(parseFloat);
     if(v[2]<=1) vistaGeneral(); else centrarEn(v[0],v[1],v[2]);
     this.value="";
   });
-  $("encuadrar").addEventListener("click",function(){
+  $("encuadrar").addEventListener("click",function(){if(typeof modo3d!=="undefined"&&modo3d) return;
     var lista=visibles().filter(function(d){return d.x!=null&&d.y!=null;});
     if(!lista.length){avisoMapa("◎ No hay pines visibles que encuadrar.");return;}
     var xs=lista.map(function(d){return d.x;}),ys=lista.map(function(d){return d.y;});
@@ -1988,13 +2004,13 @@
     centrarEn((minX+maxX)/2,(minY+maxY)/2,Math.max(1,Math.min(escX,escY)));
     avisoMapa("◎ Encuadrados "+lista.length+" pines visibles.");
   });
-  $("anadir-marcador").addEventListener("click",function(){
+  $("anadir-marcador").addEventListener("click",function(){if(typeof modo3d!=="undefined"&&modo3d) return;
     modoAnadir=!modoAnadir;
     this.classList.toggle("activo",modoAnadir);
     this.setAttribute("aria-pressed",String(modoAnadir));
     if(modoAnadir) avisoMapa("📌 Toca el mapa donde quieras tu marcador.",6000);
   });
-  function saltarMinimapa(e){
+  function saltarMinimapa(e){if(typeof modo3d!=="undefined"&&modo3d) return;
     var r=$("minimapa").getBoundingClientRect();
     if(!r.width||!r.height) return;
     var x=Math.max(1,Math.min(99,(e.clientX-r.left)/r.width*100));
@@ -2184,9 +2200,11 @@
         tiles:["https://cdn.jsdelivr.net/gh/gta6map/gta6map.github.io@main/tiles/dupzor,51/{z}/{z},{y},{x}.jpg"],
         tileSize:256,minzoom:0,maxzoom:6,
         attribution:"Tiles y landmarks: gta6map (dominio público)"}},
-        layers:[{id:"base",type:"raster",source:"tiles"}]},
+        layers:[{id:"fondo",type:"background",paint:{"background-color":"#7fb3c8"}},
+                {id:"base",type:"raster",source:"tiles"}]},
       center:posterALngLat(58,52),zoom:2.2,pitch:55,bearing:-16,
-      minZoom:1.4,maxZoom:8,maxPitch:72,dragRotate:true,touchPitch:true,
+      maxBounds:[posterALngLat(-8,108),posterALngLat(108,-8)],
+      minZoom:1.8,maxZoom:8,maxPitch:60,dragRotate:true,touchPitch:true,
       attributionControl:{compact:true}
     });
     mapa3d.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
@@ -2229,6 +2247,8 @@
   }
   $("toggle-3d").addEventListener("click",function(){
     modo3d=!modo3d;
+    $("viewport").classList.toggle("modo-3d",modo3d);
+    if(modo3d){cancelarAnimacion();cancelarInercia();punteros.clear();gesto=null;}
     var b=$("toggle-3d");
     b.setAttribute("aria-pressed",String(modo3d)); b.textContent=modo3d?"2D":"3D";
     b.title=modo3d?"Volver al mapa 2D oficial":"Mapa 3D real navegable (MapLibre GL)";
@@ -2241,7 +2261,7 @@
       avisoMapa("🗺️ Mapa 2D oficial");
     }
   });
-  $("toggle-tiles").addEventListener("click",function(){
+  $("toggle-tiles").addEventListener("click",function(){if(typeof modo3d!=="undefined"&&modo3d) return;
     modoTiles=!modoTiles;
     this.classList.toggle("activo",modoTiles);
     this.setAttribute("aria-pressed",String(modoTiles));
