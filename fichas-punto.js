@@ -101,7 +101,7 @@ FAUNA.forEach(function(f){
 });
 
 /* ===== VEHÍCULOS punto por punto (compendio 558) ===== */
-/* Bloques compendio 4:04-9:58, 9:58-12:38, 12:38-15:28, 15:28-18:28 y 18:28-20:58 (capturas pantalla completa):
+/* Bloques compendio 4:04-9:58, 9:58-12:38, 12:38-15:28, 15:28-18:28, 18:28-20:58 y 20:58-24:08 (capturas pantalla completa):
    Cupés, Bólidos, Todoterrenos, Camionetas, Sedanes y Deportivos leídos.
    Todoterrenos: total de clase aún no leído, sus nombres van en el resto
    sin inventar total. */
@@ -121,7 +121,7 @@ VEH.forEach(function(v){vehTotal+=v[1];
  veh=veh.concat(serie("🚗 "+v[0]+" · "+v[1],v[0],v[1],{nombres:v[2],imagen:IMG.veh,
   como:"Cómo: localizarlo, conducirlo/registrarlo en el compendio; ubicación exacta por ubicar."}));});
 veh=veh.concat(serie("🚗 Otras clases del compendio · "+(558-vehTotal),"Otras clases por confirmar",558-vehTotal,{imagen:IMG.veh,
- nombres:["SEASHARK HYDROBLAST · Embarcaciones","CALDER YAKURUNA · Embarcaciones"],
+ nombres:["SEASHARK HYDROBLAST · Embarcaciones","CALDER YAKURUNA · Embarcaciones","MARSHALL VENENOSO","CARACARA CONTRABANDISTA"],
  como:"Cómo: clase exacta por confirmar en el compendio en directo; no se inventa el nombre."}));
 
 /* ===== ARMAS Y VARIANTES punto por punto ===== */
