@@ -1,0 +1,88 @@
+/* Sistema wiki ChechuLykaon YT: estructura clara tipo enciclopedia/mapa,
+   con material, textos e iconos propios y la paleta oficial de la marca.
+   Se carga después de unificado.css en las 6 webs. */
+:root{--wiki-ancho:1120px;--wiki-radio:18px;--wiki-sombra:0 14px 34px rgba(0,0,0,.38)}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+main{max-width:var(--wiki-ancho)!important;width:100%}
+img,video{max-width:100%}
+/* Navegación principal: barra clara, pegajosa y siempre igual */
+.webs-nav{position:sticky;top:8px;z-index:60;max-width:var(--wiki-ancho);
+  padding:7px;border-radius:999px;border:1px solid rgba(206,132,158,.5);
+  background:rgba(31,21,26,.9);backdrop-filter:blur(10px);
+  box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.webs-nav a{border-color:transparent;background:transparent;white-space:nowrap}
+.webs-nav a:hover{border-color:rgba(248,149,168,.65);background:rgba(66,54,67,.8)}
+@media(max-width:640px){.webs-nav{top:4px;border-radius:22px;padding:5px}
+  .webs-nav a{flex:1 1 29%;padding:8px 4px}}
+/* Secciones wiki: mucho aire, rejillas y jerarquía */
+.wiki-sec{margin:38px auto;text-align:left}
+.wiki-sec>h2{margin:0 0 6px}
+.wiki-sub{color:#E9CDB4;line-height:1.55;margin:0 0 16px;max-width:72ch}
+.wiki-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.wiki-grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.wiki-card{display:block;text-decoration:none;color:#FDEFE3;border-radius:var(--wiki-radio);
+  overflow:hidden;border:1px solid rgba(206,132,158,.45);border-top:5px solid var(--cat,#F895A8);
+  background:linear-gradient(165deg,rgba(66,54,67,.92),rgba(31,21,26,.94));
+  box-shadow:var(--wiki-sombra);transition:transform .15s,border-color .15s}
+.wiki-card:hover{transform:translateY(-3px);border-color:#F895A8}
+.wiki-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#423643}
+.wiki-card .wiki-cuerpo{padding:14px 16px 16px}
+.wiki-card h3{margin:0 0 5px;font-size:18px!important}
+.wiki-card p{color:#E9CDB4;font-size:14px;line-height:1.5;margin:0}
+.wiki-cuenta{display:inline-block;margin-top:10px;padding:4px 11px;border-radius:999px;
+  background:rgba(216,59,76,.2);border:1px solid rgba(248,149,168,.55);
+  color:#FFC2CB;font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums}
+.wiki-barra{height:8px;border-radius:99px;background:rgba(253,239,227,.16);margin-top:10px;overflow:hidden}
+.wiki-barra i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F895A8,#F49B84)}
+/* Buscador protagonista */
+.wiki-buscador{display:flex;gap:8px;max-width:680px;margin:18px auto 6px}
+.wiki-buscador input{flex:1;min-width:0;min-height:52px;border-radius:999px;
+  border:2px solid rgba(248,149,168,.65);background:rgba(31,21,26,.92);color:#FDEFE3;
+  padding:12px 20px;font-size:16px;font-family:inherit}
+.wiki-buscador button{min-height:52px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;
+  background:linear-gradient(135deg,#D83B4C,#B92A3B);color:#fff;font-weight:800;font-size:15.5px;font-family:inherit}
+.wiki-atajos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px auto 0}
+.wiki-atajos a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;
+  border:1px solid rgba(206,132,158,.5);color:#F7ACB2;text-decoration:none;font-weight:700;font-size:13.5px;
+  background:rgba(31,21,26,.72)}
+/* Datos clave y FAQ */
+.wiki-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;
+  border:1px solid rgba(206,132,158,.45);border-radius:var(--wiki-radio);overflow:hidden;
+  background:rgba(31,21,26,.82)}
+.wiki-datos div{padding:13px 16px;border-bottom:1px solid rgba(206,132,158,.25)}
+.wiki-datos dt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#F7ACB2}
+.wiki-datos dd{margin:3px 0 0;font-weight:700;line-height:1.45}
+.wiki-faq details{border:1px solid rgba(206,132,158,.45);border-radius:14px;margin:10px 0;
+  background:rgba(31,21,26,.82);padding:4px 16px}
+.wiki-faq summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:800}
+.wiki-faq p{color:#E9CDB4;line-height:1.6;padding:0 0 14px;margin:0}
+/* Portada */
+.wiki-hero{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(248,149,168,.5);
+  box-shadow:0 24px 54px rgba(0,0,0,.5);text-align:center}
+.wiki-hero>img{width:100%;aspect-ratio:1280/560;object-fit:cover;display:block}
+.wiki-hero .wiki-hero-caja{position:absolute;inset:auto 0 0 0;padding:56px 18px 20px;
+  background:linear-gradient(180deg,transparent,rgba(31,21,26,.94) 46%)}
+.wiki-hero h1{font-size:clamp(30px,6vw,52px);margin:0}
+.wiki-hero .wiki-lema{color:#F5D9C1;line-height:1.55;max-width:62ch;margin:8px auto 0;font-size:15.5px}
+@media(max-width:640px){.wiki-hero>img{aspect-ratio:4/3}
+  .wiki-hero .wiki-hero-caja{padding-top:44px}.wiki-buscador button{padding:12px 16px}}
+/* Guía tipo wiki: categorías como tarjetas, fichas en rejilla al abrir */
+.categoria{border-radius:16px!important;overflow:hidden;margin:12px 0!important;
+  background:linear-gradient(165deg,rgba(66,54,67,.85),rgba(31,21,26,.92))!important;
+  border:1px solid rgba(206,132,158,.4)!important;box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.cat-btn{min-height:56px!important}
+.toolbar{position:sticky;top:70px;z-index:55;border-radius:18px;
+  background:rgba(31,21,26,.94)!important;backdrop-filter:blur(10px);
+  border:1px solid rgba(206,132,158,.5);padding:12px!important;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+@media(max-width:640px){.toolbar{top:112px}}
+/* Mapa: panel lateral claro y controles discretos (sin tocar el motor) */
+aside.panel{border-right:1px solid rgba(206,132,158,.5)!important;
+  background:linear-gradient(180deg,rgba(36,24,32,.98),rgba(31,21,26,.98))!important}
+aside.panel .buscador{min-height:50px;border-radius:999px!important;font-size:15.5px}
+.mapa-zona{min-height:100dvh}
+.chips-capas button,.controles-mapa button{backdrop-filter:blur(8px)}
+/* Tarjetas y bloques de las demás webs, mismo acabado */
+.tarjeta,.panel-comunidad,.bloque,.seccion-bloque{border-radius:var(--wiki-radio)}
+footer{max-width:var(--wiki-ancho);margin-left:auto;margin-right:auto}
+@media(prefers-reduced-motion:reduce){.wiki-card{transition:none}html{scroll-behavior:auto}}
