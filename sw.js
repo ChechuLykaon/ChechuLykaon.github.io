@@ -2,7 +2,7 @@
    ofrezca instalar la app. Red primero, sin servir contenido viejo:
    solo cachea la portada como respaldo sin conexión. Solo intercepta
    peticiones GET del propio origen; el resto pasa directo. */
-var CACHE = 'chechulykaon-yt-v2';
+var CACHE = 'chechulykaon-yt-v3';
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

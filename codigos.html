@@ -145,6 +145,9 @@
   .capas-bar button{min-height:40px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(31,21,26,.92);color:#fff;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)}
   .capas-bar button[aria-pressed="true"]{background:var(--pink);color:#1F151A}
   .capas-bar button[aria-pressed="false"]{opacity:.65}
+  /* Atribución/controles MapLibre sobre la barra de chips, sin solape */
+  #mapa-3d .maplibregl-ctrl-bottom-right{bottom:calc(102px + env(safe-area-inset-bottom,0px))}
+  @media (max-width:860px){#mapa-3d .maplibregl-ctrl-bottom-right{bottom:calc(146px + env(safe-area-inset-bottom,0px))}}
   .mapa-stage{position:absolute;left:50%;top:0;width:min(760px,100%);transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-select:none}
   .mapa-stage img.mapa{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
   #tiles-capa{position:absolute;inset:0;z-index:1;overflow:hidden;background:#7fb3c8}
@@ -185,7 +188,7 @@
   .leyenda{position:absolute;left:12px;bottom:12px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--muted);line-height:1.6;max-width:260px}
   .menu-movil{display:none}
   /* Ficha / popup */
-  .ficha{position:absolute;right:12px;bottom:64px;z-index:9;width:min(380px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;background:var(--panel);border:1px solid var(--pink);border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+  .ficha{position:absolute;right:12px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:9;width:min(380px,calc(100% - 24px));max-height:calc(100% - 132px);overflow-y:auto;background:var(--panel);border:1px solid var(--pink);border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
   .ficha[hidden]{display:none}
   .ficha .cerrar{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(31,21,26,.9);color:#fff;font-size:16px;cursor:pointer}
   .ficha .badge{max-width:calc(100% - 56px)} .badge{display:inline-block;background:rgba(46,255,170,.14);border:1px solid rgba(46,255,170,.65);color:#a7f3d0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:0 6px 6px 0}
@@ -335,7 +338,7 @@
     .mapa-viewport{margin:0 8px;min-height:62dvh;height:calc(100dvh - 140px)}
     .leyenda{display:none}
     .ayuda-mapa{display:block;bottom:52px}
-    .ficha{left:12px;right:12px;bottom:118px;width:auto;max-height:58%}
+    .ficha{left:12px;right:12px;bottom:calc(156px + env(safe-area-inset-bottom,0px));width:auto;max-height:calc(100% - 176px)}
     .nivel-zoom{bottom:52px}
     .cerrar-panel{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-bottom:12px;background:rgba(248,149,168,.2);border:1px solid var(--pink);color:#fff;border-radius:12px;font-weight:800;cursor:pointer}
     .fondo-panel{display:block;position:fixed;inset:0;background:rgba(15,8,12,.62);z-index:39;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -1042,7 +1045,7 @@
      (ids verificados contra GUIA+ACTIVIDADES+FICHAS_PUNTO). */
   var GUIA_POR_SUB={"cajas-fuertes":"secretos-botin","landmark":"curiosidades","murales":"coleccionables","ropa":"tiendas-servicios","armerias":"armas-punto","veh-destacados":"vehiculos-punto","robos-relampago":"secretos-botin","garajes":"vehiculos-punto","caza":"animales-punto","kenton":"secretos-botin","pesca":"pesca","armas-unicas":"armas-punto","veh-moses":"vehiculos-punto","veh-compendio":"vehiculos-punto","tiendas-servicios":"tiendas-servicios","golf":"golf","drones":"drones","easter-eggs":"curiosidades","veh-pay-n-spray":"vehiculos-punto","operaciones-ilegales":"secretos-botin","meditacion":"meditacion","peristas":"dinero","veh-talleres-mod":"vehiculos-punto","carreras":"carreras","peluquerias":"tiendas-servicios","electronica":"tiendas-servicios","hospitales":"tiendas-servicios","campos-tiro":"campos-de-tiro","secretos":"secretos-botin","cajeros":"dinero","animales":"animales-punto","gimnasios":"gimnasios","cafeterias":"tiendas-servicios"};
   var GUIA_POR_GRUPO={robos:"secretos-botin",coleccionables:"coleccionables",vehiculos:"vehiculos-punto",propiedades:"tiendas-servicios",otros:"curiosidades"};
-  function enlaceGuia(sub,grupo,hash){return "guia.html#"+(hash||GUIA_POR_SUB[sub]||GUIA_POR_GRUPO[grupo]||"curiosidades");}
+  function enlaceGuia(sub,grupo,hash){return "guia.html?v=20261218d#"+(hash||GUIA_POR_SUB[sub]||GUIA_POR_GRUPO[grupo]||"curiosidades");}
   /* hash exacto: desc-<id> (ficha del descubrimiento), lugar-<nombre>
      (landmark con correspondencia) u objetivo-<sub>; guia.html lo resuelve
      abriendo la ficha exacta o, si no existe, su sección desplegada. */
@@ -2352,9 +2355,9 @@
         source:"detalle-etiquetas",minzoom:cfg[1],maxzoom:cfg[2],
         filter:["==",["get","nivel"],cfg[0]],
         layout:{"text-field":["get","nombre"],
-          "text-font":[cfg[0]<=2?"Open Sans Bold":"Open Sans Regular"],
+          "text-font":[cfg[0]<=2?"Noto Sans Bold":"Noto Sans Regular"],
           "text-size":cfg[3],"text-letter-spacing":cfg[4],
-          "text-max-width":11,"text-allow-overlap":false,
+          "text-max-width":11,"text-allow-overlap":true,
           "text-ignore-placement":true,
           "text-pitch-alignment":"map","text-rotation-alignment":"map",
           "symbol-sort-key":cfg[0]},
@@ -2375,7 +2378,7 @@
       minzoom:3.1,
       layout:{"icon-image":["get","icono"],
         "icon-size":["interpolate",["linear"],["zoom"],3.1,0.38,5,0.55,7,0.72],
-        "icon-allow-overlap":false,"icon-ignore-placement":true,
+        "icon-allow-overlap":true,"icon-ignore-placement":true,
         "icon-pitch-alignment":"map","icon-rotation-alignment":"map"}});
   }
   function crearMapa3d(){
@@ -2437,8 +2440,8 @@
         "circle-color":"#fff","circle-opacity":0.95,
         "circle-stroke-width":1.3,"circle-stroke-color":"#1F151A"}});
       mapa3d.addLayer({id:"landmarks-etiqueta",type:"symbol",source:"landmarks",minzoom:3.7,
-        layout:{"text-field":["get","nombre"],"text-size":11.5,"text-offset":[0,0.9],
-        "text-anchor":"top","text-max-width":12,"text-allow-overlap":false,"text-ignore-placement":false,"symbol-sort-key":0,
+        layout:{"text-field":["get","nombre"],"text-font":["Noto Sans Regular"],"text-size":11.5,"text-offset":[0,0.9],
+        "text-anchor":"top","text-max-width":12,"text-allow-overlap":true,"text-ignore-placement":true,"symbol-sort-key":0,
         "text-pitch-alignment":"map","text-rotation-alignment":"map"},
         paint:{"text-color":"#FDEFE3","text-halo-color":"rgba(31,21,26,.92)","text-halo-width":1.5}});
       mapa3d.on("click","landmarks",function(e){
@@ -2456,7 +2459,7 @@
         "circle-stroke-width":2.6,"circle-stroke-color":"#ffffff",
         "circle-pitch-alignment":"map"}});
       mapa3d.addLayer({id:"pines-etiqueta",type:"symbol",source:"pines",minzoom:4.6,
-        layout:{"text-field":["get","titulo"],"text-size":12,
+        layout:{"text-field":["get","titulo"],"text-font":["Noto Sans Regular"],"text-size":12,
         "text-offset":[0,1.5],"text-anchor":"top","text-max-width":14,"text-allow-overlap":false,"text-ignore-placement":false,"symbol-sort-key":["get","prioridad"],
         "text-pitch-alignment":"map","text-rotation-alignment":"map"},
         paint:{"text-color":"#fff","text-halo-color":"rgba(31,21,26,.9)","text-halo-width":1.6}});
@@ -2521,7 +2524,7 @@
       capasMapa[par[1]]=!capasMapa[par[1]];
       b.setAttribute("aria-pressed",String(capasMapa[par[1]]));
       if(par[1]==="detalle"&&capasMapa.detalle&&mapa3d&&mapa3d.getLayer&&mapa3d.getLayer("objetivos")){ anadirDetalleMapa();
-        if(mapa3d.moveLayer){["landmarks-etiqueta","pines","pines-etiqueta"].forEach(function(id){if(mapa3d.getLayer(id))mapa3d.moveLayer(id);});} }
+        if(mapa3d.moveLayer){["pines","landmarks-etiqueta","pines-etiqueta"].forEach(function(id){if(mapa3d.getLayer(id))mapa3d.moveLayer(id);});} }
       if(par[1]==="objetivos") mostrarObjetivos=capasMapa.objetivos;
       aplicarCapasMapa();
     });

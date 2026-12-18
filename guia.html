@@ -670,12 +670,18 @@
      Sin ficha exacta, se abre su sección desplegada. */
   var GUIA_POR_SUB={"cajas-fuertes":"secretos-botin","landmark":"curiosidades","murales":"coleccionables","ropa":"tiendas-servicios","armerias":"armas-punto","veh-destacados":"vehiculos-punto","robos-relampago":"secretos-botin","garajes":"vehiculos-punto","caza":"animales-punto","kenton":"secretos-botin","pesca":"pesca","armas-unicas":"armas-punto","veh-moses":"vehiculos-punto","veh-compendio":"vehiculos-punto","tiendas-servicios":"tiendas-servicios","golf":"golf","drones":"drones","easter-eggs":"curiosidades","veh-pay-n-spray":"vehiculos-punto","operaciones-ilegales":"secretos-botin","meditacion":"meditacion","peristas":"dinero","veh-talleres-mod":"vehiculos-punto","carreras":"carreras","peluquerias":"tiendas-servicios","electronica":"tiendas-servicios","hospitales":"tiendas-servicios","campos-tiro":"campos-de-tiro","secretos":"secretos-botin","cajeros":"dinero","animales":"animales-punto","gimnasios":"gimnasios","cafeterias":"tiendas-servicios"};
   var GUIA_POR_GRUPO={robos:"secretos-botin",coleccionables:"coleccionables",vehiculos:"vehiculos-punto",propiedades:"tiendas-servicios",otros:"curiosidades"};
+  function desplazarHash(el){
+    if(!el) return;
+    var ir=function(){ el.scrollIntoView({block:"start",behavior:"auto"}); };
+    if(window.requestAnimationFrame) requestAnimationFrame(function(){ requestAnimationFrame(ir); }); else ir();
+    setTimeout(ir,350); setTimeout(ir,900);
+  }
   function abrirEntradaExacta(ent){
     if(!ent) return false;
     var seccion = ent.closest(".categoria");
     if(seccion){ cerrarOtrasCategorias(seccion.querySelector(".cat-btn")); fijar(seccion.querySelector(".cat-btn"), true); }
     abrirFicha(ent.querySelector(".ent-btn"), false);
-    ent.scrollIntoView({block:"start"});
+    desplazarHash(ent);
     return true;
   }
   function abrirSeccion(idSeccion){
@@ -683,7 +689,7 @@
     if(!cat) return;
     cerrarOtrasCategorias(cat.querySelector(".cat-btn"));
     fijar(cat.querySelector(".cat-btn"), true);
-    cat.scrollIntoView({block:"start"});
+    desplazarHash(cat);
   }
   function abrirHash(){
     var id = decodeURIComponent((location.hash||"").slice(1));
@@ -717,7 +723,7 @@
     } else if(cat && cat.classList.contains("bloque")){
       var primeraCat = cat.querySelector(".cat-btn");
       if(primeraCat){ cerrarOtrasCategorias(primeraCat); fijar(primeraCat,true); }
-      cat.scrollIntoView({block:"start"});
+      desplazarHash(cat);
     } else if(cat && cat.classList.contains("categoria")){
       abrirSeccion(id);
     }
