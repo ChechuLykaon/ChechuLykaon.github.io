@@ -1,10 +1,11 @@
-// Top Leonida: podios por red y últimos vídeos largos.
+// Top Leonida: podios por red, últimos vídeos largos y objetivo 500.
 // Lo actualiza el sistema de sincronización (cron top-leonida-sync) con
 // cifras reales de cada plataforma y su fecha; nunca cifras inventadas ni
 // enlaces a piezas aún no estrenadas. Los últimos descubrimientos NO van
 // aquí: salen solos de datos.js, la misma fuente que el mapa.
 window.TOP_LEONIDA = {
   actualizado: "18/12/2026",
+  objetivo: { seguidores: 160, meta: 500, fechaMeta: "14/03/2027" },
   redes: [
     {
       nombre: "Instagram",
