@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://discord.com https://api.ivr.fi https://decapi.me https://chechulykaon.goatcounter.com https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F151A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -620,7 +622,7 @@
   /* El state se genera SOLO al pulsar el botón: si se generara al cargar,
      sobrescribiría el guardado antes de validar el retorno de Discord. */
   $("login-discord").addEventListener("click",function(){
-    var estado = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    var estado = Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
     try { sessionStorage.setItem("chechulykaon-oauth-state", estado); localStorage.setItem("chechulykaon-oauth-state", estado); } catch(e){}
     $("login-discord").href = "https://discord.com/oauth2/authorize?client_id=" + DISCORD_CLIENT_ID
       + "&response_type=token&redirect_uri=" + encodeURIComponent("https://chechulykaon.github.io/codigos.html")
