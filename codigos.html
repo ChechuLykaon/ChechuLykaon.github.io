@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://demotiles.maplibre.org https://discord.com https://api.ivr.fi https://decapi.me https://chechulykaon.goatcounter.com https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://demotiles.maplibre.org https://discord.com https://api.ivr.fi https://decapi.me https://chechulykaon.goatcounter.com; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F151A">
@@ -498,7 +498,7 @@
       </div>
       <div id="mapa-3d" hidden aria-label="Mapa 3D navegable de Leonida"></div>
       <div class="capas-bar" role="group" aria-label="Capas del mapa">
-        <button type="button" id="capa-detalle" aria-pressed="false" title="Mostrar u ocultar la cartografía recreada de Leonida">🗺️ Detalle</button>
+        <button type="button" id="capa-detalle" aria-pressed="true" title="Mostrar u ocultar la cartografía recreada de Leonida">🗺️ Detalle</button>
         <button type="button" id="capa-objetivos" aria-pressed="true" title="Mostrar u ocultar los 7.008 objetivos">🎯 Objetivos</button>
         <button type="button" id="capa-lugares" aria-pressed="true" title="Mostrar u ocultar lugares con nombre">🏛️ Lugares</button>
         <button type="button" id="capa-descubrimientos" aria-pressed="true" title="Mostrar u ocultar los descubrimientos en el mapa">📍 Descubrimientos</button>
@@ -2080,69 +2080,27 @@
   });
 
 
-  /* ===== Base de detalle + lugares de Leonida =====
-     Visor propio: los tiles se sirven por
-     jsDelivr desde su repo público y se alinean sobre el póster oficial con
-     una transformación afín por anclas (Port Gellhorn, Vice Beach, Hamlet,
-     Ambrosía, Watson Bay, aeropuerto): la geografía fan previa no calca el
-     póster, así que en modo tiles la posición de nuestros pines es
-     aproximada; la base oficial sigue siendo la de referencia y cada
+  /* ===== Lugares de Leonida sobre la base oficial =====
+     Sin tiles externos: la base es el póster oficial en 2D y la
+     cartografía recreada propia (mapa-detalle.js) en el motor 2D/3D.
+     La capa de lugares se dibuja sobre la base oficial y cada
      descubrimiento conserva su ficha con captura y clip propios. */
   var modoTiles=false;
-  var TILE_BASE="https://cdn.jsdelivr.net/gh/gta6map/gta6map.github.io@main/tiles/dupzor,51/";
-  var TILE_RANGOS={0:[[0,0],[0,0]],1:[[0,0],[1,1]],2:[[0,0],[2,2]],3:[[0,1],[4,5]],
-    4:[[0,2],[9,11]],5:[[0,4],[19,23]],6:[[0,8],[38,47]]};
   function mundoAPosterX(wx){return wx*0.0067739+72.8676;}
   function mundoAPosterY(wy){return -wy*0.00467+53.6303;}
   function posterAMundoX(px){return (px-72.8676)/0.0067739;}
   function posterAMundoY(py){return (53.6303-py)/0.00467;}
-  var tilesCache={},tilesPendiente=false;
+  var tilesPendiente=false;
   function programarTiles(){
     if(!modoTiles||tilesPendiente) return;
     tilesPendiente=true;
     requestAnimationFrame(function(){tilesPendiente=false;dibujarTiles();dibujarLandmarks();});
   }
   function dibujarTiles(){
-    var capa=$("tiles-capa"); if(!capa) return;
-    capa.hidden=!modoTiles;
+    /* Sin capa de tiles externa: la base oficial siempre visible. */
+    var capa=$("tiles-capa"); if(capa){capa.hidden=true;capa.innerHTML="";}
     var imgPoster=$("stage").querySelector("img.mapa");
-    if(imgPoster) imgPoster.style.opacity=modoTiles?"0":"1";
-    if(!modoTiles) return;
-    var vp=$("viewport"),stage=$("stage");
-    var z=Math.max(0,Math.min(6,2+Math.round(Math.log2(Math.max(0.7,escala)))));
-    var n=Math.pow(2,z), tileMundo=32768/n;
-    /* Rect visible en % del póster -> mundo -> índices de tile */
-    var ox=(vp.clientWidth-stage.offsetWidth)/2+tx;
-    var px0=-ox/(stage.offsetWidth*escala)*100, px1=(vp.clientWidth-ox)/(stage.offsetWidth*escala)*100;
-    var py0=-ty/(stage.offsetHeight*escala)*100, py1=(vp.clientHeight-ty)/(stage.offsetHeight*escala)*100;
-    var wx0=posterAMundoX(px0), wx1=posterAMundoX(px1);
-    var wyTop=posterAMundoY(py0), wyBot=posterAMundoY(py1);
-    var tx0=Math.floor((wx0+16384)/tileMundo), tx1=Math.floor((wx1+16384)/tileMundo);
-    var ty0=Math.floor((16384-wyTop)/tileMundo), ty1=Math.floor((16384-wyBot)/tileMundo);
-    var r=TILE_RANGOS[z];
-    tx0=Math.max(r[0][0],tx0); tx1=Math.min(r[1][0],tx1);
-    ty0=Math.max(r[0][1],ty0); ty1=Math.min(r[1][1],ty1);
-    var vistos={};
-    for(var tyi=ty0;tyi<=ty1;tyi++) for(var txi=tx0;txi<=tx1;txi++){
-      var clave=z+"/"+tyi+"/"+txi; vistos[clave]=true;
-      var img=tilesCache[clave];
-      if(!img){
-        img=document.createElement("img");
-        img.alt=""; img.draggable=false; img.decoding="async";
-        img.src=TILE_BASE+z+"/"+z+","+tyi+","+txi+".jpg";
-        tilesCache[clave]=img; capa.appendChild(img);
-      }
-      var mundoIzq=txi*tileMundo-16384, mundoArr=16384-tyi*tileMundo;
-      img.style.left=mundoAPosterX(mundoIzq)+"%";
-      img.style.top=mundoAPosterY(mundoArr)+"%";
-      img.style.width=(tileMundo*0.0067739)+"%";
-      img.style.height=(tileMundo*0.00467)+"%";
-    }
-    Object.keys(tilesCache).forEach(function(k){
-      if(!vistos[k]){tilesCache[k].remove();delete tilesCache[k];}
-    });
-    capa.setAttribute("data-z",String(z));
-    capa.setAttribute("data-tiles",String(Object.keys(vistos).length));
+    if(imgPoster) imgPoster.style.opacity="1";
   }
   var TIPOS_LANDMARK={commercial:"Comercial",residential:"Residencial",hotel:"Hotel",
     entertainment:"Ocio",transport:"Transporte",government:"Gobierno",public:"Público",
@@ -2214,11 +2172,11 @@
 
 
   /* ===== Mapa 3D REAL (MapLibre GL JS, BSD-3, autoalojado en lib/) =====
-     Motor WebGL con pitch/rotación como las apps de mapas, sobre los tiles
-     raster de detalle servidos por
-     jsDelivr. El 2D oficial sigue siendo la referencia; en 3D los pines van
-     por la misma transformación afín póster<->mundo, así que su posición es
-     aproximada igual que en modo tiles. Verificador/Descubrimientos no se
+     Motor WebGL con pitch/rotación como las apps de mapas, sobre la
+     cartografía recreada propia (mapa-detalle.js), sin tiles externos.
+     El 2D oficial sigue siendo la referencia; en 3D los pines van
+     por la misma transformación afín póster<->mundo.
+     Verificador/Descubrimientos no se
      tocan: tocar un pin abre la misma ficha con captura y clip. */
   var modo3d=false, vistaInclinada=false, mapa3d=null, cargando3d=false;
   function mundoALngLat(wx,wy){
@@ -2241,8 +2199,8 @@
      Capas vectoriales propias trazadas desde el Mapa oficial de Leonida
      como referencia: costa, terreno, urbano, callejero como red de líneas con casing,
      etiquetas y escudos. Coordenadas en % del póster convertidas con
-     posterALngLat, ancladas al plano en 2D y 3D. Los tiles libres solo
-     quedan como micro-detalle tenue a zoom profundo (>5.2). */
+     posterALngLat, ancladas al plano en 2D y 3D. Es la única base del
+     motor: no hay tiles externos. */
   var DETALLE_CAPAS=[
     ["detalle-somero","somero","#35a9c2","#14586e"],
     ["detalle-somero2","somero2","#5dbccb","#1d6a80"],
@@ -2386,12 +2344,8 @@
     if(mapa3d){mapa3d.resize();refrescarPines3d();return;}
     mapa3d=new maplibregl.Map({
       container:"mapa-3d",
-      style:{version:8,glyphs:"https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",sources:{tiles:{type:"raster",
-        tiles:["https://cdn.jsdelivr.net/gh/gta6map/gta6map.github.io@main/tiles/dupzor,51/{z}/{z},{y},{x}.jpg"],
-        tileSize:256,minzoom:0,maxzoom:6,
-        attribution:"Cartografía recreada desde el Mapa oficial de Leonida"}},
-        layers:[{id:"fondo",type:"background",paint:{"background-color":"#1190ad"}},
-                {id:"base",type:"raster",source:"tiles",paint:{"raster-opacity":1}}]},
+      style:{version:8,glyphs:"https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",sources:{},
+        layers:[{id:"fondo",type:"background",paint:{"background-color":"#1190ad"}}]},
       center:posterALngLat(58,52),zoom:2.2,pitch:vistaInclinada?55:0,bearing:vistaInclinada?-16:0,
       maxBounds:[posterALngLat(-8,108),posterALngLat(108,-8)],
       minZoom:1.8,maxZoom:8,maxPitch:60,dragRotate:true,touchPitch:true,fadeDuration:120,pixelRatio:Math.min(window.devicePixelRatio||1,2),
@@ -2450,7 +2404,7 @@
       });
       /* Pines como capas GeoJSON del propio motor (circle+symbol con
          pitch/rotation-alignment "map"): quedan pegados al plano y se
-         mueven con tiles en arrastre/zoom/rotación, sin marcadores HTML
+         mueven con el mapa en arrastre/zoom/rotación, sin marcadores HTML
          en espacio de pantalla que floten independientes. */
       mapa3d.addSource("pines",{type:"geojson",data:datosPines3d()});
       mapa3d.addLayer({id:"pines",type:"circle",source:"pines",
@@ -2488,9 +2442,9 @@
     if(fuente&&fuente.setData) fuente.setData(datos3d);
     var c=$("mapa-3d"); if(c) c.setAttribute("data-pines",String(datos3d.features.length));
   }
-  /* Capas rápidas + modo oscuro (filtro sobre los mismos tiles libres;
+  /* Capas rápidas + modo oscuro (sobre la cartografía recreada propia;
      no hay satélite de Leonida: es un mundo ficticio). */
-  var capasMapa={detalle:false,objetivos:true,lugares:true,descubrimientos:true,oscuro:false};
+  var capasMapa={detalle:true,objetivos:true,lugares:true,descubrimientos:true,oscuro:false};
   function aplicarCapasMapa(){
     if(!mapa3d||!mapa3d.getLayer) return;
     var vis=function(id,on){if(mapa3d.getLayer(id))mapa3d.setLayoutProperty(id,"visibility",on?"visible":"none");};
@@ -2510,12 +2464,7 @@
           mapa3d.setPaintProperty(capa[0]+"-casing","line-color",capasMapa.oscuro?"#232b30":"#5b6b73");});
       if(mapa3d.getLayer("detalle-pistas"))
         mapa3d.setPaintProperty("detalle-pistas","line-color",capasMapa.oscuro?"#7d878e":"#cfd6da");
-      mapa3d.setPaintProperty("base","raster-opacity",capasMapa.detalle
-        ?["interpolate",["linear"],["zoom"],5.2,0,6.2,0.55,7.5,0.8]:1);
-      mapa3d.setPaintProperty("base","raster-brightness-max",capasMapa.oscuro?0.52:1);
-      mapa3d.setPaintProperty("base","raster-saturation",capasMapa.oscuro?-0.25:0);
-      mapa3d.setPaintProperty("base","raster-contrast",capasMapa.oscuro?0.12:0);}catch(e){}
-    }
+    }catch(e){}}
   }
   [["capa-detalle","detalle"],["capa-objetivos","objetivos"],["capa-lugares","lugares"],["capa-descubrimientos","descubrimientos"],["capa-oscuro","oscuro"]]
   .forEach(function(par){
@@ -2529,7 +2478,7 @@
       aplicarCapasMapa();
     });
   });
-  /* Base principal: tiles de detalle en MapLibre,
+  /* Base principal: cartografía recreada propia en MapLibre,
      2D plano o 3D inclinado con el mismo motor y puntos anclados como
      capas GeoJSON. La cartografía recreada (mapa-detalle.js) es la protagonista; el póster JPG queda solo de respaldo si WebGL falla. */
   function activarMotorMapa(){
@@ -2559,7 +2508,7 @@
     this.setAttribute("aria-pressed",String(modoTiles));
     dibujarTiles(); dibujarLandmarks();
     avisoMapa(modoTiles
-      ? "🧩 Base de detalle + 696 lugares. Zoom profundo; nuestros pines van aproximados en esta base."
+      ? "🧩 696 lugares sobre la base oficial de Leonida."
       : "🗺️ Base oficial de Leonida: pines en su zona verificada.",5200);
   });
 
