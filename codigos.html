@@ -460,6 +460,7 @@
       </div>
       <div id="mapa-3d" hidden aria-label="Mapa 3D navegable de Leonida"></div>
       <div class="capas-bar" role="group" aria-label="Capas del mapa">
+        <button type="button" id="capa-detalle" aria-pressed="true" title="Mostrar u ocultar la cartografía recreada de Leonida">🗺️ Detalle</button>
         <button type="button" id="capa-objetivos" aria-pressed="true" title="Mostrar u ocultar los 7.008 objetivos">🎯 Objetivos</button>
         <button type="button" id="capa-lugares" aria-pressed="true" title="Mostrar u ocultar lugares con nombre">🏛️ Lugares</button>
         <button type="button" id="capa-oscuro" aria-pressed="false" title="Modo oscuro del mapa">🌙 Oscuro</button>
@@ -480,7 +481,7 @@
       <div class="coords" id="coords" aria-hidden="true"></div>
       <div class="objetivos-cuenta-mapa" id="objetivos-cuenta-mapa">🎯 7.008 objetivos por zona</div>
       <div class="ayuda-mapa">🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar</div>
-      <div class="leyenda"><strong>Leyenda</strong><br>🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar · ⌂ vista general<br>📍 Rosa: probado en mi partida, zona verificada<br>🧪 Ámbar: localización por probar<br>✅ Verde: ya lo marcaste<br>✋ Cian: marcado por ChechuLykaon YT sin VOD<br>🎯 Puntos pequeños: 7.008 objetivos esquemáticos agrupados por zona/categoría, no coordenadas exactas<br>🔴 Robos · 🟠 Coleccionables · 🔵 Vehículos · 🟢 Otros · 🟣 Progreso<br>👁️ Activa u oculta categorías en el panel · «Solo» aísla una · ▸ lista sus marcadores<br>⭐ Favoritos y 📌 marcadores tuyos, solo en tu navegador<br>🧩 Tiles y landmarks: <a href="https://github.com/gta6map/gta6map.github.io" style="color:#F7ACB2">gta6map</a> (dominio público), gracias a sus contribuidores</div>
+      <div class="leyenda"><strong>Leyenda</strong><br>🧭 Pellizca con dos dedos o usa +/− · doble toque para acercar · ⌂ vista general<br>📍 Rosa: probado en mi partida, zona verificada<br>🧪 Ámbar: localización por probar<br>✅ Verde: ya lo marcaste<br>✋ Cian: marcado por ChechuLykaon YT sin VOD<br>🎯 Puntos pequeños: 7.008 objetivos esquemáticos agrupados por zona/categoría, no coordenadas exactas<br>🔴 Robos · 🟠 Coleccionables · 🔵 Vehículos · 🟢 Otros · 🟣 Progreso<br>👁️ Activa u oculta categorías en el panel · «Solo» aísla una · ▸ lista sus marcadores<br>⭐ Favoritos y 📌 marcadores tuyos, solo en tu navegador<br>🗺️ Cartografía recreada desde el Mapa oficial de Leonida · micro-detalle y landmarks: <a href="https://github.com/gta6map/gta6map.github.io" style="color:#F7ACB2">gta6map</a> (dominio público), gracias a sus contribuidores</div>
       <article class="ficha" id="ficha" hidden></article>
     </div>
   </section>
@@ -571,6 +572,7 @@
 
 <script src="datos.js"></script>
 <script src="landmarks.js"></script>
+<script src="mapa-detalle.js"></script>
 <script>
 (function(){
   var datos = window.DESCUBRIMIENTOS || [];
@@ -2173,17 +2175,130 @@
     sc.onerror=function(){cargando3d=false;modo3d=false;$("viewport").classList.remove("modo-3d");$("mapa-3d").hidden=true;avisoMapa("⚠️ No se pudo cargar el motor del mapa; respaldo en imagen");};
     document.head.appendChild(sc);
   }
+
+  /* ===== Cartografía recreada de Leonida (mapa-detalle.js) =====
+     Capas vectoriales propias trazadas desde el Mapa oficial de Leonida
+     como referencia: costa, terreno, urbano, callejero en cintas,
+     etiquetas y escudos. Coordenadas en % del póster convertidas con
+     posterALngLat, ancladas al plano en 2D y 3D. Los tiles libres solo
+     quedan como micro-detalle tenue a zoom profundo (>5.2). */
+  var DETALLE_CAPAS=[
+    ["detalle-somero","somero","#35a9c2","#14586e"],
+    ["detalle-somero2","somero2","#5dbccb","#1d6a80"],
+    ["detalle-tierra","tierra","#7fae72","#33523a"],
+    ["detalle-urbano","urbano","#aeb6bb","#565e66"],
+    ["detalle-claro","claro","#93bd7d","#3d6344"],
+    ["detalle-bosque","bosque","#527f57","#27452f"],
+    ["detalle-arena","arena","#e6d3a3","#8a7a52"],
+    ["detalle-vias-casing","viasCasing","#5b6b73","#2c353b"],
+    ["detalle-vias","vias","#f7f5ee","#c9c4b4"],
+    ["detalle-carreteras","carreteras","#ffe9b8","#b39b5e"],
+    ["detalle-autopistas","autopistas","#ffc65c","#c78f2e"]];
+  var DETALLE_IDS=DETALLE_CAPAS.map(function(c){return c[0];})
+    .concat(["detalle-pistas","detalle-etiquetas-1","detalle-etiquetas-2",
+             "detalle-etiquetas-3","detalle-etiquetas-4","detalle-escudos"]);
+  function detalleGeoJSON(clave){
+    var polys=(window.MAPA_DETALLE||{})[clave]||[];
+    return {type:"FeatureCollection",features:polys.map(function(poly){
+      return {type:"Feature",properties:{},geometry:{type:"Polygon",
+        coordinates:poly.map(function(ring){
+          var r=ring.map(function(p){return posterALngLat(p[0],p[1]);});
+          if(r.length&&String(r[0])!==String(r[r.length-1]))r.push(r[0]);
+          return r;})}};})};
+  }
+  function iconoEscudo(tipo,numero){
+    var c=document.createElement("canvas");c.width=76;c.height=60;
+    var g=c.getContext("2d");if(!g)return null;
+    g.lineJoin="round";
+    function escudoPath(){
+      g.beginPath();g.moveTo(8,6);g.lineTo(68,6);g.lineTo(68,26);
+      g.quadraticCurveTo(68,46,38,56);g.quadraticCurveTo(8,46,8,26);g.closePath();
+    }
+    if(tipo==="i"){
+      escudoPath();g.fillStyle="#2456a6";g.fill();
+      g.save();escudoPath();g.clip();g.fillStyle="#c0392b";g.fillRect(8,6,60,13);g.restore();
+      escudoPath();g.lineWidth=3;g.strokeStyle="#fff";g.stroke();
+      g.fillStyle="#fff";
+    }else if(tipo==="e"){
+      escudoPath();g.fillStyle="#1d3557";g.fill();
+      g.lineWidth=3;g.strokeStyle="#f2c14e";g.stroke();g.fillStyle="#f2c14e";
+    }else{
+      escudoPath();g.fillStyle="#fff";g.fill();
+      g.lineWidth=3;g.strokeStyle="#222";g.stroke();g.fillStyle="#222";
+    }
+    g.font="bold "+(numero.length>2?21:25)+"px Arial,sans-serif";
+    g.textAlign="center";g.textBaseline="middle";
+    g.fillText(numero,38,tipo==="i"?36:30);
+    return c;
+  }
+  function anadirDetalleMapa(){
+    if(!window.MAPA_DETALLE||mapa3d.getSource("detalle-tierra"))return;
+    DETALLE_CAPAS.forEach(function(capa){
+      mapa3d.addSource(capa[0],{type:"geojson",data:detalleGeoJSON(capa[1])});
+      mapa3d.addLayer({id:capa[0],type:"fill",source:capa[0],
+        paint:{"fill-color":capasMapa.oscuro?capa[3]:capa[2],
+          "fill-opacity":["interpolate",["linear"],["zoom"],5.5,1,7,0.8],
+          "fill-antialias":true}});
+    });
+    mapa3d.addSource("detalle-pistas",{type:"geojson",data:{type:"FeatureCollection",
+      features:(window.MAPA_DETALLE.pistas||[]).map(function(l){
+        return {type:"Feature",properties:{},geometry:{type:"LineString",
+          coordinates:l.map(function(p){return posterALngLat(p[0],p[1]);})}};})}});
+    mapa3d.addLayer({id:"detalle-pistas",type:"line",source:"detalle-pistas",
+      layout:{"line-cap":"round"},
+      paint:{"line-color":capasMapa.oscuro?"#7d878e":"#cfd6da",
+        "line-width":["interpolate",["linear"],["zoom"],3,2,6,7]}});
+    mapa3d.addSource("detalle-etiquetas",{type:"geojson",data:{type:"FeatureCollection",
+      features:(window.MAPA_DETALLE.etiquetas||[]).map(function(e){
+        return {type:"Feature",properties:{nombre:e[0],nivel:e[3]},
+          geometry:{type:"Point",coordinates:posterALngLat(e[1],e[2])}};})}});
+    [[1,1.8,5.4,["interpolate",["linear"],["zoom"],2,12,4,18],0.14],
+     [2,2.7,8,["interpolate",["linear"],["zoom"],2.7,11.5,5,15],0.02],
+     [3,4.1,8,["interpolate",["linear"],["zoom"],4.1,10.5,6,13],0],
+     [4,3.4,8,["interpolate",["linear"],["zoom"],3.4,10.5,6,13],0.04]
+    ].forEach(function(cfg){
+      mapa3d.addLayer({id:"detalle-etiquetas-"+cfg[0],type:"symbol",
+        source:"detalle-etiquetas",minzoom:cfg[1],maxzoom:cfg[2],
+        filter:["==",["get","nivel"],cfg[0]],
+        layout:{"text-field":["get","nombre"],
+          "text-font":[cfg[0]<=2?"Open Sans Bold":"Open Sans Regular"],
+          "text-size":cfg[3],"text-letter-spacing":cfg[4],
+          "text-max-width":11,"text-allow-overlap":false,
+          "text-ignore-placement":false,
+          "text-pitch-alignment":"map","text-rotation-alignment":"map",
+          "symbol-sort-key":cfg[0]},
+        paint:{"text-color":cfg[0]===4?"#dff6fb":"#ffffff",
+          "text-halo-color":"rgba(20,55,45,.85)","text-halo-width":1.4}});
+    });
+    (window.MAPA_DETALLE.escudos||[]).forEach(function(e){
+      var id="escudo-"+e[3]+"-"+e[0];
+      if(mapa3d.hasImage&&mapa3d.hasImage(id))return;
+      var img=iconoEscudo(e[3],e[0]);
+      if(img&&mapa3d.addImage)mapa3d.addImage(id,img);
+    });
+    mapa3d.addSource("detalle-escudos",{type:"geojson",data:{type:"FeatureCollection",
+      features:(window.MAPA_DETALLE.escudos||[]).map(function(e){
+        return {type:"Feature",properties:{icono:"escudo-"+e[3]+"-"+e[0]},
+          geometry:{type:"Point",coordinates:posterALngLat(e[1],e[2])}};})}});
+    mapa3d.addLayer({id:"detalle-escudos",type:"symbol",source:"detalle-escudos",
+      minzoom:3.1,
+      layout:{"icon-image":["get","icono"],
+        "icon-size":["interpolate",["linear"],["zoom"],3.1,0.34,5,0.5,7,0.66],
+        "icon-allow-overlap":false,"icon-ignore-placement":false,
+        "icon-pitch-alignment":"map","icon-rotation-alignment":"map"}});
+  }
   function crearMapa3d(){
     var cont=$("mapa-3d"); cont.hidden=false;
     if(mapa3d){mapa3d.resize();refrescarPines3d();return;}
     mapa3d=new maplibregl.Map({
       container:"mapa-3d",
-      style:{version:8,sources:{tiles:{type:"raster",
+      style:{version:8,glyphs:"https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",sources:{tiles:{type:"raster",
         tiles:["https://cdn.jsdelivr.net/gh/gta6map/gta6map.github.io@main/tiles/dupzor,51/{z}/{z},{y},{x}.jpg"],
         tileSize:256,minzoom:0,maxzoom:6,
-        attribution:"Tiles y landmarks: gta6map (dominio público)"}},
-        layers:[{id:"fondo",type:"background",paint:{"background-color":"#7fb3c8"}},
-                {id:"base",type:"raster",source:"tiles"}]},
+        attribution:"Cartografía recreada desde el Mapa oficial de Leonida · Tiles y landmarks: gta6map (dominio público)"}},
+        layers:[{id:"fondo",type:"background",paint:{"background-color":"#1190ad"}},
+                {id:"base",type:"raster",source:"tiles",paint:{"raster-opacity":
+                  ["interpolate",["linear"],["zoom"],5.2,0,6.2,0.55,7.5,0.8]}}]},
       center:posterALngLat(58,52),zoom:2.2,pitch:vistaInclinada?55:0,bearing:vistaInclinada?-16:0,
       maxBounds:[posterALngLat(-8,108),posterALngLat(108,-8)],
       minZoom:1.8,maxZoom:8,maxPitch:60,dragRotate:true,touchPitch:true,fadeDuration:120,pixelRatio:Math.min(window.devicePixelRatio||1,2),
@@ -2191,6 +2306,7 @@
     });
     mapa3d.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
     mapa3d.on("load",function(){
+      anadirDetalleMapa();
       /* 7.008 objetivos esquemáticos como capa GPU */
       mapa3d.addSource("objetivos",{type:"geojson",data:{type:"FeatureCollection",
         features:puntosObjetivos.map(function(o){return{type:"Feature",
@@ -2295,19 +2411,27 @@
   }
   /* Capas rápidas + modo oscuro (filtro sobre los mismos tiles libres;
      no hay satélite de Leonida: es un mundo ficticio). */
-  var capasMapa={objetivos:true,lugares:true,oscuro:false};
+  var capasMapa={detalle:true,objetivos:true,lugares:true,oscuro:false};
   function aplicarCapasMapa(){
     if(!mapa3d||!mapa3d.getLayer) return;
     var vis=function(id,on){if(mapa3d.getLayer(id))mapa3d.setLayoutProperty(id,"visibility",on?"visible":"none");};
+    DETALLE_IDS.forEach(function(id){vis(id,capasMapa.detalle);});
     vis("objetivos",capasMapa.objetivos);
     vis("landmarks",capasMapa.lugares); vis("landmarks-etiqueta",capasMapa.lugares);
     if(mapa3d.setPaintProperty){try{
+      DETALLE_CAPAS.forEach(function(capa){
+        if(mapa3d.getLayer(capa[0]))
+          mapa3d.setPaintProperty(capa[0],"fill-color",capasMapa.oscuro?capa[3]:capa[2]);});
+      if(mapa3d.getLayer("detalle-pistas"))
+        mapa3d.setPaintProperty("detalle-pistas","line-color",capasMapa.oscuro?"#7d878e":"#cfd6da");
+      mapa3d.setPaintProperty("base","raster-opacity",capasMapa.detalle
+        ?["interpolate",["linear"],["zoom"],5.2,0,6.2,0.55,7.5,0.8]:1);
       mapa3d.setPaintProperty("base","raster-brightness-max",capasMapa.oscuro?0.52:1);
       mapa3d.setPaintProperty("base","raster-saturation",capasMapa.oscuro?-0.25:0);
       mapa3d.setPaintProperty("base","raster-contrast",capasMapa.oscuro?0.12:0);}catch(e){}
     }
   }
-  [["capa-objetivos","objetivos"],["capa-lugares","lugares"],["capa-oscuro","oscuro"]]
+  [["capa-detalle","detalle"],["capa-objetivos","objetivos"],["capa-lugares","lugares"],["capa-oscuro","oscuro"]]
   .forEach(function(par){
     var b=$(par[0]); if(!b) return;
     b.addEventListener("click",function(){
@@ -2319,7 +2443,7 @@
   });
   /* Base principal: tiles libres gta6map (dominio público) en MapLibre,
      2D plano o 3D inclinado con el mismo motor y puntos anclados como
-     capas GeoJSON. El póster JPG queda solo de respaldo si WebGL falla. */
+     capas GeoJSON. La cartografía recreada (mapa-detalle.js) es la protagonista; el póster JPG queda solo de respaldo si WebGL falla. */
   function activarMotorMapa(){
     modo3d=true;
     $("viewport").classList.add("modo-3d");
