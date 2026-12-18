@@ -139,6 +139,10 @@
   .mapa-viewport.modo-3d .mapa-stage{visibility:hidden}
   .mapa-viewport.modo-3d{cursor:auto}
   .zoom button[aria-pressed="true"]{background:var(--pink);color:#1F151A}
+  .capas-bar{position:absolute;left:10px;bottom:10px;z-index:7;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 90px)}
+  .capas-bar button{min-height:40px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(31,21,26,.92);color:#fff;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+  .capas-bar button[aria-pressed="true"]{background:var(--pink);color:#1F151A}
+  .capas-bar button[aria-pressed="false"]{opacity:.65}
   .mapa-stage{position:absolute;left:50%;top:0;width:min(760px,100%);transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-select:none}
   .mapa-stage img.mapa{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
   #tiles-capa{position:absolute;inset:0;z-index:1;overflow:hidden;background:#7fb3c8}
@@ -453,6 +457,11 @@
         <div id="pines"></div>
       </div>
       <div id="mapa-3d" hidden aria-label="Mapa 3D navegable de Leonida"></div>
+      <div class="capas-bar" role="group" aria-label="Capas del mapa">
+        <button type="button" id="capa-objetivos" aria-pressed="true" title="Mostrar u ocultar los 7.008 objetivos">🎯 Objetivos</button>
+        <button type="button" id="capa-lugares" aria-pressed="true" title="Mostrar u ocultar lugares con nombre">🏛️ Lugares</button>
+        <button type="button" id="capa-oscuro" aria-pressed="false" title="Modo oscuro del mapa">🌙 Oscuro</button>
+      </div>
       <div class="zoom">
         <button type="button" id="zoom-mas" aria-label="Acercar">+</button>
         <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
@@ -2199,7 +2208,7 @@
                 {id:"base",type:"raster",source:"tiles"}]},
       center:posterALngLat(58,52),zoom:2.2,pitch:vistaInclinada?55:0,bearing:vistaInclinada?-16:0,
       maxBounds:[posterALngLat(-8,108),posterALngLat(108,-8)],
-      minZoom:1.8,maxZoom:8,maxPitch:60,dragRotate:true,touchPitch:true,
+      minZoom:1.8,maxZoom:8,maxPitch:60,dragRotate:true,touchPitch:true,fadeDuration:120,pixelRatio:Math.min(window.devicePixelRatio||1,2),
       attributionControl:{compact:true}
     });
     mapa3d.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"bottom-right");
@@ -2210,15 +2219,21 @@
           geometry:{type:"Point",coordinates:posterALngLat(o.x,o.y)},
           properties:{color:coloresObjetivos[o.grupo]||"#fff"}};})}});
       mapa3d.addLayer({id:"objetivos",type:"circle",source:"objetivos",
-        paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,1.6,6,3.4],
-        "circle-color":["get","color"],"circle-opacity":0.75,
+        paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,1.1,4,2,6,3.4],
+        "circle-color":["get","color"],
+        "circle-opacity":["interpolate",["linear"],["zoom"],2,0.35,4,0.65,6,0.8],
         "circle-stroke-width":0.6,"circle-stroke-color":"rgba(0,0,0,.45)"}});
       /* 696 landmarks gta6map */
       mapa3d.addSource("landmarks",{type:"geojson",data:{type:"FeatureCollection",
         features:(window.LANDMARKS_GTA6MAP||[]).map(function(l,i){return{type:"Feature",
-          geometry:{type:"Point",coordinates:mundoALngLat(l[1],l[2])},properties:{i:i}};})}});
+          geometry:{type:"Point",coordinates:mundoALngLat(l[1],l[2])},properties:{i:i,nombre:String(l[0]||"").split(",")[0]}};})}});
       mapa3d.addLayer({id:"landmarks",type:"circle",source:"landmarks",minzoom:3.4,
         paint:{"circle-radius":4,"circle-color":"#fff","circle-stroke-width":1.6,"circle-stroke-color":"#1F151A"}});
+      mapa3d.addLayer({id:"landmarks-etiqueta",type:"symbol",source:"landmarks",minzoom:4.7,
+        layout:{"text-field":["get","nombre"],"text-size":11.5,"text-offset":[0,0.9],
+        "text-anchor":"top","text-max-width":12,"text-allow-overlap":false,
+        "text-pitch-alignment":"map","text-rotation-alignment":"map"},
+        paint:{"text-color":"#FDEFE3","text-halo-color":"rgba(31,21,26,.92)","text-halo-width":1.5}});
       mapa3d.on("click","landmarks",function(e){
         var l=(window.LANDMARKS_GTA6MAP||[])[e.features[0].properties.i];
         if(l) abrirLandmark(l);
@@ -2227,20 +2242,45 @@
          pitch/rotation-alignment "map"): quedan pegados al plano y se
          mueven con tiles en arrastre/zoom/rotación, sin marcadores HTML
          en espacio de pantalla que floten independientes. */
-      mapa3d.addSource("pines",{type:"geojson",data:datosPines3d()});
-      mapa3d.addLayer({id:"pines",type:"circle",source:"pines",
+      mapa3d.addSource("pines",{type:"geojson",data:datosPines3d(),
+        cluster:true,clusterRadius:46,clusterMaxZoom:3.9});
+      mapa3d.addLayer({id:"pines-cluster",type:"circle",source:"pines",
+        filter:["has","point_count"],
+        paint:{"circle-radius":["step",["get","point_count"],17,5,21,10,26],
+        "circle-color":"#D83B4C","circle-opacity":0.94,
+        "circle-stroke-width":2.4,"circle-stroke-color":"#fff",
+        "circle-pitch-alignment":"map"}});
+      mapa3d.addLayer({id:"pines-cluster-cuenta",type:"symbol",source:"pines",
+        filter:["has","point_count"],
+        layout:{"text-field":["get","point_count_abbreviated"],"text-size":14,
+        "text-allow-overlap":true,"text-pitch-alignment":"map",
+        "text-rotation-alignment":"map"},
+        paint:{"text-color":"#fff","text-halo-color":"rgba(31,21,26,.55)","text-halo-width":1}});
+      mapa3d.on("click","pines-cluster",function(e){
+        var f=e.features&&e.features[0]; if(!f) return;
+        var fuente=mapa3d.getSource("pines");
+        var ir=function(z){mapa3d.easeTo({center:f.geometry.coordinates,
+          zoom:Math.min(z+0.4,6),duration:650});};
+        if(fuente&&fuente.getClusterExpansionZoom){
+          var r=fuente.getClusterExpansionZoom(f.properties.cluster_id,function(err,z){if(!err)ir(z);});
+          if(r&&r.then) r.then(ir).catch(function(){ir(mapa3d.getZoom()+1.2);});
+        }else ir(mapa3d.getZoom()+1.2);
+      });
+      mapa3d.on("mouseenter","pines-cluster",function(){mapa3d.getCanvas().style.cursor="pointer";});
+      mapa3d.on("mouseleave","pines-cluster",function(){mapa3d.getCanvas().style.cursor="";});
+      mapa3d.addLayer({id:"pines",type:"circle",source:"pines",filter:["!",["has","point_count"]],
         paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,7,5,13,7,17],
         "circle-color":["get","color"],"circle-opacity":0.95,
         "circle-stroke-width":2.2,"circle-stroke-color":"#fff",
         "circle-pitch-alignment":"map"}});
-      mapa3d.addLayer({id:"pines-icono",type:"symbol",source:"pines",
+      mapa3d.addLayer({id:"pines-icono",type:"symbol",source:"pines",filter:["!",["has","point_count"]],
         layout:{"icon-image":["get","icono"],
-        "icon-size":["interpolate",["linear"],["zoom"],2,0.34,5,0.62,7,0.85],
+        "icon-size":["interpolate",["linear"],["zoom"],2,0.4,5,0.7,7,0.95],
         "icon-allow-overlap":true,"icon-ignore-placement":true,
         "icon-pitch-alignment":"map","icon-rotation-alignment":"map"}});
-      mapa3d.addLayer({id:"pines-etiqueta",type:"symbol",source:"pines",minzoom:4.6,
+      mapa3d.addLayer({id:"pines-etiqueta",type:"symbol",source:"pines",minzoom:4.6,filter:["!",["has","point_count"]],
         layout:{"text-field":["get","titulo"],"text-size":12,
-        "text-offset":[0,1.5],"text-anchor":"top","text-max-width":14,
+        "text-offset":[0,1.5],"text-anchor":"top","text-max-width":14,"text-allow-overlap":false,"text-ignore-placement":false,"symbol-sort-key":["get","prioridad"],
         "text-pitch-alignment":"map","text-rotation-alignment":"map"},
         paint:{"text-color":"#fff","text-halo-color":"rgba(31,21,26,.9)","text-halo-width":1.6}});
       mapa3d.on("styleimagemissing",function(e){
@@ -2255,7 +2295,7 @@
       });
       mapa3d.on("mouseenter","pines",function(){mapa3d.getCanvas().style.cursor="pointer";});
       mapa3d.on("mouseleave","pines",function(){mapa3d.getCanvas().style.cursor="";});
-      refrescarPines3d();
+      refrescarPines3d(); aplicarCapasMapa();
     });
   }
   function datosPines3d(){
@@ -2263,7 +2303,7 @@
       .filter(function(d){return d.x!=null&&d.y!=null;})
       .map(function(d){return{type:"Feature",
         geometry:{type:"Point",coordinates:posterALngLat(d.x,d.y)},
-        properties:{id:d.id,titulo:d.titulo,icono:"pin-"+d.sub,
+        properties:{id:d.id,titulo:d.titulo,icono:"pin-"+d.sub,prioridad:(d.estado==="por-probar"||d.zonaPorProbar)?2:1,
           color:(jesusDesc(d)&&!marcas["desc-"+d.id])?"#22d3ee"
             :(encontrado(d)?"#2effaa"
             :((d.estado==="por-probar"||d.zonaPorProbar)?"#f59e0b":"#ff2e88"))}};})};
@@ -2275,6 +2315,30 @@
     if(fuente&&fuente.setData) fuente.setData(datos3d);
     var c=$("mapa-3d"); if(c) c.setAttribute("data-pines",String(datos3d.features.length));
   }
+  /* Capas rápidas + modo oscuro (filtro sobre los mismos tiles libres;
+     no hay satélite de Leonida: es un mundo ficticio). */
+  var capasMapa={objetivos:true,lugares:true,oscuro:false};
+  function aplicarCapasMapa(){
+    if(!mapa3d||!mapa3d.getLayer) return;
+    var vis=function(id,on){if(mapa3d.getLayer(id))mapa3d.setLayoutProperty(id,"visibility",on?"visible":"none");};
+    vis("objetivos",capasMapa.objetivos);
+    vis("landmarks",capasMapa.lugares); vis("landmarks-etiqueta",capasMapa.lugares);
+    if(mapa3d.setPaintProperty){try{
+      mapa3d.setPaintProperty("base","raster-brightness-max",capasMapa.oscuro?0.52:1);
+      mapa3d.setPaintProperty("base","raster-saturation",capasMapa.oscuro?-0.25:0);
+      mapa3d.setPaintProperty("base","raster-contrast",capasMapa.oscuro?0.12:0);}catch(e){}
+    }
+  }
+  [["capa-objetivos","objetivos"],["capa-lugares","lugares"],["capa-oscuro","oscuro"]]
+  .forEach(function(par){
+    var b=$(par[0]); if(!b) return;
+    b.addEventListener("click",function(){
+      capasMapa[par[1]]=!capasMapa[par[1]];
+      b.setAttribute("aria-pressed",String(capasMapa[par[1]]));
+      if(par[1]==="objetivos") mostrarObjetivos=capasMapa.objetivos;
+      aplicarCapasMapa();
+    });
+  });
   /* Base principal: tiles libres gta6map (dominio público) en MapLibre,
      2D plano o 3D inclinado con el mismo motor y puntos anclados como
      capas GeoJSON. El póster JPG queda solo de respaldo si WebGL falla. */
