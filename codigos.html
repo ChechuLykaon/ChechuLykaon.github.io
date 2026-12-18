@@ -570,6 +570,7 @@
   <footer>Hecho con cariño desde Vallekas disfrutando del mundo paralelo de Leonida</footer>
 </div>
 
+<script src="identidad.js"></script>
 <script src="datos.js"></script>
 <script src="landmarks.js"></script>
 <script src="mapa-detalle.js"></script>
@@ -580,11 +581,11 @@
   var CLAVE = "chechulykaon-verificador-v1";
   var marcas = {};
   try { marcas = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch(e){ marcas = {}; }
-  function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(marcas)); } catch(e){} }
+  function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(marcas)); } catch(e){} if(window.ChechuIdentidad) ChechuIdentidad.guardar(marcas,marcasJesus); }
   var CLAVE_JESUS = "chechulykaon-jesus-v1";
   var marcasJesus = {};
   try { marcasJesus = JSON.parse(localStorage.getItem(CLAVE_JESUS) || "{}"); } catch(e){ marcasJesus = {}; }
-  function guardarJesus(){ try { localStorage.setItem(CLAVE_JESUS, JSON.stringify(marcasJesus)); } catch(e){} }
+  function guardarJesus(){ try { localStorage.setItem(CLAVE_JESUS, JSON.stringify(marcasJesus)); } catch(e){} if(window.ChechuIdentidad) ChechuIdentidad.guardar(marcas,marcasJesus); }
   function hechoJesus(id){ return !!marcasJesus[id]; }
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
@@ -618,7 +619,13 @@
   }
   function aplicarSesion(){
     var s = sesionGuardada();
-    if(s){ desbloqueado=true; $("sesion-usuario").textContent="Hola, "+s.nombre+". "; }
+    if(s){
+      desbloqueado=true;
+      if(window.ChechuIdentidad){ var r=ChechuIdentidad.aplicar(); if(r){ marcas=r.marcas; marcasJesus=r.marcasJesus; } }
+      $("sesion-usuario").textContent = (window.ChechuIdentidad&&ChechuIdentidad.esChechu(s))
+        ? "Hola, ChechuLykaon YT. Tu progreso verificado ya está vinculado a tu Discord, sin segundo usuario. "
+        : "Hola, "+s.nombre+". Tu progreso va vinculado a tu Discord. ";
+    }
   }
   function refrescarTodo(){ aplicarPuerta(); renderVerificador(); renderMapa(); if(typeof refrescarPines3d==="function") refrescarPines3d(); }
   /* Marcas compartidas con la guía: misma base (localStorage). Si marcas
@@ -665,9 +672,14 @@
       if(res.esMiembro){
         var nombre=usuario.global_name||usuario.username||"miembro";
         try { localStorage.setItem(CLAVE_SESION, JSON.stringify({miembro:true,nombre:nombre,
+          usuario:usuario.username||"",id:usuario.id||"",
           expira:Date.now()+(parseInt(params.get("expires_in")||"604800",10)*1000)})); } catch(e){}
         try { sessionStorage.removeItem("chechulykaon-oauth-state"); localStorage.removeItem("chechulykaon-oauth-state"); } catch(e){}
-        desbloqueado=true; $("sesion-usuario").textContent="Hola, "+nombre+". ";
+        desbloqueado=true;
+        if(window.ChechuIdentidad){ var r2=ChechuIdentidad.aplicar(); if(r2){ marcas=r2.marcas; marcasJesus=r2.marcasJesus; } }
+        $("sesion-usuario").textContent=(window.ChechuIdentidad&&ChechuIdentidad.esChechu())
+          ? "Hola, ChechuLykaon YT. Tu progreso verificado ya está vinculado a tu Discord, sin segundo usuario. "
+          : "Hola, "+nombre+". Tu progreso va vinculado a tu Discord. ";
         $("discord-error").hidden=true;
         refrescarTodo();
       } else errorDiscord("Etapa 4/4 · Tu cuenta de Discord aún no está en LA CUEVA DE CHECHULYKAON. Únete con el botón de abajo y vuelve a entrar.");

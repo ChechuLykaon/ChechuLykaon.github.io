@@ -69,7 +69,7 @@ window.GUIA = [
    },
    {
     "t": "Cap. 1 · Caja de puros Macizo",
-    "d": "En casa de Mandy durante Pipework. Coleccionable fácil de pasar por alto.",
+    "d": "Durante Pipework (cap. 1, Jason): desatasca el fregadero de Mandy y, al salir, recoge la caja de puros Macizo que tira frente a su casa en Peach Palm Drive antes de irte; si te vas sin ella no reaparece. Recompensa: puros consumibles en tu inventario. Guarda manual antes, por probar cuántos puros trae.",
     "estado": "por-probar",
     "loc": "📍 Calle frente a casa de Mandy · Peach Palm Drive, Key Lento"
    },
@@ -81,7 +81,7 @@ window.GUIA = [
    },
    {
     "t": "Cap. 1-2 · Kirk y los críptidos",
-    "d": "Cadena nocturna: solo se avanza de noche buscando criaturas raras por Leonida.",
+    "d": "Cadena de 3 misiones: lee un cartel de Kirk (bar Skeeter's en Hamlet y más por Key Lento) y llámale. Búsqueda nocturna en Pelican Valley, 3 efigies al suroeste de Hamlet y final solo con Lucia de noche desde el cap. 2 en Cottonmouth Lake. Recompensa: 1.000 $ en la primera y, al final, el rifle tranquilizante Mister Mangrove; hay 10.000 $ extra según tu decisión final, guarda manual antes. Por probar.",
     "estado": "por-probar",
     "loc": "📍 Por toda Leonida, de noche · sin punto fijo"
    },
@@ -108,27 +108,27 @@ window.GUIA = [
    },
    {
     "t": "Cap. 2 · Bret Vogel (solo Jason)",
-    "d": "Cadena de cazarrecompensas exclusiva de Jason.",
+    "d": "Cadena de caza solo con Jason tras Coffee Break (cap. 2): Bret te escribe y te marca su sitio cerca del Monte Kalaga. Tutorial de rastreo y luego 15 listas de presas que te manda por mensaje; entrega cada animal en buen estado o te lo rechaza. Recompensa: 500 $ y el rifle SM-69 en el tutorial y pagos crecientes por lista, con animales únicos al final. Por probar.",
     "estado": "por-probar",
     "loc": "📍 Cabaña de Bret · norte de Lummox, cerca del Monte Kalaga",
     "mapa": "killtelligence-bret"
    },
    {
     "t": "Cap. 2 · Billy y el Mud Club",
-    "d": "7 misiones de barro y motores en el capítulo 2.",
+    "d": "Cadena del Thrillbilly Mud Club (Kelly County), capítulos 2-3: carrera en barro, persecución de furgón blindado, golpe en solitario en Ocean Beach, robo del patrulla Impaler en Ambrosia y final con Jason y Lucia juntos contra un tren. Recompensa: pagos por misión de hasta 12.000 $ y trofeo al cerrar. Por probar.",
     "estado": "por-probar",
     "loc": "📍 Club del barro Thrillbilly · Kelly County",
     "mapa": "club-barro-thrillbilly"
    },
    {
-    "t": "Cap. 2 · Alvan, caza",
-    "d": "Cadena de caza que además entrena tus pistas de fauna.",
+    "t": "Cap. 2 · Alvan West, desaparecidos",
+    "d": "Ojo: no es caza de animales, es la cadena oculta del asesino Alvan West (cap. 2). Lee los carteles de desaparecidos en Port Gellhorn, entra gateando al almacén abandonado frente al taller de Moses, fotografía las 3 fotos de las taquillas y reporta cada cuerpo a la línea de denuncias. Al volver al almacén, ir solo abre la ruta completa con rescate en una mina de Lummox County; ir acompañado la acorta. Sin recompensa en dinero. Guarda manual antes de volver. Por probar.",
     "estado": "por-probar",
     "loc": "📍 Por toda Leonida · sin punto fijo"
    },
    {
     "t": "Fin Cap. 2 · Collar de Tomas (475 $)",
-    "d": "Antes de Checking Out: collar en The Siren's Chest valorado en 475 $.",
+    "d": "Encargo del cap. 1 con Jason tras Feng Shui, antes de que salga Lucia: encarga en The Siren's Chest (sur de Key Lento) una cadena de oro grabada para Lucia y págalo en efectivo en el acto; te lo envían a casa. Recompensa: sube la relación con Lucia y puede servirte de garantía en el cap. 2. Perdible si avanzas sin hacerlo. Precio 475 $ por probar.",
     "estado": "por-probar",
     "loc": "📍 The Siren's Chest · sur de Key Lento, junto a la peluquería"
    },
@@ -152,7 +152,7 @@ window.GUIA = [
    },
    {
     "t": "Cap. 2-3 · Andy Cellerica (solo Lucia)",
-    "d": "Cadena exclusiva de Lucia entre los capítulos 2 y 3.",
+    "d": "Cadena solo con Lucia desde la casa de Andy en Belville: 3 entregas, pagar 5.000 $ por BuckMe para avanzar, iniciación en el campus, recuperar una furgoneta robada y final en la mansión de Cecilia. Recompensa: gorra y objeto de la marca, 1.800 $ en una misión y 10.000 $ más la devolución de la cuota al final. Por probar.",
     "estado": "por-probar",
     "loc": "📍 Sin punto fijo en el mapa · cadena de Lucia"
    },
@@ -164,7 +164,7 @@ window.GUIA = [
    },
    {
     "t": "Cap. 3 · Tyrone / Dodos Rising",
-    "d": "Cadena del capítulo 3 recomendada para el 100%.",
+    "d": "Dos cadenas del cap. 3. Tyrone (solo Jason, tras Here, Kitty Kitty): laboratorios con humo rosa por Vice City que destrozar, pagados por BuckMe, y final en Lummox County con 10.000 $. Dodos Rising: da tus datos a los manifestantes junto al aeropuerto VCIA o el Oceanarium y sigue sus mensajes; incursiones nocturnas y 5.000 $ al final. Guarda manual antes de las decisiones. Por probar.",
     "estado": "por-probar",
     "loc": "📍 Sin punto fijo en el mapa · cadena del capítulo 3"
    },
@@ -176,7 +176,7 @@ window.GUIA = [
    },
    {
     "t": "Cap. 3-4 · Papa Audacity",
-    "d": "Acrobacias y locuras aéreas; otra de las cadenas recomendadas para el 100%.",
+    "d": "Cadena de 6 misiones de acrobacias: cartel en Bayside Apartments, pruebas de moto en La Perle, salto desde azotea con Jason y Lucia juntos, 7 saltos AudaCity, avión en Sundown Airfield y fiesta final en Tequesta. Clave de dinero: en la final vende tus DacityCoin en la app antes del salto final o se desploman a 0. Recompensa: unos 25.000 $ si vendes en el pico, por probar.",
     "estado": "por-probar",
     "loc": "📍 Cielo de Leonida · sin punto fijo"
    },
@@ -398,13 +398,13 @@ window.GUIA = [
    },
    {
     "t": "Piccia Furia · Peacock Estates",
-    "d": "Garaje de la última mansión de la isla sur.",
+    "d": "Coche de la lista de Randy (cap. 3, necesitas el clonador de llaves): garaje de mansión en Palladia Lane, Peacock Estates. Entra por el lateral saltando el seto, evita la seguridad privada, clona la llave en la puerta del conductor, abre la persiana desde dentro y sal directo a entregar a Randy en Balsero, reparando antes para el bonus por impecable. Recompensa: pago de Randy con bonus o registrarlo pagando el registro. Por probar.",
     "estado": "por-probar",
     "loc": "📍 Peacock Estates · última mansión de la isla sur"
    },
    {
     "t": "Concesionario Bayside",
-    "d": "Windsor Drop, Jubilee, Itali RSX, Paragon y Dubsta al oeste de Dynamix Fitness.",
+    "d": "Status Auto Imports, concesionario de lujo en Bayside: ojo, en historia no se compran coches en concesionarios; los propios se roban y se registran. En el cap. 4, la misión Company Cars te deja elegir un coche gratis de los expuestos para Jason y otro para Lucia y desbloquea un garaje. Fuera de misión puedes robar un expuesto con el clonador y salir por la salida sur. Por probar.",
     "estado": "por-probar",
     "loc": "📍 Concesionario Bayside · al oeste de Dynamix Fitness"
    },
@@ -790,7 +790,7 @@ window.GUIA = [
    },
    {
     "t": "Baloncesto · 100 canastas",
-    "d": "Canastas repartidas por barrios y azoteas para encestar y sumar desafío.",
+    "d": "100 aros por Leonida, cada uno con su balón cerca: cógelo, apunta y suelta el tiro cuando los anillos del tablero se solapan en verde. Una canasta por aro lo registra; repetir en el mismo no suma. El primero está bajo la casa de Jason en Peach Palm Drive. Recompensa: para el 100% bastan 90 y cada canasta sube tu concentración. Por probar.",
     "estado": "por-probar",
     "loc": "📍 Barrios de Vice City y pueblos · sin punto fijo"
    },
@@ -836,7 +836,7 @@ window.GUIA = [
    },
    {
     "t": "Contenedores Scoop",
-    "d": "Contenedores para rebuscar botín por la ciudad y los pueblos.",
+    "d": "Contenedores amarillos con candado por toda Leonida: no se abren hasta conseguir la radial en la misión Meet the Heders (cap. 3); la herramienta se conserva para Jason y Lucia. Despeja las puertas, corta el candado manteniendo el marcador en la zona rosa y ojo, cortar hace ruido y puede darte estrellas. Recompensa: dinero, armas y botín variado, y algunos esconden vehículos únicos para registrar. Por probar.",
     "estado": "por-probar",
     "loc": "📍 Vice City y pueblos · sin punto fijo"
    },
