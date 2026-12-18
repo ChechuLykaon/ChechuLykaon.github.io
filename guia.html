@@ -48,7 +48,7 @@
   .hero figcaption{font-size:11px;color:var(--muted);text-align:center;padding:5px 8px;background:rgba(31,21,26,.72)}
   .cabecera{display:flex;align-items:center;gap:14px;margin-bottom:6px}
   .avatar{width:64px;height:64px;flex:0 0 auto;border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:3px solid var(--pink);box-shadow:0 0 0 3px rgba(206,132,158,.75),0 0 26px rgba(248,149,168,.7)}
-  h1{font-size:27px;line-height:1.12;text-transform:uppercase;color:#fff;background:var(--degradado-atardecer);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 2px 0 rgba(216,59,76,.55)) drop-shadow(0 0 18px rgba(248,149,168,.45))}
+  h1{font-size:27px;line-height:1.12;text-transform:uppercase;color:#fff;text-shadow:2px 2px 0 rgba(216,59,76,.65),0 0 18px rgba(248,149,168,.45)}
   .tag{color:var(--muted);font-size:14px;line-height:1.55;margin:6px 0 12px}
   .accesos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
   .accesos a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-title);letter-spacing:.4px;background:rgba(31,21,26,.75);border:1px solid var(--line);color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:15px}
@@ -210,16 +210,9 @@
      con borde oscuro VISIBLE, más grueso que el texto normal. */
   body{text-shadow:0 1px 2px rgba(0,0,0,.55)}
   input,select,textarea{text-shadow:none}
-  h1{paint-order:stroke fill;-webkit-text-stroke:2px #140a10!important;
-    text-shadow:-2px 0 0 #140a10,2px 0 0 #140a10,0 -2px 0 #140a10,0 2px 0 #140a10,-2px -2px 0 #140a10,2px -2px 0 #140a10,-2px 2px 0 #140a10,2px 2px 0 #140a10,3px 3px 0 rgba(185,42,59,.65),0 0 16px rgba(206,132,158,.45)!important}
-  h2,.grupo,.grupo-titulo{paint-order:stroke fill;-webkit-text-stroke:1.7px #140a10!important;
-    text-shadow:-1.7px 0 0 #140a10,1.7px 0 0 #140a10,0 -1.7px 0 #140a10,0 1.7px 0 #140a10,-1.2px -1.2px 0 #140a10,1.2px -1.2px 0 #140a10,-1.2px 1.2px 0 #140a10,1.2px 1.2px 0 #140a10,2.5px 2.5px 0 rgba(185,42,59,.6),0 0 14px rgba(206,132,158,.45)!important}
-  h3,h4,summary{paint-order:stroke fill;-webkit-text-stroke:1.2px #140a10!important;
-    text-shadow:-1.2px 0 0 #140a10,1.2px 0 0 #140a10,0 -1.2px 0 #140a10,0 1.2px 0 #140a10,-1px -1px 0 #140a10,1px -1px 0 #140a10,-1px 1px 0 #140a10,1px 1px 0 #140a10,2px 2px 0 rgba(185,42,59,.5)!important}
+  h1,h2,h3,h4,summary,.grupo,.grupo-titulo{color:#fff!important;-webkit-text-stroke:0!important;text-shadow:1px 1px 0 rgba(216,59,76,.55)}
   @media (max-width:640px){
-    h1{-webkit-text-stroke:1.5px #140a10!important}
-    h2,.grupo,.grupo-titulo{-webkit-text-stroke:1.3px #140a10!important}
-    h3,h4,summary{-webkit-text-stroke:1px #140a10!important}}
+}
   /* Numeros legibles: cifras tabulares en Poppins negrita, no Pricedown */
   body{font-variant-numeric:tabular-nums lining-nums}
   .cuenta,.cat-contador,.cat-cuenta,.g-cuenta,.res-cuenta,.contador,.cifras,.cifra,.kpi b,.anillo b,.pc-num,.numero,.total,.objetivos-cuenta-mapa,.nivel-zoom,.coords,.badge,summary .cat-contador,details.grupo-verif-acordeon>summary .cat-contador{
@@ -360,8 +353,13 @@
   })();
   var BLOQUES = [
     {titulo:"🚀 Empezar sin perder nada", sub:"Lo que conviene saber antes de avanzar la historia.", ids:["dinero-cap1","perdibles"]},
-    {titulo:"📈 Progresar y coleccionar", sub:"Dinero, coleccionables, vehículos y armas para ir a más.", ids:["coleccionables","coleccionables-punto","animales-punto","vehiculos-punto","armas-punto","equipo-punto","dinero","vehiculos-armas","tiendas-servicios","secretos-botin"]},
-    {titulo:"🎯 Actividades que hacer en Leonida", sub:"Carreras, gimnasios, campos de tiro, pesca, caza, meditación, golf y drones para salir de la rutina.", ids:["carreras","gimnasios","campos-de-tiro","pesca","caza","meditacion","golf","drones","acrobacias-eventos","actividades-punto","progreso-punto"], id:"actividades"},
+    {titulo:"🦩 Animales y peces", sub:"255 especies por clase: caza con raros y únicos, aves, peces, perros y gatos por raza.", ids:["animales-punto","caza","pesca"]},
+    {titulo:"🚗 Vehículos", sub:"558 vehículos por clase, cada uno con su ficha.", ids:["vehiculos-punto"]},
+    {titulo:"🔫 Armas y equipo", sub:"Armas por clase, cuerpo a cuerpo, variantes legendarias y equipo.", ids:["armas-punto","equipo-punto"]},
+    {titulo:"🎬 Misiones y progreso", sub:"⚠️ Spoilers avisados: principales, opcionales, perdibles y Strangers and Freaks.", ids:["progreso-punto"]},
+    {titulo:"📍 Localizaciones", sub:"Cada lugar en su tipo: operaciones, robos, bancos, cajas fuertes, tiendas y servicios.", ids:["localizaciones-punto","tiendas-servicios","secretos-botin"]},
+    {titulo:"🃏 Coleccionables y dinero", sub:"Cromos, murales, tesoros y cómo ganar dinero.", ids:["coleccionables","coleccionables-punto","dinero","vehiculos-armas"]},
+    {titulo:"🎯 Actividades", sub:"Carreras, gimnasios, tiro, meditación, golf y drones.", ids:["carreras","gimnasios","campos-de-tiro","meditacion","golf","drones","acrobacias-eventos","actividades-punto"], id:"actividades"},
     {titulo:"⚡ Consultar rápido", sub:"Códigos, el 100% y curiosidades, a un toque.", ids:["codigos","cien","curiosidades"]},
     {titulo:"📻📺 Radio y TV de Leonida", sub:"Canales, emisoras y canciones de Leonida, en su apartado completo.", ids:["radio-tv"]}
   ];
