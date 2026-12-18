@@ -73,6 +73,15 @@
   .instalar-app-ayuda{max-width:480px;margin:10px auto 4px;padding:13px 16px;border-radius:16px;border:1px solid rgba(206,132,158,.42);background:rgba(31,21,26,.92);color:#FDEFE3;font-size:14.5px;line-height:1.55;text-align:left}
   .instalar-app-ayuda[hidden]{display:none}
   .instalar-app-ayuda button{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:8px 16px;border-radius:999px;border:1px solid rgba(206,132,158,.6);background:rgba(66,54,67,.72);color:#FDEFE3;font-weight:700;cursor:pointer}
+
+  /* Borde tipográfico (Chechu, 2026-12-18): titulares con borde más grueso
+     que el texto normal, para leerse mejor sobre los fondos. */
+  body{text-shadow:0 1px 2px rgba(0,0,0,.55)}
+  input,select,textarea{text-shadow:none}
+  h1,h2,h3,h4,.grupo,.grupo-titulo,summary{paint-order:stroke fill;
+    -webkit-text-stroke:.6px rgba(20,10,16,.9);
+    text-shadow:-1px 0 0 rgba(20,10,16,.9),1px 0 0 rgba(20,10,16,.9),0 -1px 0 rgba(20,10,16,.9),0 1px 0 rgba(20,10,16,.9),2px 2px 0 rgba(185,42,59,.55),0 0 14px rgba(206,132,158,.45)}
+  @media (max-width:640px){h1,h2,h3,h4,.grupo,.grupo-titulo,summary{-webkit-text-stroke:.45px rgba(20,10,16,.9)}}
 </style>
 <style id="ux-final">:focus-visible{outline:3px solid #F7ACB2;outline-offset:2px}::selection{background:#D83B4C;color:#fff}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}html{scroll-behavior:smooth}</style></head>
 <body>
