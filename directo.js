@@ -33,10 +33,20 @@
   }
 
   function comprobarTwitch() {
-    fetch('https://decapi.me/twitch/uptime/chechulykaonyt', { cache: 'no-store' })
-      .then(function (r) { return r.text(); })
-      .then(function (t) { pintar('directo-twitch', !/offline/i.test(t), 'Morada'); })
-      .catch(function () { /* sin red: se queda como estaba */ });
+    /* ivr.fi detecta el directo al momento; decapi puede ir con retardo
+       (comprobado 2026-12-18: marcaba offline ya en directo). */
+    fetch('https://api.ivr.fi/v2/twitch/user?login=chechulykaonyt', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (u) {
+        var enDirecto = !!(u && u[0] && u[0].stream);
+        pintar('directo-twitch', enDirecto, 'Morada');
+      })
+      .catch(function () {
+        fetch('https://decapi.me/twitch/uptime/chechulykaonyt', { cache: 'no-store' })
+          .then(function (r) { return r.text(); })
+          .then(function (t) { pintar('directo-twitch', !/offline/i.test(t), 'Morada'); })
+          .catch(function () { /* sin red: se queda como estaba */ });
+      });
   }
 
   function comprobarEstado() {
