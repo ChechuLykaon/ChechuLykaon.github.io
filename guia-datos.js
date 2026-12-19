@@ -316,7 +316,7 @@ window.GUIA = [
    },
    {
     "t": "Joyerías · 10.000-25.000 $",
-    "d": "Controla a los guardias sin disparar, vacía vitrinas y caja de la trastienda, y vende el botín a Yasmani.",
+    "d": "Controla a los guardias sin disparar, vacía vitrinas y caja de la trastienda, y vende el botín a Yasmani. En mi partida: trofeo «De guante blanco» ganado el 19/12/2026 a las 05:08 (bronce, muy raro 9,5 %): robar en una joyería sin que te pillen ✅.",
     "estado": "por-probar",
     "loc": "📍 Joyerías de Leonida · sin punto fijo",
     "mapa": "joyeria-atraco-alarma"

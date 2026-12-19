@@ -3120,7 +3120,7 @@ window.VERIFICADOR = [
   {id:"cien-dinero", nombre:"Dinero: colocar 100.000 $ en drogas y 100.000 $ en joyas, blanquear 250.000 $, vender 200.000 $ en vehículos", total:null},
   {id:"cien-actividades", nombre:"Actividades: 30/40 carreras, 42 oros de galería, 42 contrarrelojes con dron, 4 videojuegos, billar, minigolf, 90 canastas, 15 encargos de Bret", total:null},
   {id:"cien-descubrimientos", nombre:"Descubrimientos: 200/277 modelos base, 50/66 armas estándar, 100/255 animales", total:null},
-  {id:"cien-trofeos", nombre:"Trofeos PS5", total:55, nota:"28 ocultos; el platino pide el 100 %."}]},
+  {id:"cien-trofeos", nombre:"Trofeos PS5", total:55, nota:"28 ocultos; el platino pide el 100 %.", jesus:"De guante blanco ✅ bronce · muy raro 9,5 % · 19/12/2026"}]},
  {id:"misiones-trucos", icono:"🎬", titulo:"Misiones y trucos", totalJuego:null, requisito:"Trucos tras los créditos", nota:"Historia sin spoilers y trucos de mando PS5, por probar en mi partida. Usar un truco desactiva trofeos y guardado hasta reiniciar.", items:[
   {id:"mis-historia", nombre:"Misiones principales (prólogo + 5 capítulos)", total:91},
   {id:"mis-trucos-jugador", nombre:"Trucos de jugador", total:10, nota:"Teléfono + L1/R1 + cruceta; cada truco con su condición de desbloqueo."},
