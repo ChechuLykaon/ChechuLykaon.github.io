@@ -4,17 +4,17 @@
 // enlaces a piezas aún no estrenadas. Los últimos descubrimientos NO van
 // aquí: salen solos de datos.js, la misma fuente que el mapa.
 window.TOP_LEONIDA = {
-  actualizado: "18/12/2026",
-  objetivo: { seguidores: 160, meta: 500, fechaMeta: "14/03/2027" },
+  actualizado: "19/12/2026",
+  objetivo: { seguidores: 162, meta: 500, fechaMeta: "14/03/2027" },
   redes: [
     {
       nombre: "Instagram",
       icono: "📸",
       cuenta: "@chechulykaonyt",
       top: [
-        { titulo: "🏍️ LA HOSTIA EN MOTO EN EL BOSQUE DE LEONIDA 🌲", url: "https://www.instagram.com/reel/Dg93vuBO9Ge/", vistas: "8.729 vistas", fecha: "15/12/2026" },
-        { titulo: "🚗 ME ATROPELLARON Y SALÍ VOLANDO EN GTA VI 💀", url: "https://www.instagram.com/reel/Dg7Spu_TXjF/", vistas: "8.260 vistas", fecha: "14/12/2026" },
-        { titulo: "🚵 DESCENSO EN BICI EN GTA VI 🥉", url: "https://www.instagram.com/reel/Dg7ayCqTaOQ/", vistas: "6.387 vistas", fecha: "14/12/2026" }
+        { titulo: "🏍️ LA HOSTIA EN MOTO EN EL BOSQUE DE LEONIDA 🌲", url: "https://www.instagram.com/reel/Dg93vuBO9Ge/", vistas: "8.794 vistas", fecha: "19/12/2026" },
+        { titulo: "🚗 ME ATROPELLARON Y SALÍ VOLANDO EN GTA VI 💀", url: "https://www.instagram.com/reel/Dg7Spu_TXjF/", vistas: "8.283 vistas", fecha: "19/12/2026" },
+        { titulo: "🚵 DESCENSO EN BICI EN GTA VI 🥉", url: "https://www.instagram.com/reel/Dg7ayCqTaOQ/", vistas: "6.393 vistas", fecha: "19/12/2026" }
       ]
     },
     {
@@ -22,9 +22,9 @@ window.TOP_LEONIDA = {
       icono: "👍",
       cuenta: "ChechuLykaon Games",
       top: [
-        { titulo: "🏍️ LA HOSTIA EN MOTO EN EL BOSQUE DE LEONIDA 🌲", url: "https://facebook.com/reel/1860721522446934/", vistas: "7.068 vistas", fecha: "15/12/2026" },
-        { titulo: "🚗 ME ATROPELLARON Y SALÍ VOLANDO EN GTA VI 💀", url: "https://facebook.com/reel/2269177120687270/", vistas: "6.906 vistas", fecha: "14/12/2026" },
-        { titulo: "🚵 DESCENSO EN BICI EN GTA VI 🥉", url: "https://facebook.com/reel/2254884715090380/", vistas: "6.236 vistas", fecha: "14/12/2026" }
+        { titulo: "🏍️ LA HOSTIA EN MOTO EN EL BOSQUE DE LEONIDA 🌲", url: "https://facebook.com/reel/1860721522446934/", vistas: "7.129 vistas", fecha: "19/12/2026" },
+        { titulo: "🚗 ME ATROPELLARON Y SALÍ VOLANDO EN GTA VI 💀", url: "https://facebook.com/reel/2269177120687270/", vistas: "6.926 vistas", fecha: "19/12/2026" },
+        { titulo: "🚵 DESCENSO EN BICI EN GTA VI 🥉", url: "https://facebook.com/reel/2254884715090380/", vistas: "6.241 vistas", fecha: "19/12/2026" }
       ]
     },
     {
@@ -51,9 +51,10 @@ window.TOP_LEONIDA = {
       nombre: "Threads",
       icono: "🧵",
       cuenta: "@chechulykaonyt · recién estrenado",
-      nota: "Cuenta nueva: de momento hay un solo post, el podio se irá llenando.",
+      nota: "Cuenta nueva: el podio se irá llenando.",
       top: [
-        { titulo: "¡Estrenamos Threads! 🧵🎮", url: "https://www.threads.com/@chechulykaonyt/post/DhFMCDFDOEg", vistas: "11 vistas", fecha: "18/12/2026" }
+        { titulo: "¡Estrenamos Threads! 🧵🎮", url: "https://www.threads.com/@chechulykaonyt/post/DhFMCDFDOEg", vistas: "11 vistas", fecha: "19/12/2026" },
+        { titulo: "🔴 En directo en la plataforma morada: Ruta por Cayo Catalán [GTA6]", url: "https://www.threads.com/@chechulykaonyt/post/DhG5xQpDnao", vistas: "4 vistas", fecha: "19/12/2026" }
       ]
     }
   ],
