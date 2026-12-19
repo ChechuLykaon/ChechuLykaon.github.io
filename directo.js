@@ -10,7 +10,7 @@
     /* En flujo, arriba y sutil (corrección 2026-12-19): reserva su propio
        hueco y se va con el scroll, así nunca tapa la navegación pegajosa
        ni el contenido en ninguna de las 6 webs, tampoco en móvil. */
-    '#directo-barra{position:static;width:fit-content;max-width:calc(100vw - 20px);margin:calc(8px + env(safe-area-inset-top)) auto 2px;display:flex;gap:4px;justify-content:center;padding:3px;border-radius:999px;background:rgba(31,21,26,.72);border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 18px rgba(0,0,0,.28);font-family:Poppins,system-ui,sans-serif}' +
+    '#directo-barra{position:static;width:fit-content;max-width:calc(100vw - 20px);margin:6px auto 2px;display:flex;gap:4px;justify-content:center;padding:3px;border-radius:999px;background:rgba(31,21,26,.72);border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 18px rgba(0,0,0,.28);font-family:Poppins,system-ui,sans-serif}' +
     '#directo-barra a{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:4px 9px;border-radius:999px;text-decoration:none;font-weight:700;font-size:11.5px;line-height:1.3;color:rgba(255,255,255,.68);background:transparent;transition:all .3s;white-space:nowrap}' +
     '#directo-barra a .punto{width:7px;height:7px;border-radius:50%;background:#776a71;flex:none}' +
     '#directo-barra a.en-directo{color:#fff;background:rgba(216,59,76,.92);box-shadow:0 0 12px rgba(216,59,76,.45)}' +
@@ -28,7 +28,9 @@
   barra.innerHTML =
     '<a id="directo-twitch" href="https://www.twitch.tv/chechulykaonyt" target="_blank" rel="noopener"><span class="punto"></span><span class="texto">Morada</span></a>' +
     '<a id="directo-tiktok" href="https://www.tiktok.com/@chechulykaonyt/live" target="_blank" rel="noopener"><span class="punto"></span><span class="texto">TikTok</span></a>';
-  document.body.insertBefore(barra, document.body.firstChild);
+  var menu = document.querySelector('.webs-nav');
+  if (menu && menu.parentNode) menu.parentNode.insertBefore(barra, menu.nextSibling);
+  else document.body.insertBefore(barra, document.body.firstChild);
 
   function pintar(id, enDirecto, nombre) {
     var a = document.getElementById(id);

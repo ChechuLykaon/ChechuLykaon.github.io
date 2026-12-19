@@ -173,3 +173,28 @@ html,body{max-width:100%;overflow-x:hidden}
   .grid,.objetivos-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){.coords{display:none}}
+
+
+/* Menú de navegación en lo alto de TODAS las páginas (Chechu,
+   2026-12-19 14:14): primer elemento visible al abrir, idéntico en
+   las 6 webs, página actual marcada; la píldora Morada/TikTok va
+   justo debajo y nunca lo tapa. Escritorio: una fila centrada.
+   Móvil: dos filas de tres pastillas que caben enteras, sin scroll
+   oculto ni cortes. Sticky al hacer scroll. */
+.webs-nav{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;
+  gap:6px;position:sticky;top:6px;z-index:80;margin:8px auto 4px;
+  width:100%;max-width:min(var(--wiki-ancho),100%);box-sizing:border-box}
+.webs-nav a{flex:0 1 auto;justify-content:center;text-align:center;
+  white-space:nowrap;min-width:0}
+.webs-nav-mapa{margin:8px 14px 4px;width:auto;max-width:none}
+.webs-nav+#directo-barra{position:static;flex:none;align-self:center;
+  margin:6px auto 2px;max-width:calc(100vw - 20px)}
+@media(max-width:640px){
+  .webs-nav,.webs-nav-mapa{display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+    overflow:visible;top:4px;margin:6px auto 4px;
+    max-width:calc(100vw - 12px)}
+  .webs-nav-mapa{margin:6px 6px 4px;max-width:calc(100vw - 12px)}
+  .webs-nav a{white-space:normal;padding:8px 2px;font-size:12.5px;
+    min-height:40px;line-height:1.25}
+}
