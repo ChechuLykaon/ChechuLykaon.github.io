@@ -102,3 +102,27 @@ aside.panel .buscador::placeholder{font-size:15px}
    el título de la guía difiere (p. ej. Mercado de Capri). */
 .alias-mapa{display:block;margin-top:3px;font-size:12.5px;font-weight:800;
   line-height:1.35;color:#F7ACB2}
+
+/* Corrección móvil 2026-12-19 (captura de Chechu en guía): en guía, radio
+   y Top Leonida el body era flex en fila y la píldora de directo, primer
+   hijo, se convertía en columna lateral que empujaba la página y la
+   cortaba por la derecha. Ahora esas páginas van en columna, la píldora
+   arriba en flujo, pequeña y centrada, y el contenido a ancho completo
+   como en mapa y estadísticas. El mapa (sin main directo) no se toca. */
+body:has(>main){flex-direction:column;align-items:center}
+body>main{min-width:0}
+body>#directo-barra{position:static;flex:none;align-self:center;
+  max-width:calc(100vw - 20px)}
+html,body{max-width:100%;overflow-x:hidden}
+.webs-nav{max-width:100%}
+/* Navegación superior del mapa (2026-12-19): visible sin abrir el panel,
+   barra compacta sobre el mapa; en móvil, pastillas con scroll horizontal
+   para no tapar controles ni empujar el mapa. */
+.webs-nav-mapa{position:sticky;top:6px;z-index:70;margin:8px 14px 2px;
+  max-width:none;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+  justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.webs-nav-mapa::-webkit-scrollbar{display:none}
+.webs-nav-mapa a{flex:0 0 auto;min-height:40px;padding:8px 12px;font-size:13px}
+@media(min-width:861px){.webs-nav-mapa{justify-content:center}}
+@media(max-width:640px){.webs-nav-mapa{margin:6px 8px 0;top:4px}
+  .webs-nav-mapa a{flex:0 0 auto;padding:8px 11px}}
