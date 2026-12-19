@@ -5,7 +5,7 @@
 window.DESCUBRIMIENTOS = [
   {
     "id": "caja-fuerte-leroy-rook",
-    "imagen": "media/caja-fuerte-leroy-rook.jpg",
+    "imagen": "media/caja-fuerte-leroy-rook-recorte.svg",
     "clip": "media/caja-fuerte-leroy-rook.mp4",
     "categoria": "codigos",
     "seccion": "cajas-codigos",
@@ -302,7 +302,7 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "chucks-tackle-cayo-lento",
-    "imagen": "media/chucks-tackle-cayo-lento.jpg",
+    "imagen": "media/chucks-tackle-cayo-lento-recorte.svg",
     "clip": "media/chucks-tackle-cayo-lento.mp4",
     "categoria": "armas-vehiculos",
     "seccion": "tiendas-servicios",
@@ -398,7 +398,7 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "vehiculos-furgonetas-progreso",
-    "imagen": "media/vehiculos-furgonetas-progreso.jpg",
+    "imagen": "media/vehiculos-furgonetas-progreso-recorte.svg",
     "categoria": "armas-vehiculos",
     "seccion": "vehiculos",
     "subcategoria": "Furgonetas · 13/14",
@@ -793,7 +793,7 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "pesca-barco-cayo-lento",
-    "imagen": "media/pesca-barco-cayo-lento.jpg",
+    "imagen": "media/pesca-barco-cayo-lento-recorte.svg",
     "clip": "media/pesca-barco-cayo-lento.mp4",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
@@ -1851,8 +1851,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-ciervo",
-    "imagen": "media/fichas/animales-zorro.svg",
-    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1927,8 +1925,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-pantera",
-    "imagen": "media/fichas/animales-canido-negro.svg",
-    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1965,8 +1961,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-zorro-blanco",
-    "imagen": "media/fichas/animales-zorro.svg",
-    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -1984,8 +1978,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "caza-unica-jabali",
-    "imagen": "media/fichas/animales-oso-negro.svg",
-    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Caza única · Bret 🧪",
@@ -2060,8 +2052,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "gasolinera-globe-oil",
-    "imagen": "media/fichas/vehiculos-declasse-walton.svg",
-    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "tiendas-servicios",
     "subcategoria": "Gasolineras",
@@ -2213,8 +2203,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "euroform-automotive",
-    "imagen": "media/fichas/vehiculos-camioneta-02.svg",
-    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Talleres",
@@ -2385,8 +2373,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "parque-fauna-jaulas",
-    "imagen": "media/fichas/animales-iguana.svg",
-    "imagenCompendio": "animales",
     "categoria": "secretos",
     "seccion": "actividades-negocios",
     "subcategoria": "Animales",
@@ -2461,8 +2447,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "pala-granero-cementera",
-    "imagen": "media/fichas/armas-pistola-01.svg",
-    "imagenCompendio": "armas",
     "categoria": "secretos",
     "seccion": "armas",
     "subcategoria": "Armas cuerpo a cuerpo",
@@ -2500,8 +2484,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "moto-agua-canales-vice-city",
-    "imagen": "media/fichas/vehiculos-camioneta-03.svg",
-    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Vehículos destacados",
@@ -2520,8 +2502,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "kayak-canales-vice-city",
-    "imagen": "media/fichas/vehiculos-camioneta-04.svg",
-    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Vehículos destacados",
@@ -2559,8 +2539,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "patinete-electrico",
-    "imagen": "media/fichas/vehiculos-camioneta-05.svg",
-    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Vehículos destacados",
@@ -2578,8 +2556,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "blindado-policial",
-    "imagen": "media/fichas/vehiculos-camioneta-06.svg",
-    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Vehículos destacados",
@@ -2597,8 +2573,6 @@ window.DESCUBRIMIENTOS = [
   },
   {
     "id": "excavadora-derriba-casa",
-    "imagen": "media/fichas/vehiculos-camioneta-07.svg",
-    "imagenCompendio": "vehiculos",
     "categoria": "secretos",
     "seccion": "vehiculos",
     "subcategoria": "Industriales",

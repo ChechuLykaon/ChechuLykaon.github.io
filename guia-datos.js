@@ -358,7 +358,7 @@ window.GUIA = [
     "t": "✅ Mi progreso · Furgonetas 13/14",
     "d": "En curso en mi partida: colección de furgonetas en 13 de 14. Capturas del 16/12/2026: Brute Boxville, furgoneta comercial de reparto moderna de los años 2000; Willard Trotter (1995), autocaravana de lujo clásica de los años 90; y Bravado Youga (1974), furgoneta comercial retro de los años 70. Solo falta 1 para completar la colección.",
     "estado": "probado",
-    "imagen": "media/vehiculos-furgonetas-progreso.jpg",
+    "imagen": "media/vehiculos-furgonetas-progreso-recorte.svg",
     "loc": "📍 Sin punto fijo en el mapa · colección por Leonida",
     "mapa": "vehiculos-furgonetas-progreso"
    },

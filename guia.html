@@ -443,10 +443,30 @@
     var im=x.imagen||(x.mapa&&descPorId[x.mapa]&&descPorId[x.mapa].imagen)||"";
     if(im) usoImagen[im]=(usoImagen[im]||0)+1;
   });});
+  /* Capturas de celda del compendio (media/fichas/*): solo son imagen
+     de la ficha cuyo elemento muestran de verdad (la especie/clase);
+     en variantes únicas o elementos ajenos serían foto de otro
+     elemento, así que esas fichas llevan esquema honesto hasta tener
+     captura propia (repaso 2026-12-19). */
   var GENERICAS={"media/fichas/progreso-panel.svg":/progreso|panel/i,
     "media/fichas/vehiculos-declasse-walton.svg":/walton/i,
-    "media/fichas/animales-oso-negro.svg":/oso negro/i,
-    "media/fichas/armas-pistola-01.svg":/pistola 01/i};
+    "media/fichas/animales-oso-negro.svg":/oso negro ·/i,
+    "media/fichas/armas-pistola-01.svg":/pistola 01/i,
+    "media/fichas/animales-zorro.svg":/zorro rojo/i,
+    "media/fichas/animales-canido-negro.svg":/coyote único/i,
+    "media/fichas/animales-caiman-cabeza-clara.svg":/caimán americano albino/i,
+    "media/fichas/animales-caiman-cabeza-oscura.svg":/caimán americano ·/i,
+    "media/fichas/animales-caiman-cuerpo.svg":/cocodrilo americano/i,
+    "media/fichas/animales-iguana.svg":/iguana/i,
+    "media/fichas/animales-gansos.svg":/ganso/i,
+    "media/fichas/animales-sapo.svg":/sapo/i,
+    "media/fichas/animales-tortuga.svg":/tortuga/i,
+    "media/fichas/vehiculos-camioneta-02.svg":/$^/,
+    "media/fichas/vehiculos-camioneta-03.svg":/$^/,
+    "media/fichas/vehiculos-camioneta-04.svg":/$^/,
+    "media/fichas/vehiculos-camioneta-05.svg":/$^/,
+    "media/fichas/vehiculos-camioneta-06.svg":/$^/,
+    "media/fichas/vehiculos-camioneta-07.svg":/$^/};
   /* Arte oficial autorizado del paquete de Chechu, asignado solo a la
      zona/personaje que muestra. */
   var ARTE_POR_TITULO=[
@@ -476,6 +496,27 @@
     if((usoImagen[img]||0)>3) return false;
     return true;
   }
+  /* Clip repetido en muchas fichas (p. ej. el del Club del Barro en
+     las 15 carreras): solo es «clip de esta ficha» en la ficha que
+     corresponde al descubrimiento y en el «Cómo funciona» de su
+     sección; las demás llevan esquema hasta tener su captura/clip
+     propio, en vez de enseñar el mismo clip ajeno (2026-12-19). */
+  var usoClip={};
+  secciones.forEach(function(sec){ sec.items.forEach(function(x){
+    var cl=(x.mapa&&descPorId[x.mapa]&&descPorId[x.mapa].clip)||x.clip||"";
+    if(cl) usoClip[cl]=(usoClip[cl]||0)+1;
+  });});
+  function clipEsDeLaFicha(it,clip){
+    if(!clip) return false;
+    if((usoClip[clip]||0)<=3) return true;
+    if(/cómo funciona/i.test(it.t)) return true;
+    var d=it.mapa?descPorId[it.mapa]:null;
+    if(!d||!d.titulo) return false;
+    var palabras=function(s){return norm(String(s).replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9]+/,"")).split(/[^a-z0-9]+/).filter(function(w){return w.length>3;});};
+    var delDesc=palabras(d.titulo), deLaFicha=palabras(it.t);
+    var comunes=deLaFicha.filter(function(w){return delDesc.indexOf(w)!==-1;}).length;
+    return comunes>=2 && comunes>=delDesc.length;
+  }
   function esquemaFicha(s,it){
     var semilla=0,txt=s.id+"|"+(it.grupo||"")+"|"+it.t;
     for(var i=0;i<txt.length;i++) semilla=(semilla*31+txt.charCodeAt(i))>>>0;
@@ -501,7 +542,7 @@
       circulos+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="hsla('+tono[1]+',90%,70%,.10)"/>';
     }
     var textos=lineas.map(function(l,idx){
-      return '<text x="640" y="'+(408+idx*58)+'" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="46" font-weight="800" fill="#ffffff">'+xesc(l)+"</text>";
+      return '<text x="640" y="'+(408+idx*58)+'" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="46" font-weight="800" fill="#ffffff" textLength="'+Math.min(1120,Math.max(200,l.length*27))+'" lengthAdjust="spacingAndGlyphs">'+xesc(l)+"</text>";
     }).join("");
     var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">'
       +'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
@@ -510,7 +551,7 @@
       +'<rect width="1280" height="720" fill="url(#g)"/>'+circulos
       +'<rect x="36" y="36" width="1208" height="648" rx="28" fill="none" stroke="hsla(0,0%,100%,.35)" stroke-width="3"/>'
       +'<text x="640" y="238" text-anchor="middle" font-size="150">'+xesc(icono)+"</text>"
-      +'<text x="640" y="318" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="3" fill="hsl('+tono[1]+',95%,82%)">'+xesc(String(it.grupo||s.titulo).toUpperCase())+"</text>"
+      +'<text x="640" y="318" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="3" fill="hsl('+tono[1]+',95%,82%)" textLength="'+Math.min(1120,Math.max(200,String(it.grupo||s.titulo).length*21))+'" lengthAdjust="spacingAndGlyphs">'+xesc(String(it.grupo||s.titulo).toUpperCase())+"</text>"
       +textos
       +'<rect x="440" y="586" width="400" height="52" rx="26" fill="rgba(0,0,0,.55)" stroke="#fbbf24" stroke-width="2"/>'
       +'<text x="640" y="621" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="2" fill="#fbbf24">RECREACIÓN / ESQUEMA</text>'
@@ -521,6 +562,7 @@
     var d = it.mapa ? descPorId[it.mapa] : null;
     var img = it.imagen || (d && d.imagen) || "";
     var clip = (d && d.clip) || it.clip || "";
+    if(clip && !clipEsDeLaFicha(it,clip)) clip = "";
     var arte = (!clip && !esImagenPropia(it,img)) ? arteDe(it) : "";
     if(arte){ img=arte; it={t:it.t,grupo:it.grupo,estado:it.estado,d:it.d,loc:it.loc,mapa:it.mapa,enlace:it.enlace,imagenTipo:"arte"}; }
     var propia = esImagenPropia(it,img);
@@ -532,7 +574,7 @@
         + '<figcaption>🎬 Clip propio de esta ficha</figcaption></figure>';
     } else if(propia){
       media = '<figure class="ficha-media"><img src="'+esc(img)+'" alt="'+esc(it.t)+'" loading="lazy">'
-        + '<figcaption>'+(it.imagenTipo==="arte"?"🎨 Arte oficial autorizado de esta zona o elemento":"📸 Imagen propia correspondiente a esta ficha")+'</figcaption></figure>';
+        + '<figcaption>'+(it.imagenTipo==="arte"?"🎨 Arte oficial autorizado de esta zona o elemento":(img.indexOf("media/fichas/")===0?"📸 Captura del compendio correspondiente a esta ficha":"📸 Imagen propia correspondiente a esta ficha"))+'</figcaption></figure>';
     } else {
       media = '<figure class="ficha-media"><img src="'+esquemaFicha(s,it)+'" alt="Esquema de '+esc(it.t)+'" loading="lazy">'
         + '<figcaption class="esquema">🧩 RECREACIÓN / ESQUEMA de esta ficha · imagen real pendiente de captura propia</figcaption></figure>';
