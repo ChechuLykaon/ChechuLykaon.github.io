@@ -126,3 +126,50 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(min-width:861px){.webs-nav-mapa{justify-content:center}}
 @media(max-width:640px){.webs-nav-mapa{margin:6px 8px 0;top:4px}
   .webs-nav-mapa a{flex:0 0 auto;padding:8px 11px}}
+
+/* Corrección móvil mapa 2026-12-19 (segunda prueba real, ventana vertical
+   estrecha): la columna del mapa crecía al ancho del menú sin wrap
+   (min-width:auto de la rejilla) y todo se cortaba por la derecha.
+   Ahora la columna puede encoger, el menú va en dos filas de tres
+   pastillas que caben enteras y nada supera el ancho de pantalla. */
+.app>*{min-width:0}
+.mapa-zona{min-width:0}
+@media(max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr);max-width:100vw}
+  .app>*{max-width:100%}
+  .mapa-zona{max-width:100vw;overflow-x:hidden}
+  .webs-nav-mapa{flex-wrap:wrap;overflow:visible;justify-content:center;
+    margin:6px 8px 2px;max-width:calc(100vw - 16px);box-sizing:border-box}
+  .webs-nav-mapa a{flex:1 1 30%;min-width:0;justify-content:center;
+    text-align:center;white-space:normal;padding:8px 4px;font-size:12.5px}
+  .instalar-app-zona{max-width:calc(100vw - 16px);margin:8px auto 2px;
+    padding:0 8px;box-sizing:border-box}
+  .instalar-app{max-width:100%;white-space:normal;text-align:center}
+  .instalar-app-ayuda{max-width:100%;box-sizing:border-box}
+  .mapa-cab{padding:10px 12px 6px;max-width:100vw;box-sizing:border-box}
+  .mapa-cab h2,.mapa-cab p,.mapa-cab details,.mapa-cab summary{
+    max-width:100%;overflow-wrap:break-word}
+  .mapa-viewport{margin:0 8px;max-width:calc(100vw - 16px);box-sizing:border-box}
+  .menu-movil{left:8px;top:8px;max-width:calc(100% - 72px);
+    padding:10px 12px;font-size:13px}
+  .region-bar{left:8px;top:60px;max-width:calc(100% - 72px)}
+  .region-bar select{max-width:min(170px,calc(100vw - 96px))}
+  .zoom{right:8px;top:8px}
+  .zoom button{width:40px;height:40px}
+  .capas-bar{left:8px;bottom:8px;max-width:calc(100% - 64px);gap:5px}
+  .capas-bar button{min-height:38px;padding:6px 9px;font-size:12px}
+  .ayuda-mapa{display:none!important}
+  .nivel-zoom{right:8px;bottom:8px}
+  .coords{max-width:calc(100% - 16px);white-space:normal;text-align:center}
+  .objetivos-cuenta-mapa{max-width:calc(100% - 64px);white-space:normal;
+    text-align:center}
+  .ficha{left:8px;right:8px;width:auto;max-width:calc(100vw - 32px);
+    box-sizing:border-box;overflow-x:hidden;
+    bottom:calc(150px + env(safe-area-inset-bottom,0px));
+    max-height:calc(100% - 166px)}
+  .ficha img.foto,.ficha video.clip{max-width:100%}
+  .ficha h3,.ficha p{overflow-wrap:break-word}
+  .contenido{max-width:100vw;box-sizing:border-box}
+  .grid,.objetivos-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){.coords{display:none}}
