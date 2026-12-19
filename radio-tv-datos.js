@@ -895,7 +895,7 @@ window.RADIO_TV = {
     }
    ],
    "logo": "media/radio-logos/emotion-98-3.svg",
-   "logo_alt": "Icono recreado de Emotion 98.3 (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Emotion 98.3 en GTA VI"
   },
   {
    "nombre": "Flash FM",
@@ -1097,7 +1097,7 @@ window.RADIO_TV = {
     }
    ],
    "logo": "media/radio-logos/gloriana-blues-radio.svg",
-   "logo_alt": "Icono recreado de Gloriana Blues Radio (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Gloriana Blues Radio en GTA VI"
   },
   {
    "nombre": "Honey FM",
@@ -1236,7 +1236,7 @@ window.RADIO_TV = {
     }
    ],
    "logo": "media/radio-logos/honey-fm.svg",
-   "logo_alt": "Icono recreado de Honey FM (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Honey FM en GTA VI"
   },
   {
    "nombre": "Kaleidoscope FM",
@@ -1246,7 +1246,7 @@ window.RADIO_TV = {
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
    "canciones": [],
    "logo": "media/radio-logos/kaleidoscope-fm.svg",
-   "logo_alt": "Icono recreado de Kaleidoscope FM (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Kaleidoscope FM en GTA VI"
   },
   {
    "nombre": "Leonida Jazz Radio",
@@ -1256,7 +1256,7 @@ window.RADIO_TV = {
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
    "canciones": [],
    "logo": "media/radio-logos/leonida-jazz-radio.svg",
-   "logo_alt": "Icono recreado de Leonida Jazz Radio (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Leonida Jazz Radio en GTA VI"
   },
   {
    "nombre": "Radio La Ola",
@@ -1367,7 +1367,7 @@ window.RADIO_TV = {
     }
    ],
    "logo": "media/radio-logos/radio-la-ola.svg",
-   "logo_alt": "Icono recreado de Radio La Ola (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Radio La Ola en GTA VI"
   },
   {
    "nombre": "Radio On-U",
@@ -1442,7 +1442,7 @@ window.RADIO_TV = {
     }
    ],
    "logo": "media/radio-logos/radio-on-u.svg",
-   "logo_alt": "Icono recreado de Radio On-U (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Radio On-U en GTA VI"
   },
   {
    "nombre": "Stockyard FM",
@@ -1577,7 +1577,7 @@ window.RADIO_TV = {
     }
    ],
    "logo": "media/radio-logos/stockyard-fm.svg",
-   "logo_alt": "Icono recreado de Stockyard FM (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Stockyard FM en GTA VI"
   },
   {
    "nombre": "Symphony FM",
@@ -1652,7 +1652,7 @@ window.RADIO_TV = {
     }
    ],
    "logo": "media/radio-logos/symphony-fm.svg",
-   "logo_alt": "Icono recreado de Symphony FM (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Symphony FM en GTA VI"
   },
   {
    "nombre": "The Chamber 106.6",
@@ -1729,7 +1729,7 @@ window.RADIO_TV = {
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
    "canciones": [],
    "logo": "media/radio-logos/v-rock.svg",
-   "logo_alt": "Icono recreado de V-Rock (logo oficial pendiente)"
+   "logo_alt": "Logotipo de V-Rock en GTA VI"
   },
   {
    "nombre": "VCRR",
@@ -1739,7 +1739,7 @@ window.RADIO_TV = {
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
    "canciones": [],
    "logo": "media/radio-logos/vcrr.svg",
-   "logo_alt": "Icono recreado de VCRR (logo oficial pendiente)"
+   "logo_alt": "Logotipo de VCRR en GTA VI"
   },
   {
    "nombre": "Vice City FM",
@@ -1749,7 +1749,7 @@ window.RADIO_TV = {
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
    "canciones": [],
    "logo": "media/radio-logos/vice-city-fm.svg",
-   "logo_alt": "Icono recreado de Vice City FM (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Vice City FM en GTA VI"
   },
   {
    "nombre": "Worldwide FM",
@@ -1759,7 +1759,7 @@ window.RADIO_TV = {
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
    "canciones": [],
    "logo": "media/radio-logos/worldwide-fm.svg",
-   "logo_alt": "Icono recreado de Worldwide FM (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Worldwide FM en GTA VI"
   },
   {
    "nombre": "The Sniper of La Perle (Oculta)",
@@ -1779,7 +1779,7 @@ window.RADIO_TV = {
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
    "canciones": [],
    "logo": "media/radio-logos/the-wipe-wktt.svg",
-   "logo_alt": "Icono recreado de The Wipe / WKTT (logo oficial pendiente)"
+   "logo_alt": "Logotipos de WKTT y The Wipe en GTA VI"
   }
  ],
  "extra": {
