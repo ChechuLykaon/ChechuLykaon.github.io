@@ -1709,7 +1709,7 @@ window.RADIO_TV = {
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
    "canciones": [],
    "logo": "media/radio-logos/the-vault-radio.svg",
-   "logo_alt": "Icono recreado de The Vault Radio (Oculta) (logo oficial pendiente)"
+   "logo_alt": "Logotipo de The Vault Radio en GTA VI"
   },
   {
    "nombre": "Thrillbilly Mud Club (Local)",
@@ -1719,7 +1719,7 @@ window.RADIO_TV = {
    "nota": "Emisora local del club de barro. Sus temas constan en la selección combinada de The Chamber 106.6, con exclusivas de Korn y Linkin Park.",
    "canciones": [],
    "logo": "media/radio-logos/thrillbilly-mud-club.svg",
-   "logo_alt": "Icono recreado de Thrillbilly Mud Club (Local) (logo oficial pendiente)"
+   "logo_alt": "Logotipo de Thrillbilly Mud Club en GTA VI"
   },
   {
    "nombre": "V-Rock",
@@ -1769,7 +1769,7 @@ window.RADIO_TV = {
    "nota": "Todavía sin lista de canciones recogida aquí; la iré completando en directo.",
    "canciones": [],
    "logo": "media/radio-logos/the-sniper-of-la-perle.svg",
-   "logo_alt": "Icono recreado de The Sniper of La Perle (Oculta) (logo oficial pendiente)"
+   "logo_alt": "Logotipo de The Sniper of La Perle en GTA VI"
   },
   {
    "nombre": "The Wipe / WKTT",
